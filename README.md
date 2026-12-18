@@ -10,3 +10,4 @@ Insure buildings in a five-by-five city. The third policy ends your draw, so sel
 - [Eight-incident walkthrough](DESIGN.md#a-season-you-can-replay)
 - [An alternative ending that saves one more building](DESIGN.md#the-city-charter)
 - [Shuffle trials and limitations](DESIGN.md#shuffle-trials)
+- [Adaptive player, replay tests and reproducible results](TRIALS.md)

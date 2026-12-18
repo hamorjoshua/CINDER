@@ -1,0 +1,417 @@
+{
+  "plans": {
+    "RH": {
+      "buildings_on_wins": {
+        "15": 6328
+      },
+      "example_seeds": {
+        "round 6 water": 0,
+        "win": 2
+      },
+      "incidents_with_spread_on_wins": {
+        "3": 6328
+      },
+      "outcomes": {
+        "round 6 water": 3672,
+        "win": 6328
+      },
+      "total_cash_on_wins": 70895
+    },
+    "charter": {
+      "buildings_on_wins": {
+        "16": 1880
+      },
+      "example_seeds": {
+        "round 6 water": 0,
+        "round 7 water": 2,
+        "win": 3
+      },
+      "incidents_with_spread_on_wins": {
+        "3": 1880
+      },
+      "outcomes": {
+        "round 6 water": 3672,
+        "round 7 water": 4448,
+        "win": 1880
+      },
+      "total_cash_on_wins": 20414
+    },
+    "charter dispatch only": {
+      "buildings_on_wins": {
+        "16": 1234,
+        "17": 2630,
+        "18": 86,
+        "19": 110,
+        "20": 337,
+        "21": 361,
+        "22": 19
+      },
+      "distinct_dispatches_per_round": {
+        "1": 1,
+        "2": 1,
+        "3": 3,
+        "4": 4,
+        "5": 3,
+        "6": 35,
+        "7": 29,
+        "8": 76
+      },
+      "example_seeds": {
+        "city charter": 5,
+        "round 6 claims": 0,
+        "round 6 inspection": 7,
+        "round 6 office": 21,
+        "round 8 claims": 178,
+        "round 8 inspection": 106,
+        "round 8 office": 3,
+        "win": 2
+      },
+      "incidents_with_spread_on_wins": {
+        "1": 247,
+        "2": 3853,
+        "3": 677
+      },
+      "outcomes": {
+        "city charter": 833,
+        "round 6 claims": 3079,
+        "round 6 inspection": 366,
+        "round 6 office": 227,
+        "round 8 claims": 34,
+        "round 8 inspection": 458,
+        "round 8 office": 226,
+        "win": 4777
+      },
+      "paired": {
+        "round 6 water -> round 6 claims": 3079,
+        "round 6 water -> round 6 inspection": 366,
+        "round 6 water -> round 6 office": 227,
+        "round 7 water -> city charter": 833,
+        "round 7 water -> round 8 claims": 4,
+        "round 7 water -> round 8 inspection": 61,
+        "round 7 water -> round 8 office": 27,
+        "round 7 water -> win": 3523,
+        "win -> round 8 claims": 30,
+        "win -> round 8 inspection": 397,
+        "win -> round 8 office": 199,
+        "win -> win": 1254
+      },
+      "purchases": {
+        "3R,4H": 10000
+      },
+      "sales": {
+        "B1/D2 E4/A2/D1 A3//": 3672,
+        "B1/D2 E4/A2/D1 A3///E5 D4/": 6328
+      },
+      "total_cash_on_wins": 45789
+    },
+    "dispatch only": {
+      "buildings_on_wins": {
+        "15": 2473,
+        "16": 2253,
+        "17": 965,
+        "18": 13,
+        "19": 51,
+        "20": 121,
+        "21": 15
+      },
+      "distinct_dispatches_per_round": {
+        "1": 1,
+        "2": 1,
+        "3": 3,
+        "4": 4,
+        "5": 3,
+        "6": 35,
+        "7": 32,
+        "8": 107
+      },
+      "example_seeds": {
+        "round 6 claims": 0,
+        "round 6 inspection": 7,
+        "round 6 office": 21,
+        "round 8 claims": 178,
+        "round 8 inspection": 129,
+        "round 8 office": 3,
+        "win": 2
+      },
+      "incidents_with_spread_on_wins": {
+        "1": 3,
+        "2": 3189,
+        "3": 2699
+      },
+      "outcomes": {
+        "round 6 claims": 3079,
+        "round 6 inspection": 366,
+        "round 6 office": 227,
+        "round 8 claims": 11,
+        "round 8 inspection": 351,
+        "round 8 office": 75,
+        "win": 5891
+      },
+      "paired": {
+        "round 6 water -> round 6 claims": 3079,
+        "round 6 water -> round 6 inspection": 366,
+        "round 6 water -> round 6 office": 227,
+        "win -> round 8 claims": 11,
+        "win -> round 8 inspection": 351,
+        "win -> round 8 office": 75,
+        "win -> win": 5891
+      },
+      "purchases": {
+        "3R,4H": 10000
+      },
+      "sales": {
+        "B1/D2 E4/A2/D1 A3//": 3672,
+        "B1/D2 E4/A2/D1 A3///E5 D4/": 6328
+      },
+      "total_cash_on_wins": 67031
+    },
+    "one unit": {
+      "buildings_on_wins": {
+        "15": 32
+      },
+      "example_seeds": {
+        "round 4 water": 1,
+        "round 5 water": 0,
+        "round 6 water": 7,
+        "round 7 water": 5,
+        "round 8 water": 331,
+        "win": 146
+      },
+      "incidents_with_spread_on_wins": {
+        "3": 32
+      },
+      "outcomes": {
+        "round 4 water": 7527,
+        "round 5 water": 1429,
+        "round 6 water": 789,
+        "round 7 water": 189,
+        "round 8 water": 34,
+        "win": 32
+      },
+      "total_cash_on_wins": 529
+    },
+    "planner": {
+      "buildings_on_wins": {
+        "12": 2629,
+        "13": 3590,
+        "14": 1261,
+        "15": 838,
+        "16": 1231,
+        "17": 260,
+        "18": 189,
+        "19": 2
+      },
+      "distinct_dispatches_per_round": {
+        "1": 1,
+        "2": 1,
+        "3": 3,
+        "4": 4,
+        "5": 4,
+        "6": 33,
+        "7": 26,
+        "8": 84
+      },
+      "example_seeds": {
+        "win": 0
+      },
+      "incidents_with_spread_on_wins": {
+        "2": 288,
+        "3": 3577,
+        "4": 3640,
+        "5": 2495
+      },
+      "outcomes": {
+        "win": 10000
+      },
+      "paired": {
+        "round 6 water -> win": 3672,
+        "win -> win": 6328
+      },
+      "purchases": {
+        "3R": 4637,
+        "3R,5H": 5363
+      },
+      "sales": {
+        "D2/D1 E4/E5/D4 E2///C1 C2/": 10000
+      },
+      "total_cash_on_wins": 122388
+    },
+    "planner charter": {
+      "buildings_on_wins": {
+        "16": 1479,
+        "17": 1846,
+        "18": 1623,
+        "19": 2468,
+        "20": 515,
+        "21": 149,
+        "22": 8
+      },
+      "distinct_dispatches_per_round": {
+        "1": 1,
+        "2": 1,
+        "3": 3,
+        "4": 4,
+        "5": 6,
+        "6": 24,
+        "7": 56,
+        "8": 118
+      },
+      "example_seeds": {
+        "city charter": 3,
+        "win": 0
+      },
+      "incidents_with_spread_on_wins": {
+        "1": 89,
+        "2": 2283,
+        "3": 5139,
+        "4": 577
+      },
+      "outcomes": {
+        "city charter": 1912,
+        "win": 8088
+      },
+      "paired": {
+        "round 6 water -> city charter": 762,
+        "round 6 water -> win": 2910,
+        "round 7 water -> city charter": 910,
+        "round 7 water -> win": 3538,
+        "win -> city charter": 240,
+        "win -> win": 1640
+      },
+      "purchases": {
+        "3R": 536,
+        "3R,5H": 3942,
+        "3R,5H,6I": 473,
+        "3R,5H,7I": 948,
+        "3R,6H": 2823,
+        "3R,6H,7I": 591,
+        "3R,7H": 687
+      },
+      "sales": {
+        "D2/D1 E4/E5/D4 E2////C1 C2": 29,
+        "D2/D1 E4/E5/D4 E2///C1 C2/": 7504,
+        "D2/D1 E4/E5/D4 E2///C1/C2": 2467
+      },
+      "total_cash_on_wins": 36547
+    },
+    "planner one unit": {
+      "buildings_on_wins": {
+        "12": 368,
+        "13": 776,
+        "14": 366,
+        "15": 111,
+        "16": 173,
+        "17": 14,
+        "18": 12
+      },
+      "distinct_dispatches_per_round": {
+        "1": 1,
+        "2": 1,
+        "3": 3,
+        "4": 5,
+        "5": 6,
+        "6": 39,
+        "7": 46,
+        "8": 68
+      },
+      "example_seeds": {
+        "round 6 claims": 1,
+        "round 6 inspection": 7,
+        "round 6 office": 231,
+        "round 7 claims": 4,
+        "round 7 office": 3,
+        "round 8 claims": 6,
+        "round 8 inspection": 2,
+        "round 8 office": 25,
+        "win": 0
+      },
+      "incidents_with_spread_on_wins": {
+        "2": 30,
+        "3": 844,
+        "4": 574,
+        "5": 372
+      },
+      "outcomes": {
+        "round 6 claims": 2039,
+        "round 6 inspection": 303,
+        "round 6 office": 106,
+        "round 7 claims": 357,
+        "round 7 office": 1737,
+        "round 8 claims": 1319,
+        "round 8 inspection": 1724,
+        "round 8 office": 595,
+        "win": 1820
+      },
+      "paired": {
+        "round 4 water -> round 6 claims": 1358,
+        "round 4 water -> round 6 inspection": 183,
+        "round 4 water -> round 6 office": 106,
+        "round 4 water -> round 7 claims": 357,
+        "round 4 water -> round 7 office": 1737,
+        "round 4 water -> round 8 claims": 1319,
+        "round 4 water -> round 8 inspection": 1724,
+        "round 4 water -> round 8 office": 595,
+        "round 4 water -> win": 148,
+        "round 5 water -> round 6 claims": 274,
+        "round 5 water -> round 6 inspection": 49,
+        "round 5 water -> win": 1106,
+        "round 6 water -> round 6 claims": 345,
+        "round 6 water -> round 6 inspection": 63,
+        "round 6 water -> win": 381,
+        "round 7 water -> round 6 claims": 45,
+        "round 7 water -> round 6 inspection": 6,
+        "round 7 water -> win": 138,
+        "round 8 water -> round 6 claims": 10,
+        "round 8 water -> round 6 inspection": 1,
+        "round 8 water -> win": 23,
+        "win -> round 6 claims": 7,
+        "win -> round 6 inspection": 1,
+        "win -> win": 24
+      },
+      "purchases": {
+        "3R": 1498,
+        "3R,5H": 8502
+      },
+      "sales": {
+        "D2/D1 E4/E5/D4 E2//": 909,
+        "D2/D1 E4/E5/D4 E2///C1 C2/": 1672,
+        "D2/D1 E4/E5/D4 E2//D5": 263,
+        "D2/D1 E4/E5/D4 E2//D5/C5": 240,
+        "D2/D1 E4/E5/D4 E2//D5/C5/": 73,
+        "D2/D1 E4/E5/D4 E2//D5/C5/B5": 334,
+        "D2/D1 E4/E5/D4 E2/D5/": 1276,
+        "D2/D1 E4/E5/D4 E2/D5///": 7,
+        "D2/D1 E4/E5/D4 E2/D5///C5": 5,
+        "D2/D1 E4/E5/D4 E2/D5//C5": 1854,
+        "D2/D1 E4/E5/D4 E2/D5//C5/": 803,
+        "D2/D1 E4/E5/D4 E2/D5//C5/B5": 2564
+      },
+      "total_cash_on_wins": 22430
+    },
+    "reference": {
+      "buildings_on_wins": {
+        "15": 2960
+      },
+      "example_seeds": {
+        "round 4 sales": 1,
+        "round 5 water": 0,
+        "round 6 water": 4,
+        "win": 2
+      },
+      "incidents_with_spread_on_wins": {
+        "3": 2960
+      },
+      "outcomes": {
+        "round 4 sales": 3353,
+        "round 5 water": 1765,
+        "round 6 water": 1922,
+        "win": 2960
+      },
+      "total_cash_on_wins": 34106
+    }
+  },
+  "seeds": [
+    0,
+    9999
+  ]
+}
