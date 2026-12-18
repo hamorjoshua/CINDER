@@ -1,5 +1,6 @@
 import { mount, head, btn, go, row, money, stat } from './session.ts'
-import { board } from './art.ts'
+import { board, gear } from './art.ts'
+import './art.css'
 import {
   initial,
   step,
@@ -48,7 +49,7 @@ function panel(s: State) {
       head(
         `Incident ${s.round} · Up to ${cap} waves`,
         'Write policies',
-        'Tap a dotted building to inspect it. Each new policy costs £1 and counts toward the three-policy limit.',
+        'Tap a dotted property to inspect it. Each £1 policy counts toward the three-policy limit.',
       ) +
       (s.focus ? property(s, s.focus) : row('Sparks', sparks.split(' ').join(' · '))) +
       row(`New policies · ${s.sales.length}/2`, listed) +
@@ -58,7 +59,7 @@ function panel(s: State) {
   if (s.phase === 'office') {
     return (
       head('Office · Round ' + s.round, 'Invest in equipment', s.summary) +
-      `<div class="group">${s.shop.map((c) => btn('buy:' + c, card[c] + ' · £' + price[c] + '<small>' + effect[c] + '</small>', s.buy === c ? 'selected' : '', s.cash < price[c]!)).join('')}</div>
+      `<div class="group">${s.shop.map((c) => btn('buy:' + c, gear(c) + '<span>' + card[c] + ' · £' + price[c] + '<small>' + effect[c] + '</small></span>', s.buy === c ? 'kit selected' : 'kit', s.cash < price[c]!)).join('')}</div>
     <p>Buy one card or keep your cash. A purchase arrives in the next hand.</p><div class="actions">${go('next', `Next incident · £${s.cash - (price[s.buy] || 0)}`)}</div>`
     )
   }
@@ -73,9 +74,11 @@ function panel(s: State) {
           : targets.length >= (c === 'W' ? 2 : 1)
       return btn(
         'tool:' + c,
-        card[c] +
-          `<small>${targets.length ? targets.join(' · ') : c === '$' ? '£2 each · ' + remaining + ' left' : c === 'I' && (s.placed || s.site) ? 'At ' + (s.placed || s.site) : 'Available'}</small>`,
-        s.tool === c ? 'selected' : '',
+        gear(c) +
+          '<span>' +
+          card[c] +
+          `<small>${targets.length ? targets.join(' · ') : c === '$' ? '£2 each · ' + remaining + ' left' : c === 'I' && (s.placed || s.site) ? 'At ' + (s.placed || s.site) : 'Available'}</small></span>`,
+        s.tool === c ? 'kit selected' : 'kit',
         done,
       )
     })
@@ -96,7 +99,7 @@ function panel(s: State) {
             ? effect[s.tool] + ' Tap a target.'
             : s.moves.some((m) => m[0] === 'W' && m.length === 2)
               ? 'Tap the water cart again to supply a second threat.'
-              : 'Choose a response, then tap a target. Unused crews carry over to the next wave.',
+              : 'Choose a crew, then tap a threat on the map.',
     ) +
     `<div class="group two">${controls}</div>
    <div class="line">${btn('?hand', 'View draw', 'link')}${btn('clear', 'Clear assignments', 'link', !s.moves.length && !s.placed)}</div>` +

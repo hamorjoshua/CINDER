@@ -22,6 +22,12 @@ The project follows the TypeScript and Vite layout of PLIMSOLL, HARGREAVES and K
 
 The Pages workflow builds and tests pushes to `main` and supports a manual run. Select GitHub Actions as the Pages source before publishing.
 
+## Artwork
+
+The city and its ruins share the same five-by-five grid. Each plot uses the same coordinates before and after a fire. The crew and equipment buttons use the first two rows of the stock sheet.
+
+The service worker caches the illustrations in `public/art/` for offline play. The production build checks the Apple touch icon, browser icon, manifest icons, launch screens and their cache entries before deployment.
+
 ## Verify the rules
 
 - `npm test` checks the game engine against recorded plays and verifies Python-compatible seeded shuffles across a save and reload.

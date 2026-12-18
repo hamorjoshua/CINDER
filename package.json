@@ -10,7 +10,7 @@
     "dev": "node scripts/assets.mjs && vite",
     "check": "tsc --noEmit",
     "test": "node --test",
-    "build": "npm run check && node scripts/assets.mjs && vite build",
+    "build": "npm run check && node scripts/assets.mjs && vite build && node scripts/check-icons.mjs",
     "preview": "vite preview",
     "balance": "python3 trials.py"
   },

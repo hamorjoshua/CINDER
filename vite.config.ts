@@ -7,9 +7,9 @@ export default defineConfig({
       name: 'Cinder',
       shortName: 'Cinder',
       cachePrefix: 'cinder',
-      theme: '#232f39',
-      background: '#f4eddb',
-      bar: '#232f39',
+      theme: '#192d39',
+      background: '#f5ead4',
+      bar: '#192d39',
     }),
   ],
 })

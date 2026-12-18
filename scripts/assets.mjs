@@ -3,13 +3,34 @@ import { PNG } from 'pngjs'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 
 const master = PNG.sync.read(readFileSync('public/icon-512.png'))
+if (master.width !== 512 || master.height !== 512)
+  throw new Error('Expected a 512px square app icon')
+
+// Average each output pixel's footprint so gold lines survive at home-screen size.
 function icon(size) {
   const png = new PNG({ width: size, height: size })
-  for (let y = 0; y < size; y++)
+  const scale = master.width / size
+  for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
-      const i = (Math.floor((y * 512) / size) * 512 + Math.floor((x * 512) / size)) * 4
-      master.data.copy(png.data, (y * size + x) * 4, i, i + 4)
+      const left = x * scale,
+        top = y * scale,
+        right = (x + 1) * scale,
+        bottom = (y + 1) * scale
+      const rgb = [0, 0, 0]
+      for (let j = Math.floor(top); j < bottom; j++) {
+        const height = Math.min(j + 1, bottom) - Math.max(j, top)
+        for (let i = Math.floor(left); i < right; i++) {
+          const width = Math.min(i + 1, right) - Math.max(i, left)
+          const weight = (width * height) / (scale * scale)
+          const from = 4 * (j * master.width + i)
+          for (let c = 0; c < 3; c++) rgb[c] += master.data[from + c] * weight
+        }
+      }
+      const to = 4 * (y * size + x)
+      for (let c = 0; c < 3; c++) png.data[to + c] = Math.round(rgb[c])
+      png.data[to + 3] = 255
     }
+  }
   return png
 }
 const save = (path, image) =>

@@ -455,145 +455,6 @@ article input {
   }
 }
 
-:root {
-  --ink: #232f39;
-  --accent: #a03c25;
-}
-.fireboard {
-  padding: 0 3% 6px;
-  background: linear-gradient(#43444a, #263641);
-  color: #fff5d9;
-}
-.forecast,
-.legend {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 4px;
-}
-.forecast strong {
-  font: 550 1.14rem Display;
-}
-.forecast button.link {
-  color: #fee4aa;
-  font-size: 0.86rem;
-}
-.blocks {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 4px;
-  position: relative;
-}
-button.tile {
-  position: relative;
-  min-height: 0;
-  display: block;
-  box-shadow:
-    inset 0 0 0 1px #a9824c,
-    0 2px #182635;
-  background: #d7be92;
-  color: #473b2e;
-  border: 0;
-  padding: 0;
-  border-radius: 5px;
-  overflow: hidden;
-}
-.tile svg {
-  width: 100%;
-  display: block;
-}
-.tile .address {
-  position: absolute;
-  left: 5%;
-  top: 5%;
-  font-size: 0.75rem;
-  font-weight: 850;
-}
-.tile.owned {
-  background: #bfd0c5;
-  box-shadow: inset 0 0 0 1px #638699;
-}
-.tile.quote:after {
-  content: '';
-  display: block;
-  position: absolute;
-  top: 8%;
-  right: 8%;
-  background: #fffdf3;
-  border-radius: 50%;
-  width: 10%;
-  height: 10%;
-  outline: 1px solid #826438;
-}
-.tile.pending {
-  background: #b6d68d;
-  box-shadow: inset 0 0 0 3px #558252;
-}
-.tile.hot {
-  background: #ffc194;
-  box-shadow: inset 0 0 0 2px #de5a30;
-}
-.tile.ash {
-  background: #ae9f87;
-}
-.tile.marked {
-  outline: 3px solid white;
-  z-index: 3;
-}
-.tile.safe {
-  background: #b1dedb;
-  box-shadow: inset 0 0 0 2px #49b1a8;
-}
-.tile strong,
-.tile .tank {
-  position: absolute;
-  bottom: 2px;
-  right: 2px;
-  background: #9f3019;
-  color: white;
-  font-weight: 800;
-  font-size: 0.77rem;
-  line-height: 1.25;
-  padding: 2px 5px;
-  border-radius: 5px;
-}
-.tile.nextfire strong {
-  background: #71351d;
-}
-.tile.safe strong,
-.tile .tank {
-  background: #186761;
-}
-.tile .tank {
-  right: initial;
-  left: 2px;
-}
-.road {
-  position: absolute;
-  left: 60%;
-  top: 0;
-  width: 5px;
-  bottom: 0;
-  transform: translateX(-10%);
-  pointer-events: none;
-  background: linear-gradient(#f2dba0 39.7%, transparent 39.7% 60.3%, #f2dba0 60.3%);
-}
-.legend {
-  font-size: 0.76rem;
-  margin: 8px 0 3px;
-  color: #fff3d6;
-}
-.legend i {
-  display: inline-block;
-  background: #bfd0c5;
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-  vertical-align: baseline;
-}
-.legend span:nth-child(2) i {
-  background: #ed734b;
-}
 .property {
   background: #fff9e9;
   border: 1px solid var(--line);
@@ -606,18 +467,6 @@ button.tile {
 .property b {
   font-size: 0.88rem;
 }
-@media (max-height: 750px) and (max-width: 819px) {
-  .fireboard {
-    padding-inline: 7%;
-  }
-}
-@media (min-width: 820px) {
-  .fireboard {
-    max-height: calc(100dvh - 170px);
-    overflow: auto;
-  }
-}
-
 /* Leave the whole board in view while the decision tray scrolls.
    Short landscape windows scroll as one page instead. */
 @media (max-width: 819px) and (min-height: 670px) and (orientation: portrait) {
@@ -634,17 +483,5 @@ button.tile {
 @media (min-width: 820px) and (min-height: 485px) {
   main > #board {
     margin: 0 auto;
-  }
-}
-
-@media (max-width: 819px) and (min-height: 670px) and (orientation: portrait) {
-  main > #board {
-    max-width: min(540px, 52dvh);
-    background: var(--bar);
-  }
-}
-@media (min-width: 820px) and (min-height: 485px) {
-  main > #board {
-    max-width: min(550px, max(300px, calc(98dvh - 260px)));
   }
 }
