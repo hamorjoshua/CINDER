@@ -1,10 +1,11 @@
 """Visible-information planning and published controls for CINDER."""
 from functools import lru_cache
 from itertools import combinations
-from city import City, FORECAST, MAP, VALUE, SITES, Wave, resolve, threats, spread, neighbors
+from city import City, MAP, PRICE, VALUE, SITES, Wave, resolve, threats, spread, neighbors
 
 SALES = ["B1", "D2 E4", "A2", "D1 A3", "", "", "E5 D4", ""]
 RH = {3: "R", 4: "H"}
+CROSSWINDS_QUOTES = "D2 D1 E4 E5 D4 E2 C1 C2 B4 A2 A5 B5 B1 A3 C4".split()
 FIRST = [Wave((("B", "E1"),)), Wave((("S", "C3"),))]
 
 
@@ -93,10 +94,14 @@ def allocations(demand, crews, left, site):
 
 
 @lru_cache(300000)
-def best(rnd, city, policies, dead, crews, left, site, demand, waves, budget):
+def best(wind, city, policies, dead, crews, left, site, demand, waves, budget, hard=False):
     """Search to the end of the current incident. All waves share one budget."""
     if not demand or not waves:
         return (0, 0, 0), ()
+    # A soft budget is a preference for keeping office and sales reserves.
+    # A hard budget is the actual purse before this wave's assignments.
+    if hard:
+        left = min(left, budget // 2)
     best_score, best_plan = None, None
     need = dict(demand)
     for moves, lost in allocations(demand, crews, left, site):
@@ -112,40 +117,86 @@ def best(rnd, city, policies, dead, crews, left, site, demand, waves, budget):
         after = dead | fallen
         nxt = ()
         if waves > 1 and fire:
-            heat = spread(fire, after, FORECAST[rnd - 1][0])
+            heat = spread(fire, after, wind)
             nxt = tuple(threats(heat, after).items())
         future, path = (0, 0, 0), ()
-        if nxt:
-            future, path = best(rnd, city, policies - fallen, after, cards, water, loc,
-                                nxt, waves - 1, max(0, budget - cost - 2 * (left - water)))
+        remaining = budget - cost - 2 * (left - water)
+        if nxt and (not hard or remaining >= 0):
+            future, path = best(wind, city, policies - fallen, after, cards, water, loc,
+                                nxt, waves - 1, max(0, remaining), hard)
         loss = len(claims) + future[0]
         charge = cost + (left - water) * 2 + future[1]
         damage = len(fallen) + future[2]
         score = (charge > budget, loss, charge * 2 + damage * (6 if city else 1), damage, charge)
         if best_score is None or score < best_score:
             best_score = score
-            best_plan = ((loss, charge, damage), (wave,) + path)
+            # Keep the per-wave bills to check water before claims, including
+            # which planned orders the company can still reach.
+            best_plan = ((loss, charge, damage), ((wave, 2 * (left - water), cost),) + path)
             if not (loss or charge or damage):
                 break
     return best_plan
 
 
-def dispatch(board):
-    _, waves, sparks = FORECAST[board.rnd - 1]
+def dispatch(board, *, firebreak=False, published=False):
+    wind, waves, sparks = board.forecast
     need = threats({p: 2 for p in sparks.split()}, board.dead)
     reserve = 6 - len(board.policies) // 3
-    if board.city and board.rnd == 5 and "B1" not in board.policies:
+    if board.season == "original" and board.city and board.rnd == 5 and "B1" not in board.policies:
         # Reserve cash for the brigade and the two pre-inspection sales.
         reserve += 5
     if board.rnd == 7:
         reserve += max(0, 12 - len(board.policies))
     budget = max(0, min(board.limit * 2, board.cash - reserve))
-    _, plan = best(board.rnd, board.city, board.policies, board.dead, board.crews,
-                   board.limit, None, tuple(need.items()), waves, budget)
-    return plan
+    # In Crosswinds both strategies conserve cash in the third incident.
+    # A break at A4 cuts the northbound route and cancels a later spark.
+    civic = board.city and not (board.season == "crosswinds" and board.rnd == 3)
+
+    def search(dead, demand, cap):
+        args = (wind, civic, board.policies, dead, board.crews, board.limit, None,
+                tuple(demand.items()), cap)
+        (_, bill, _), plan = best(*args, budget)
+        if bill > board.cash and not published:
+            cash = board.cash
+            for _, water, claims in plan:
+                if water > cash:
+                    # Give up the reserve and search again with the real
+                    # purse as a hard limit on each water purchase.
+                    _, plan = best(*args, board.cash, True)
+                    break
+                cash -= water + claims
+                if cash < 0:  # This legal claim ends play before later orders.
+                    break
+        return tuple(wave for wave, _, _ in plan)
+
+    # Optional forecast-aware comparison. C4 will ignite again in the west
+    # wind. Beside an insured B3, let the uninsured yard go a round early.
+    # Without demolition the crew still has to contain the eastbound fire.
+    if (firebreak and board.season == "crosswinds" and board.rnd == 7
+            and "B3" in board.policies and "C4" not in board.policies
+            and set(need) == {"C4"}):
+        if "X" in board.crews:
+            return (Wave((("X", "C4"),)),)
+        dead = board.dead | {"C4"}
+        following = threats(spread({"C4"}, dead, wind), dead)
+        return (Wave(),) + search(dead, following, waves - 1)
+
+    return search(board.dead, need, waves)
 
 
 def sales(board):
+    if board.season == "crosswinds":
+        # Delay the cheaper E2 sale for a deeper round-four hand. Leave the
+        # western corridors open. Quote again if a fire has cut off a sale.
+        target = (6, 8, 9, 10, 10, 10, 12, 12)[board.rnd - 1]
+        count = min(2, board.cash, max(0, target - len(board.policies)))
+        sparks = board.forecast[2].split()
+
+        def quote(p):
+            rank = CROSSWINDS_QUOTES.index(p) if p in CROSSWINDS_QUOTES else len(CROSSWINDS_QUOTES)
+            return (p in sparks, rank, p)
+
+        return sorted(board.quotes(), key=quote)[:count]
     if board.rnd <= 4:
         return ["D2", "D1 E4", "E5", "D4 E2"][board.rnd - 1].split()
     count = min(2, board.cash, max(0, (10 if board.rnd <= 6 else 12) - len(board.policies)))
@@ -153,13 +204,18 @@ def sales(board):
     if (board.rnd == 7 and board.city and count == 2 and board.cash >= 4
             and len(board.dead) >= 6 and "I" in board.shop):
         count = 1
-    risks = set(FORECAST[board.rnd - 1][2].split())
+    risks = set(board.forecast[2].split())
     def priority(p):
         return (p in risks, p not in ("C1", "C2"), -VALUE[MAP[p]], p)
     return sorted(board.quotes(), key=priority)[:count]
 
 
 def equipment(b):
+    if b.season == "crosswinds":
+        # An engine can cover C4 in the west wind. Hold the extra brigade
+        # until the two adjoining districts are both exposed in round 7.
+        item = {3: "R", 6: "H"}.get(b.rnd)
+        return item if item and b.cash >= PRICE[item] else ""
     if b.rnd == 3:
         return "R"
     if b.rnd == 5 and b.cash >= 3:
@@ -177,8 +233,16 @@ def equipment(b):
     return ""
 
 
-def play(seed, adaptive=False, city=False, limit=2, purchases=RH, dispatch_only=False):
-    game = City(seed, limit, city)
+def play(seed, adaptive=None, city=False, limit=2, purchases=RH, dispatch_only=False,
+         season="original", firebreak=False, published=False):
+    game = City(seed, limit, city, season=season)
+    # The printed priorities and sales are a replay of the original only.
+    if adaptive is None:
+        adaptive = season != "original"
+    if season != "original" and (not adaptive or dispatch_only or published):
+        raise ValueError("The published controls require the original season")
+    if firebreak and season != "crosswinds":
+        raise ValueError("The C4 firebreak comparison requires Crosswinds")
     while not game.result:
         rnd = game.rnd
         quotes = sales(game.board()) if adaptive else SALES[rnd - 1].split()
@@ -186,14 +250,14 @@ def play(seed, adaptive=False, city=False, limit=2, purchases=RH, dispatch_only=
             game.result = f"round {rnd} sales"
             break
         board = game.reveal(quotes)
-        if (adaptive or dispatch_only) and rnd >= 4:
-            plan = dispatch(board)
+        if season == "crosswinds" or ((adaptive or dispatch_only) and rnd >= 4):
+            plan = dispatch(board, firebreak=firebreak, published=published)
         else:
             plan = scripted(board)
         if plan is None:
             game.result = f"round {rnd} water"
             break
-        game.fire(plan)
+        game.fire(plan, published=published)
         if not game.result:
             item = equipment(game.board()) if adaptive else purchases.get(rnd, "")
             game.equip(item)

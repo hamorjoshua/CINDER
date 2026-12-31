@@ -2,10 +2,9 @@
   --illustration: url('/art/city.webp');
   --ash: url('/art/ash.webp');
   --pieces: url('/art/stock.webp');
-}
-
-:root {
-  --gilt: #f1c57f;
+  --ink: #192d39;
+  --accent: #993819;
+  --gilt: #efbe73;
   --white: #fff9e9;
 }
 body {
@@ -23,6 +22,7 @@ main {
 .nav h1 {
   font-size: 1.65rem;
   color: #fff5dc;
+  margin-right: 0;
 }
 .nav .tool {
   color: #f8e4b9;
@@ -155,11 +155,6 @@ button.link {
   }
 }
 
-:root {
-  --ink: #192d39;
-  --accent: #993819;
-  --gilt: #efbe73;
-}
 .nav h1 {
   text-transform: uppercase;
   font-variation-settings:
@@ -229,6 +224,7 @@ button.link {
 }
 .town .plot.marked {
   outline: 3px solid #f6ffe3;
+  outline-offset: -4px;
   box-shadow: inset 0 0 0 5px #12354b;
   z-index: 4;
 }
@@ -285,7 +281,9 @@ button.link {
     inset 0 -20px 10px #0e87aa9e;
 }
 .town button.warn {
-  box-shadow: inset 0 0 0 2px #ffae36;
+  box-shadow:
+    inset 0 0 0 3px #ffae36,
+    inset 0 -16px 15px #86431070;
 }
 .alarm,
 .coming,
@@ -294,7 +292,7 @@ button.link {
   justify-content: center;
   align-items: center;
   position: absolute;
-  bottom: 5%;
+  bottom: 16%;
   left: 50%;
   transform: translateX(-50%);
   background: #921e0c;
@@ -308,8 +306,11 @@ button.link {
   gap: 3px;
   white-space: nowrap;
 }
+.alarm {
+  min-height: 23%;
+}
 .alarm svg {
-  width: 1.65em;
+  width: 1.48em;
   margin-top: -10px;
   filter: drop-shadow(0 1px 0.6px #692209);
 }
@@ -359,6 +360,9 @@ button.link {
   width: 14px;
   color: #164a68;
 }
+.key svg.barrier {
+  color: #ffedbf;
+}
 .key i {
   position: static;
   display: inline-block;
@@ -384,7 +388,10 @@ button.link {
 .kit:disabled {
   opacity: 0.66;
 }
-@media (max-height: 810px) and (orientation: portrait) {
+@media (max-height: 835px) and (orientation: portrait) {
+  #top {
+    padding-block: 6px;
+  }
   .key {
     height: 27px;
   }
@@ -405,7 +412,7 @@ button.link {
     background: var(--bar);
   }
   .atlas {
-    max-width: min(100%, 50dvh);
+    max-width: min(100%, max(320px, 100dvh - 432px), 50dvh);
     margin: auto;
   }
 }
@@ -420,4 +427,471 @@ button.link {
 }
 #bottom .kit .token {
   border-radius: 4px;
+}
+
+/* Season picker and incident report */
+.nav .season-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gilt);
+  background: none;
+  margin-right: auto;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  font-weight: 650;
+  padding: 0 15px;
+}
+.season-switch svg {
+  width: 11px;
+}
+.season-switch::before {
+  content: '';
+  height: 17px;
+  width: 1px;
+  background: #efbe7370;
+  margin-right: 6px;
+}
+.season-options {
+  display: flex;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  margin: 16px 0;
+}
+.season-options legend {
+  font-weight: 700;
+}
+.season-options label {
+  display: flex;
+  flex: 1;
+  gap: 7px;
+  padding: 9px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin: 6px 0 0;
+  cursor: pointer;
+}
+.season-options input {
+  width: 15px;
+  height: 15px;
+  min-height: 0;
+  margin: 3px 0;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+.season-options label:has(:checked),
+.forecast-row.current {
+  background: #fbebcc;
+  box-shadow: inset 0 0 0 1px var(--accent);
+  border-color: var(--accent);
+}
+.season-options small {
+  font-weight: 550;
+  font-size: 0.8rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.forecast-row .row {
+  padding: 10px 5px;
+}
+.forecast-row s {
+  text-decoration-thickness: 2px;
+  color: var(--dim);
+}
+.brief {
+  padding: 11px 13px;
+  background: linear-gradient(110deg, #fff9eabf, #fff9e94a);
+  border-block: 1px solid #c191525c;
+  margin: 14px 0 6px;
+}
+.brief .line {
+  padding: 0;
+  align-items: baseline;
+}
+.brief .line strong {
+  font:
+    650 1.14rem/1.3 Display,
+    Georgia,
+    serif;
+  text-align: right;
+}
+.brief .line b {
+  flex: none;
+  color: var(--accent);
+}
+.brief p {
+  margin-top: 4px;
+}
+.danger {
+  color: var(--red);
+}
+.projection {
+  font-size: 0.9rem;
+  font-weight: 650;
+  margin-top: 10px;
+}
+.preview {
+  margin: 0 0 3px;
+}
+.dispatch-head {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: center;
+}
+.dispatch-head .heading {
+  margin: 0;
+}
+.dispatch-head h2 {
+  font-size: clamp(1.25rem, 5.7vw, 1.58rem);
+}
+.hint {
+  margin-top: 7px;
+}
+.settle {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 10px;
+}
+.settle .budget {
+  align-items: flex-start;
+  flex-direction: column;
+  padding: 0;
+  gap: 3px;
+  font-size: 1rem;
+  color: var(--ink);
+  text-decoration: none;
+  text-align: left;
+}
+.budget span {
+  font-size: 0.84rem;
+  font-weight: 550;
+  color: var(--dim);
+}
+.budget i {
+  display: inline-grid;
+  place-items: center;
+  border: 1.5px solid;
+  border-radius: 50%;
+  font:
+    700 0.78rem/1 Display,
+    serif;
+  color: var(--accent);
+  width: 1.35em;
+  height: 1.35em;
+  margin-left: 3px;
+  vertical-align: 1px;
+}
+.budget.risk b {
+  color: var(--red);
+}
+.settle button.go {
+  flex: 0 1 45%;
+}
+.property .line {
+  min-height: 42px;
+}
+
+/* Forecast and live dispatch use the same fire paths as the rules. */
+.town .routes {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px #130b05ab);
+}
+.routes path {
+  fill: #ffbf43;
+  stroke: #5a240d;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.routes path:first-child {
+  stroke-width: 6;
+  stroke: #fff3cb;
+}
+.routes .stopped path:last-child {
+  fill: #c6f4ed;
+  stroke: #133d46;
+}
+.town button.clearing {
+  box-shadow:
+    inset 0 0 0 3px #192d39,
+    inset 0 -30px 20px #192d39ba;
+}
+.clearing .alarm {
+  background: var(--ink);
+  font-size: clamp(9px, 2.6cqw, 13px);
+}
+.clearing .alarm svg {
+  width: 1.18em;
+  margin: 0;
+}
+.alarm:has(+ .again) {
+  bottom: 6%;
+}
+.coming.again {
+  bottom: 48%;
+}
+.coming.averted {
+  background: #e4f6d8;
+  color: #11573b;
+  border-color: #2f6244;
+}
+.key .next-key {
+  background: #ffcf6a;
+  border: 1px solid #ffebbe;
+  border-radius: 2px;
+  height: 10px;
+}
+.plot .ruin {
+  position: absolute;
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  bottom: 16%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ffedbf;
+  padding: 2px 5px;
+  background: #182a35ef;
+  border: 1px solid #eacf9999;
+  font-size: clamp(10px, 2.9cqw, 14px);
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.ruin svg {
+  width: 1.18em;
+}
+.plot .ruin.stopped {
+  color: #d9fff9;
+  background: #165459;
+}
+.town .plot.fresh-loss::before {
+  box-shadow:
+    inset 0 0 0 3px #8e341b,
+    inset 0 -20px 15px #94381361;
+}
+
+/* The eight bars are both a miniature skyline and round selectors. */
+.history {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+.history .line b {
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+.timeline {
+  display: flex;
+  gap: 3px;
+  margin: 6px 0 9px;
+}
+.timeline button {
+  min-width: 0;
+  flex: 1;
+  max-width: 64px;
+  padding: 4px;
+  font-size: 0.88rem;
+}
+.timeline button[aria-pressed='true'] {
+  color: white;
+  background: var(--bar);
+}
+.bar-chart {
+  background: #ad926227;
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 3px;
+  height: 28px;
+}
+.bar-chart i {
+  width: 100%;
+  background: var(--accent);
+}
+[aria-pressed='true'] .bar-chart i {
+  background: var(--gilt);
+}
+.history > p + .line {
+  margin-top: 10px;
+}
+@media (max-width: 480px) {
+  .nav .season-switch {
+    padding: 0 7px;
+    font-size: 0.86rem;
+    gap: 4px;
+  }
+  .season-switch::before {
+    margin-right: 3px;
+  }
+  .nav h1 {
+    font-size: 1.42rem;
+  }
+  .key {
+    font-size: 0.74rem;
+    padding-inline: 8px;
+  }
+  .key span {
+    gap: 3px;
+  }
+  .key svg {
+    width: 12px;
+  }
+  .brief {
+    padding: 9px 10px;
+    margin-top: 8px;
+  }
+  .history {
+    margin-top: 8px;
+  }
+  .season-options label {
+    font-size: 0.9rem;
+    padding: 7px;
+  }
+}
+@media (max-width: 405px) {
+  .nav {
+    position: relative;
+  }
+  .nav h1 {
+    margin: -13px auto 0 0;
+  }
+  .nav .season-switch {
+    position: absolute;
+    left: 5px;
+    padding: 24px 8px 1px;
+    font-size: 0.78rem;
+  }
+  .season-switch::before {
+    display: none;
+  }
+  .season-switch svg {
+    width: 9px;
+  }
+  .season-options {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+.case-link {
+  text-align: center;
+  margin-top: 7px;
+}
+.case {
+  text-align: left;
+  padding: 12px 14px;
+}
+.case small {
+  color: var(--accent);
+  font-weight: 750;
+  margin-top: 0;
+}
+.case strong {
+  display: block;
+  font:
+    650 1.28rem Display,
+    Georgia,
+    serif;
+  margin: 5px 0;
+}
+.case span {
+  color: var(--dim);
+  font-weight: 500;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* Leave the active map in place while scrolling the response list. */
+@media (max-width: 819px) and (orientation: portrait) {
+  #bottom {
+    padding-top: 10px;
+  }
+  .heading {
+    margin-bottom: 7px;
+  }
+  .heading h2 {
+    font-size: 1.55rem;
+  }
+  .heading p,
+  .brief p {
+    margin-top: 3px;
+  }
+  .heading small {
+    margin-bottom: 3px;
+  }
+  .brief {
+    margin-block: 7px 4px;
+    padding: 6px 9px;
+  }
+  #bottom[data-phase='sales'] .actions {
+    margin-top: 6px;
+  }
+  #bottom .kit .token {
+    width: 34px;
+  }
+  #bottom .kit {
+    gap: 6px;
+    min-height: 51px;
+    padding: 5px 7px;
+    font-size: 0.94rem;
+  }
+  #bottom .two + .line,
+  #bottom .hint + .line {
+    padding: 0;
+  }
+  #bottom .two {
+    margin-bottom: 0;
+  }
+}
+@media (max-width: 819px) and (orientation: portrait) and (min-height: 730px),
+  (min-width: 820px) and (min-height: 485px) {
+  #bottom[data-phase='wave'] {
+    padding-bottom: 0;
+    scroll-padding-bottom: 76px;
+  }
+  .settle {
+    position: sticky;
+    bottom: 0;
+    background: var(--paper);
+    box-shadow: 0 -6px 10px -7px #5c3f20a8;
+    padding-block: 9px 12px;
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+}
+@media (max-width: 365px) {
+  .settle {
+    margin-inline: -11px;
+    padding-inline: 11px;
+  }
+}
+
+/* Compare matching rounds only after finishing a replay. */
+.comparison {
+  border-left: 3px solid var(--bar);
+  padding: 9px 12px;
+  margin: 6px 0;
+  background: #fff9e9a8;
+}
+.comparison p {
+  margin-top: 4px;
+}
+.plot.gained .addr,
+.plot.lost .addr {
+  background: var(--green);
+  color: #fff;
+  border: 1px solid #fbf0cf;
+}
+.plot.lost .addr {
+  background: var(--red);
+}
+button.replay {
+  margin-top: 12px;
+  width: 100%;
 }
