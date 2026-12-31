@@ -1,0 +1,23 @@
+{
+  "targets": [10, 11, 12],
+  "expiring": 3,
+  "reserve": 8,
+  "confidence": { "initial": 70, "loss": 6, "rescue": 4, "threshold": 50 },
+  "projects": {
+    "timber":    { "name": "Timber cottage", "cost": 1, "kind": "C" },
+    "brick":     { "name": "Brick building", "cost": 4, "kind": "B" },
+    "warehouse": { "name": "Warehouse",      "cost": 3, "kind": "W" },
+    "square":    { "name": "Public square",  "cost": 1, "kind": "" },
+    "cistern":   { "name": "Cistern",        "cost": 5, "kind": "" }
+  },
+  "summer": [
+    ["South", 2, "B1 D1"],
+    ["West", 3, "C2 E4"],
+    ["East", 3, "A3 B5 D4 E2"],
+    ["North", 3, "B4 C5 D3"],
+    ["South", 3, "A2 E3"],
+    ["West", 3, "C4 D1 E5"],
+    ["East", 4, "A3 B2 C1 D5"],
+    ["North", 4, "A5 C5 D4 E4"]
+  ]
+}

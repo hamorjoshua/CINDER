@@ -1,0 +1,412 @@
+{
+  "seeds": [
+    0,
+    9999
+  ],
+  "strategies": {
+    "confidence": {
+      "all": {
+        "at_least_16": 1176,
+        "below_50": 8819,
+        "blocked_sparks": 47125,
+        "capped_rounds": 10869,
+        "cash": 118119,
+        "claims": 10000,
+        "competing_after_opening": 3053,
+        "competing_second_waves": 3053,
+        "confidence": 308884,
+        "constrained": 5133,
+        "demolitions": 13809,
+        "had_competition": 3053,
+        "had_later_competition": 3053,
+        "low_demand": 7577,
+        "policies": 120000,
+        "premiums": 563025,
+        "recovered": 1841,
+        "second_waves": 38107,
+        "shielding_rescues": 2167,
+        "standing": 133792,
+        "uninsured_rescues": 61533,
+        "water_spend": 113684
+      },
+      "joint": {
+        "extra_cash": -4269,
+        "extra_standing": -2206,
+        "more_standing_less_cash": 220
+      },
+      "outcomes": {
+        "win": 10000
+      },
+      "paired": {
+        "both": 10000
+      },
+      "wins": {
+        "at_least_16": 1176,
+        "below_50": 8819,
+        "blocked_sparks": 47125,
+        "capped_rounds": 10869,
+        "cash": 118119,
+        "claims": 10000,
+        "competing_after_opening": 3053,
+        "competing_second_waves": 3053,
+        "confidence": 308884,
+        "constrained": 5133,
+        "demolitions": 13809,
+        "had_competition": 3053,
+        "had_later_competition": 3053,
+        "low_demand": 7577,
+        "policies": 120000,
+        "premiums": 563025,
+        "recovered": 1841,
+        "second_waves": 38107,
+        "shielding_rescues": 2167,
+        "standing": 133792,
+        "uninsured_rescues": 61533,
+        "water_spend": 113684
+      }
+    },
+    "confidence_civic": {
+      "all": {
+        "at_least_16": 7545,
+        "below_50": 2305,
+        "blocked_sparks": 38723,
+        "capped_rounds": 1472,
+        "cash": 62494,
+        "claims": 10000,
+        "competing_after_opening": 5203,
+        "competing_second_waves": 5203,
+        "confidence": 612228,
+        "constrained": 1207,
+        "demolitions": 13082,
+        "had_competition": 5092,
+        "had_later_competition": 5092,
+        "low_demand": 1376,
+        "policies": 120000,
+        "premiums": 563025,
+        "recovered": 1111,
+        "second_waves": 28876,
+        "shielding_rescues": 3962,
+        "standing": 165994,
+        "uninsured_rescues": 89078,
+        "water_spend": 173132
+      },
+      "joint": {
+        "extra_cash": -813,
+        "extra_standing": -587,
+        "more_standing_less_cash": 22
+      },
+      "outcomes": {
+        "win": 10000
+      },
+      "paired": {
+        "both": 10000
+      },
+      "wins": {
+        "at_least_16": 7545,
+        "below_50": 2305,
+        "blocked_sparks": 38723,
+        "capped_rounds": 1472,
+        "cash": 62494,
+        "claims": 10000,
+        "competing_after_opening": 5203,
+        "competing_second_waves": 5203,
+        "confidence": 612228,
+        "constrained": 1207,
+        "demolitions": 13082,
+        "had_competition": 5092,
+        "had_later_competition": 5092,
+        "low_demand": 1376,
+        "policies": 120000,
+        "premiums": 563025,
+        "recovered": 1111,
+        "second_waves": 28876,
+        "shielding_rescues": 3962,
+        "standing": 165994,
+        "uninsured_rescues": 89078,
+        "water_spend": 173132
+      }
+    },
+    "reserve": {
+      "all": {
+        "at_least_16": 1682,
+        "blocked_sparks": 47125,
+        "cash": 122388,
+        "claims": 10000,
+        "competing_after_opening": 604,
+        "competing_second_waves": 604,
+        "demolitions": 14081,
+        "exhausted": 282,
+        "had_competition": 604,
+        "had_later_competition": 604,
+        "over_two": 0,
+        "policies": 120000,
+        "premiums": 563025,
+        "second_waves": 38342,
+        "shielding_rescues": 1294,
+        "standing": 135998,
+        "started_dry": 0,
+        "uninsured_rescues": 62019,
+        "unused": 22726,
+        "water_spend": 114548
+      },
+      "joint": {
+        "extra_cash": 0,
+        "extra_standing": 0,
+        "more_standing_less_cash": 0
+      },
+      "outcomes": {
+        "win": 10000
+      },
+      "paired": {
+        "both": 10000
+      },
+      "wins": {
+        "at_least_16": 1682,
+        "blocked_sparks": 47125,
+        "cash": 122388,
+        "claims": 10000,
+        "competing_after_opening": 604,
+        "competing_second_waves": 604,
+        "demolitions": 14081,
+        "exhausted": 282,
+        "had_competition": 604,
+        "had_later_competition": 604,
+        "over_two": 0,
+        "policies": 120000,
+        "premiums": 563025,
+        "second_waves": 38342,
+        "shielding_rescues": 1294,
+        "standing": 135998,
+        "started_dry": 0,
+        "uninsured_rescues": 62019,
+        "unused": 22726,
+        "water_spend": 114548
+      }
+    },
+    "reserve_civic": {
+      "all": {
+        "at_least_16": 3963,
+        "blocked_sparks": 36639,
+        "cash": 43170,
+        "claims": 45818,
+        "competing_after_opening": 1980,
+        "competing_second_waves": 1980,
+        "demolitions": 13010,
+        "exhausted": 9855,
+        "had_competition": 1940,
+        "had_later_competition": 1940,
+        "over_two": 7096,
+        "policies": 115115,
+        "premiums": 559980,
+        "second_waves": 27839,
+        "shielding_rescues": 3202,
+        "standing": 149211,
+        "started_dry": 8223,
+        "uninsured_rescues": 82329,
+        "unused": 169,
+        "water_spend": 159662
+      },
+      "joint": {
+        "extra_cash": 6005,
+        "extra_standing": -13042,
+        "more_standing_less_cash": 702
+      },
+      "outcomes": {
+        "round 7 claims": 433,
+        "round 7 office": 14,
+        "round 8 claims": 2204,
+        "round 8 inspection": 183,
+        "round 8 office": 309,
+        "win": 6857
+      },
+      "paired": {
+        "both": 6857,
+        "control_only": 3143
+      },
+      "wins": {
+        "at_least_16": 3068,
+        "blocked_sparks": 25438,
+        "cash": 51265,
+        "claims": 6857,
+        "competing_after_opening": 1533,
+        "competing_second_waves": 1533,
+        "demolitions": 9119,
+        "exhausted": 6712,
+        "had_competition": 1493,
+        "had_later_competition": 1493,
+        "over_two": 4498,
+        "policies": 82284,
+        "premiums": 385989,
+        "second_waves": 19196,
+        "shielding_rescues": 2294,
+        "standing": 106114,
+        "started_dry": 5080,
+        "uninsured_rescues": 58485,
+        "unused": 169,
+        "water_spend": 109374
+      }
+    },
+    "reserve_paced": {
+      "all": {
+        "at_least_16": 4475,
+        "blocked_sparks": 38219,
+        "cash": 73966,
+        "claims": 17804,
+        "competing_after_opening": 2521,
+        "competing_second_waves": 2521,
+        "demolitions": 12902,
+        "exhausted": 7409,
+        "had_competition": 2521,
+        "had_later_competition": 2521,
+        "over_two": 2246,
+        "policies": 117380,
+        "premiums": 554402,
+        "second_waves": 29830,
+        "shielding_rescues": 1790,
+        "standing": 154755,
+        "started_dry": 0,
+        "uninsured_rescues": 78790,
+        "unused": 3808,
+        "water_spend": 152384
+      },
+      "joint": {
+        "extra_cash": 3920,
+        "extra_standing": 3615,
+        "more_standing_less_cash": 1
+      },
+      "outcomes": {
+        "round 6 claims": 599,
+        "round 6 inspection": 24,
+        "round 6 office": 51,
+        "win": 9326
+      },
+      "paired": {
+        "both": 6598,
+        "control_only": 259,
+        "neither": 415,
+        "variant_only": 2728
+      },
+      "wins": {
+        "at_least_16": 3801,
+        "blocked_sparks": 37545,
+        "cash": 75680,
+        "claims": 9326,
+        "competing_after_opening": 2521,
+        "competing_second_waves": 2521,
+        "demolitions": 12123,
+        "exhausted": 7409,
+        "had_competition": 2521,
+        "had_later_competition": 2521,
+        "over_two": 2091,
+        "policies": 111912,
+        "premiums": 524851,
+        "second_waves": 29127,
+        "shielding_rescues": 1790,
+        "standing": 141700,
+        "started_dry": 0,
+        "uninsured_rescues": 74544,
+        "unused": 2017,
+        "water_spend": 145182
+      }
+    },
+    "standard": {
+      "all": {
+        "at_least_16": 1682,
+        "below_50": 8313,
+        "blocked_sparks": 47125,
+        "cash": 122388,
+        "claims": 10000,
+        "competing_after_opening": 3053,
+        "competing_second_waves": 3053,
+        "confidence": 324064,
+        "demolitions": 14081,
+        "had_competition": 3053,
+        "had_later_competition": 3053,
+        "policies": 120000,
+        "premiums": 563025,
+        "second_waves": 38342,
+        "shielding_rescues": 1294,
+        "standing": 135998,
+        "uninsured_rescues": 62019,
+        "water_spend": 114548
+      },
+      "outcomes": {
+        "win": 10000
+      },
+      "wins": {
+        "at_least_16": 1682,
+        "below_50": 8313,
+        "blocked_sparks": 47125,
+        "cash": 122388,
+        "claims": 10000,
+        "competing_after_opening": 3053,
+        "competing_second_waves": 3053,
+        "confidence": 324064,
+        "demolitions": 14081,
+        "had_competition": 3053,
+        "had_later_competition": 3053,
+        "policies": 120000,
+        "premiums": 563025,
+        "second_waves": 38342,
+        "shielding_rescues": 1294,
+        "standing": 135998,
+        "uninsured_rescues": 62019,
+        "water_spend": 114548
+      }
+    },
+    "standard_civic": {
+      "all": {
+        "at_least_16": 7736,
+        "below_50": 2114,
+        "blocked_sparks": 38723,
+        "cash": 63307,
+        "claims": 10000,
+        "competing_after_opening": 5203,
+        "competing_second_waves": 5203,
+        "confidence": 616530,
+        "demolitions": 13071,
+        "had_competition": 5092,
+        "had_later_competition": 5092,
+        "policies": 120000,
+        "premiums": 563025,
+        "second_waves": 28678,
+        "shielding_rescues": 3984,
+        "standing": 166581,
+        "uninsured_rescues": 89273,
+        "water_spend": 173526
+      },
+      "joint": {
+        "extra_cash": -59081,
+        "extra_standing": 30583,
+        "more_standing_less_cash": 9859
+      },
+      "outcomes": {
+        "win": 10000
+      },
+      "paired": {
+        "both": 10000
+      },
+      "wins": {
+        "at_least_16": 7736,
+        "below_50": 2114,
+        "blocked_sparks": 38723,
+        "cash": 63307,
+        "claims": 10000,
+        "competing_after_opening": 5203,
+        "competing_second_waves": 5203,
+        "confidence": 616530,
+        "demolitions": 13071,
+        "had_competition": 5092,
+        "had_later_competition": 5092,
+        "policies": 120000,
+        "premiums": 563025,
+        "second_waves": 28678,
+        "shielding_rescues": 3984,
+        "standing": 166581,
+        "uninsured_rescues": 89273,
+        "water_spend": 173526
+      }
+    }
+  },
+  "study": "original"
+}

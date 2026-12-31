@@ -7,6 +7,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import player
+from long_play import campaign
 
 # Keep the six published controls byte-for-byte, including their implicit
 # season. The new cases cover quiet rounds, inspections, the charter and office losses.
@@ -31,6 +32,27 @@ def fixture(seed, mode, season, firebreak=False):
     return case
 
 
+def two_cities(seed=0):
+    """Export orders only. The app calculates every outcome from the seed."""
+    def orders(row):
+        result = dict(sales=" ".join(row["sales"]),
+                      waves=[[" ".join(m) for m in w["moves"]] for w in row["waves"]])
+        if row.get("buy"):
+            result["buy"] = row["buy"]
+        return result
+
+    data = dict(seed=seed, plans={})
+    for name in ["warehouse", "public"]:
+        game = campaign(seed, name)
+        assert game.result == "win"
+        rounds = [orders(r) for r in game.log]
+        data.setdefault("first", rounds[:8])
+        assert data["first"] == rounds[:8]
+        data["plans"][name] = dict(projects=[w["projects"] for w in game.winters],
+                                    rounds=rounds[8:])
+    return data
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--sweep", type=int, help="stream seven plays per seed as JSON lines")
@@ -40,6 +62,9 @@ if __name__ == "__main__":
                     for seed, mode in cases]
         (ROOT / "test" / "fixtures.json").write_text(
             json.dumps(fixtures, indent=2) + "\n", encoding="utf-8",
+        )
+        (ROOT / "src" / "engine" / "cities.json").write_text(
+            json.dumps(two_cities(), indent=2) + "\n", encoding="utf-8",
         )
     elif args.sweep < 1:
         parser.error("--sweep must be positive")

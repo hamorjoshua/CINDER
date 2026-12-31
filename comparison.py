@@ -2,12 +2,13 @@
 from collections import Counter
 from functools import lru_cache
 
-from city import CLAIM, MAP, SEASONS, SITES, START, spread, threats
+from city import (CHARTER, CLAIM, PROJECTS, SEASONS, SITES, START, YEARS, confidence_after,
+                  kind_at, spread, threats)
 from player import allocations, play
 
 
 @lru_cache(25000)
-def competing(demand, crews, water, site, insured, cash):
+def competing(demand, crews, water, site, insured, cash, works=()):
     """Can the crew afford two different maximal sets of rescues this wave?
 
     Check actual cards, reach, emergency limits and immediate bills. A cart
@@ -21,9 +22,10 @@ def competing(demand, crews, water, site, insured, cash):
     possible = set()
     most = 0
     surveyors = len(crews.intersection("SK"))
+    built = dict(works)
     for moves, lost in allocations(demand, crews, water, site):
         claims = insured.intersection(lost)
-        bill = (sum(CLAIM[MAP[p]] for p in claims) - 2 * min(surveyors, len(claims))
+        bill = (sum(CLAIM[kind_at(p, built)] for p in claims) - 2 * min(surveyors, len(claims))
                 + 2 * sum(m[0] == "$" for m in moves))
         if bill > cash:
             continue
@@ -34,26 +36,47 @@ def competing(demand, crews, water, site, insured, cash):
     return len(possible) > most
 
 
-def measure(game):
+def measure(game, *, score_confidence=False):
     """Count events on the path actually played, including an unfinished last round."""
     metrics = Counter(competing_second_waves=0, competing_after_opening=0,
                       shielding_rescues=0, second_waves=0)
     policies = SITES.intersection(START)
     dead = frozenset()
     cash = 8
+    water = CHARTER["reserve"] if game.variant == "reserve" else game.limit
+    confidence = CHARTER["confidence"]["initial"]
+    built, works = {}, ()
+    winters = {w["after"]: w for w in game.winters}
     for rnd, row in enumerate(game.log, 1):
-        wind, cap, sparks = SEASONS[game.season][rnd - 1]
+        # Reconstruct each opening map from the orders signed up to this
+        # point. A cistern or warehouse from a later year cannot affect it.
+        if rnd - 1 in winters:
+            winter = winters[rnd - 1]
+            cash -= winter["cost"]
+            built.update(winter["projects"])
+            works = tuple(sorted(built.items()))
+            new = {p for p, v in winter["projects"].items() if PROJECTS[v]["kind"]}
+            policies = policies.difference(winter["expired"]).union(new)
+            dead = dead.difference(new)
+        if game.variant == "campaign":
+            wind, cap, sparks = YEARS[(rnd - 1) // 8][(rnd - 1) % 8]
+            metrics["quiet_incidents"] += int(not row["waves"])
+        else:
+            wind, cap, sparks = SEASONS[game.season][rnd - 1]
         metrics["blocked_sparks"] += len(dead.intersection(sparks.split()))
         policies = policies.union(row["sales"])
         cash += row["premium"] - len(row["sales"])
         metrics["premiums"] += row["premium"]
         crews = frozenset(row["hand"]) - SITES
-        water, site = game.limit, None
+        if game.variant != "reserve":
+            water = game.limit
+        site = None
+        insured = policies
         for i, w in enumerate(row["waves"], 1):
             if i == 2:
                 metrics["second_waves"] += 1
                 if competing(tuple(w["need"].items()), crews, water, site,
-                             policies.intersection(w["need"]), cash):
+                             policies.intersection(w["need"]), cash, works):
                     metrics["competing_second_waves"] += 1
                     if rnd > 1:
                         metrics["competing_after_opening"] += 1
@@ -68,9 +91,9 @@ def measure(game):
                 # Hold all other assignments fixed. Would letting just this
                 # uninsured rescue burn increase an insured neighbor's need?
                 fires = set(w["burned"])
-                actual = threats(spread(fires, dead, wind), dead)
+                actual = threats(spread(fires, dead, wind), dead, works)
                 for p in rescued:
-                    other = threats(spread(fires | {p}, dead | {p}, wind), dead | {p})
+                    other = threats(spread(fires | {p}, dead | {p}, wind), dead | {p}, works)
                     if any(other[q] > actual.get(q, 0) for q in policies.intersection(other)):
                         metrics["shielding_rescues"] += 1
             for card, *targets in w["moves"]:
@@ -82,6 +105,11 @@ def measure(game):
             cash -= w["cost"] + w["claims"]
             water -= w["cost"] // 2
         cash = row.get("cash", cash)
+        if score_confidence and "cash" in row:
+            confidence = confidence_after(confidence, row["waves"], insured, dead)
+    if score_confidence:
+        metrics["confidence"] = confidence
+        metrics["below_50"] = int(confidence < CHARTER["confidence"]["threshold"])
     metrics["standing"] = len(SITES - dead)
     metrics["cash"] = game.cash
     metrics["at_least_16"] = int(metrics["standing"] >= 16)

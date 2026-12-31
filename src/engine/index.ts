@@ -1,17 +1,33 @@
-import schedules from './seasons.json' with { type: 'json' }
 import { base, check, toggle, shuffle } from './random.ts'
+import {
+  forecast,
+  inspection,
+  inspectionDue,
+  lastRound,
+  roundLabel,
+  waterAllowance,
+  type Season,
+} from './calendar.ts'
+import {
+  adjacent,
+  claim,
+  combined,
+  kindAt,
+  map,
+  needs,
+  rate,
+  routes,
+  saleable,
+  type Works,
+} from './city.ts'
+import { beginYear, planProject, type Winter } from './winter.ts'
+import { confidenceChange, confidenceRules, saleLimit } from './experiments.ts'
 
-export const columns = 'ABCDE'
-export const plots = Array.from(
-  { length: 25 },
-  (_, i) => columns[i % 5] + String(1 + Math.floor(i / 5)),
-)
-export const map: Record<string, string> = Object.fromEntries(
-  plots.map((p, i) => [p, 'CYBTBBBCYCYCCTTCBYBBBYCCT'[i]!]),
-)
-export const kind: Record<string, string> = { C: 'Cottage', B: 'Brick', Y: 'Yard', T: 'Terrace' }
-export const rate: Record<string, number> = { C: 1, B: 2, Y: 3, T: 3 },
-  claim: Record<string, number> = { C: 3, B: 5, Y: 8, T: 9 }
+export * from './calendar.ts'
+export * from './city.ts'
+export * from './winter.ts'
+export * from './experiments.ts'
+
 export const card: Record<string, string> = {
   S: 'Surveyor',
   B: 'Brigade',
@@ -37,12 +53,6 @@ export const effect: Record<string, string> = {
   K: 'Reduce another claim by £2. One surveyor per loss.',
   $: 'One water anywhere for £2.',
 }
-export type Season = keyof typeof schedules
-export const seasons: Record<Season, string> = { original: 'Original', crosswinds: 'Crosswinds' }
-type Forecast = [wind: string, waves: number, sparks: string]
-export const forecasts = schedules as Record<Season, Forecast[]>
-export const schedule = forecasts.original
-export const winds: Record<string, string> = { East: '→', West: '←', South: '↓', North: '↑' }
 // This is public history only. No deck order or random state is copied into it.
 export type WaveRecord = {
   wave: number
@@ -63,15 +73,23 @@ export type Incident = {
   equipment: string
   waves: WaveRecord[]
   partial?: boolean
+  unpaid?: boolean
+  confidence?: number
+  reserve?: number
 }
 export type PreviousRun = {
+  example?: 'public' | 'warehouse'
   from: number
-  rounds: { round: number; dead: string[]; cash: number; policies: number }[]
+  rounds: { round: number; dead: string[]; cash: number; policies: number; works?: Works }[]
 }
 export function initial(seed: number, mode = 'standard', season: Season = 'original') {
   return {
     ...base(seed, mode),
-    season,
+    season: mode === 'campaign' ? ('crosswinds' as Season) : season,
+    works: {} as Works,
+    winters: [] as Winter[],
+    plans: {} as Works,
+    confidence: mode === 'confidence' ? confidenceRules.initial : null,
     history: [] as Incident[],
     previous: null as PreviousRun | null,
     round: 1,
@@ -88,7 +106,7 @@ export function initial(seed: number, mode = 'standard', season: Season = 'origi
     focus: '',
     tool: '',
     wave: 0,
-    water: mode === 'drought' ? 1 : 2,
+    water: waterAllowance(mode),
     heat: {} as Record<string, number>,
     moves: [] as string[][],
     site: '',
@@ -98,7 +116,6 @@ export function initial(seed: number, mode = 'standard', season: Season = 'origi
   }
 }
 export type State = ReturnType<typeof initial>
-export const forecast = (s: State) => forecasts[s.season][s.round - 1]!
 export function ignition(s: State) {
   return Object.fromEntries(
     forecast(s)[2]
@@ -119,6 +136,8 @@ function incident(s: State) {
     cash: s.cash,
     equipment: '',
     waves: [],
+    ...(s.mode === 'reserve' ? { reserve: s.water } : {}),
+    ...(s.confidence !== null ? { confidence: s.confidence } : {}),
   }
   s.history.push(entry)
   return entry
@@ -128,65 +147,16 @@ function incident(s: State) {
 export function resume(s: State) {
   s.season ??= 'original'
   s.history ??= []
+  s.works ??= {}
+  s.winters ??= []
+  s.plans ??= {}
+  s.confidence ??= null
   if (!s.result && s.phase === 'wave' && s.history.at(-1)?.round !== s.round)
     incident(s).partial = true
   return s
 }
-export const inspection = (s: State) => 4 + Math.ceil(s.round / 2) * 2
-const dirs: Record<string, [number, number]> = {
-  North: [0, -1],
-  East: [1, 0],
-  South: [0, 1],
-  West: [-1, 0],
-}
-function neighbor(p: string, d: string) {
-  const [x, y] = dirs[d]!
-  return (columns[columns.indexOf(p[0]!) + x] || '-') + String(Number(p[1]) + y)
-}
-const adjacent = (p: string, q: string) => Object.keys(dirs).some((d) => neighbor(p, d) === q)
-export function saleable(s: State, p: string) {
-  return (
-    p in map &&
-    !s.dead.includes(p) &&
-    !s.insured.includes(p) &&
-    (!s.insured.length || s.insured.some((q) => adjacent(p, q)))
-  )
-}
-export const resistance = (p: string) => Number('BT'.includes(map[p]!))
-export function needs(heat: Record<string, number>) {
-  const need: Record<string, number> = {}
-  for (const [p, value] of Object.entries(heat))
-    if (value > resistance(p)) need[p] = value - resistance(p)
-  return need
-}
-export type Route = { from: string; to: string; heat: number }
-// Keep the individual hits for the illustrated arrows, including those stopped
-// at a firebreak. The rules sum only hits on surviving plots.
-export function routes(burned: string[], wind: string) {
-  const paths: Route[] = []
-  for (const p of burned)
-    for (const d of Object.keys(dirs)) {
-      const q = neighbor(p, d)
-      if (!(q in map)) continue
-      const crossing = (p[0] === 'C' && q[0] === 'D') || (p[0] === 'D' && q[0] === 'C')
-      if (crossing && p[1] !== '3') continue
-      const [x, y] = dirs[d]!,
-        [wx, wy] = dirs[wind]!
-      const dot = x * wx + y * wy
-      if (dot >= 0) paths.push({ from: p, to: q, heat: 1 + dot })
-    }
-  return paths
-}
-function combined(paths: Route[], dead: string[]) {
-  const heat: Record<string, number> = {}
-  for (const { to, heat: n } of paths) if (!dead.includes(to)) heat[to] = (heat[to] || 0) + n
-  return heat
-}
-export function spread(burned: string[], dead: string[], wind: string) {
-  return combined(routes(burned, wind), dead)
-}
 export function projection(s: State) {
-  const need = needs(s.heat)
+  const need = needs(s.heat, s.works)
   const drops: Record<string, number> = {}
   let demo = '',
     paid = 0
@@ -203,7 +173,7 @@ export function projection(s: State) {
   const lost = demo ? [demo, ...burned] : burned
   const payouts: Record<string, number> = {}
   for (const p of lost)
-    if (s.insured.includes(p)) payouts[p] = claim[map[p]!]! - (cuts.includes(p) ? 2 : 0)
+    if (s.insured.includes(p)) payouts[p] = claim[kindAt(p, s.works)]! - (cuts.includes(p) ? 2 : 0)
   const claims = Object.values(payouts).reduce((sum, n) => sum + n, 0)
   const [wind, waves] = forecast(s)
   const paths = s.wave < waves ? routes(burned, wind) : []
@@ -228,8 +198,8 @@ export function projection(s: State) {
 export function outlook(s: State) {
   const wave = s.phase === 'sales' ? { ...s, wave: 1, heat: ignition(s), moves: [] } : s
   const plan = projection(wave)
-  const next = needs(plan.next)
-  const before = wave.moves.length ? needs(projection({ ...wave, moves: [] }).next) : next
+  const next = needs(plan.next, s.works)
+  const before = wave.moves.length ? needs(projection({ ...wave, moves: [] }).next, s.works) : next
   const eased = Object.keys(before).filter((p) => (next[p] || 0) < before[p]!)
   const blocked = [...s.dead, plan.demo]
   const paths = plan.paths.filter((r) => next[r.to])
@@ -241,7 +211,7 @@ function allocate(s: State, p: string) {
   const v = projection(s)
   check(k && (s.crews.includes(k) || k === '$'), 'Select a response first.')
   if (k === 'I' && !s.site && !s.placed) {
-    check(p in map && !s.dead.includes(p), 'Place the cistern on a standing building.')
+    check(Object.hasOwn(map, p) && !s.dead.includes(p), 'Place the cistern on a standing building.')
     s.placed = p
     return
   }
@@ -277,11 +247,17 @@ function office(s: State) {
   s.cash = balance
   incident(s).cash = s.cash
   s.summary = `£${renew} renewals less £6 overhead. ${live} live policies and ${25 - s.dead.length} buildings standing.`
-  s.log.push('Round ' + s.round + ' · ' + s.summary + ' Balance £' + s.cash + '.')
+  if (s.confidence !== null) {
+    const change = confidenceChange(s)
+    s.confidence = change.after
+    incident(s).confidence = s.confidence
+    s.summary += ' Confidence ' + change.before + ' → ' + change.after + '.'
+  }
+  s.log.push(roundLabel(s) + ' · ' + s.summary + ' Balance £' + s.cash + '.')
   if (s.cash < 0) s.result = 'The office could not meet its expenses.'
-  else if (s.round % 2 === 0 && live < inspection(s))
+  else if (inspectionDue(s) && live < inspection(s))
     s.result = `Inspection failed. You needed ${inspection(s)} policies and held ${live}.`
-  else if (s.round === 8) {
+  else if (s.round === lastRound(s)) {
     s.won = s.mode !== 'charter' || s.dead.length <= 9
     s.result = s.won
       ? s.summary
@@ -290,7 +266,8 @@ function office(s: State) {
   s.discard.push(...s.hand)
   s.hand = []
   s.crews = []
-  s.phase = 'office'
+  s.phase = !s.result && s.mode === 'campaign' && s.round % 8 === 0 ? 'winter' : 'office'
+  if (s.phase === 'winter') s.focus = ''
   s.heat = {}
 }
 function reveal(s: State) {
@@ -308,10 +285,10 @@ function reveal(s: State) {
     s.hand.push(c)
     if (c in map) count++
   }
-  const premium = s.hand.reduce((v, c) => v + (rate[map[c]!] || 0), 0)
+  const premium = s.hand.reduce((v, c) => v + (rate[kindAt(c, s.works)] || 0), 0)
   s.cash += premium
   s.log.push(
-    `Round ${s.round} · Wrote ${s.sales.join(', ') || 'no policies'}. Drew ${s.hand.join(' ')}. Premiums £${premium}.`,
+    `${roundLabel(s)} · Wrote ${s.sales.join(', ') || 'no policies'}. Drew ${s.hand.join(' ')}. Premiums £${premium}.`,
   )
   s.crews = s.hand.filter((c) => c in card)
   incident(s)
@@ -321,7 +298,7 @@ function reveal(s: State) {
   s.phase = 'wave'
   s.lock++
   s.heat = ignition(s)
-  if (!Object.keys(needs(s.heat)).length) office(s)
+  if (!Object.keys(needs(s.heat, s.works)).length) office(s)
 }
 function commit(s: State) {
   const v = projection(s)
@@ -337,6 +314,7 @@ function commit(s: State) {
   s.water -= v.paid
   s.cash -= v.cost
   record.cash = s.cash
+  if (s.mode === 'reserve') record.reserve = s.water
   // The cart's second assignment is folded into its first. Replay surveys
   // after water and demolition so their targets are the final insured losses.
   const survey = (m: string[]) => Number(m[0] === 'S' || m[0] === 'K')
@@ -367,7 +345,7 @@ function commit(s: State) {
         '.',
     )
   s.log.push(
-    `Round ${s.round}, wave ${s.wave} · Insured losses ${covered.join(', ') || 'none'}. Uninsured losses ${uninsured.join(', ') || 'none'}. ${v.demo ? 'Demolished ' + v.demo + '. ' : ''}Claims £${v.claims} · Water £${2 * v.paid}.`,
+    `${roundLabel(s)}, wave ${s.wave} · Insured losses ${covered.join(', ') || 'none'}. Uninsured losses ${uninsured.join(', ') || 'none'}. ${v.demo ? 'Demolished ' + v.demo + '. ' : ''}Claims £${v.claims} · Water £${2 * v.paid}.`,
   )
   s.crews = s.crews.filter((c) => c === 'I' || !s.moves.some((m) => m[0] === c))
   s.site = s.site || s.placed
@@ -377,21 +355,23 @@ function commit(s: State) {
   s.focus = ''
   s.lock++
   s.heat = v.next
-  if (s.cash < 0) s.result = 'You could not pay the immediate fire costs.'
-  else if (!Object.keys(needs(v.next)).length) office(s)
+  if (s.cash < 0) {
+    record.unpaid = true
+    s.result = 'You could not pay the immediate fire costs.'
+  } else if (!Object.keys(needs(v.next, s.works)).length) office(s)
   else s.wave++
 }
 export function step(s: State, action: string) {
   check(!s.result, 'The season has ended.')
   const [verb, id = ''] = action.split(':')
-  if (verb === 'plot' && id in map) {
-    s.focus = s.phase === 'sales' && s.focus === id ? '' : id
+  if (verb === 'plot' && Object.hasOwn(map, id)) {
+    s.focus = (s.phase === 'sales' || s.phase === 'winter') && s.focus === id ? '' : id
     if (s.phase === 'wave' && s.tool) allocate(s, id)
     return
   }
   if (s.phase === 'sales') {
     if (verb === 'sell' && saleable(s, id)) {
-      toggle(s.sales, id, Math.min(2, s.cash))
+      toggle(s.sales, id, Math.min(saleLimit(s), s.cash))
       return
     }
     if (verb === 'reveal') return reveal(s)
@@ -407,6 +387,9 @@ export function step(s: State, action: string) {
       return
     }
     if (verb === 'commit') return commit(s)
+  } else if (s.phase === 'winter') {
+    if (verb === 'build') return planProject(s, id)
+    if (verb === 'begin') return beginYear(s)
   } else if (s.phase === 'office') {
     if (verb === 'buy' && s.shop.includes(id) && s.cash >= price[id]!) {
       s.buy = s.buy === id ? '' : id
@@ -430,7 +413,7 @@ export function step(s: State, action: string) {
       s.site = ''
       s.wave = 0
       s.focus = ''
-      s.water = s.mode === 'drought' ? 1 : 2
+      if (s.mode !== 'reserve') s.water = waterAllowance(s.mode)
       s.lock++
       return
     }
