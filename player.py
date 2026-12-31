@@ -94,7 +94,7 @@ def allocations(demand, crews, left, site):
 
 
 @lru_cache(300000)
-def best(wind, city, policies, dead, crews, left, site, demand, waves, budget, hard=False):
+def best(wind, city, policies, dead, crews, left, site, demand, waves, budget, hard=False, works=()):
     """Search to the end of the current incident. All waves share one budget."""
     if not demand or not waves:
         return (0, 0, 0), ()
@@ -109,7 +109,7 @@ def best(wind, city, policies, dead, crews, left, site, demand, waves, budget, h
         survey = tuple(zip(sorted(crews.intersection("SK")), claims))
         wave = Wave(moves + survey)
         fallen, fire, cost, cards, water, loc = resolve(
-            need, wave, policies, dead, crews, left, site)
+            need, wave, policies, dead, crews, left, site, works)
         if best_score is not None and best_score[0:2] == (False, 0):
             lower_bound = (cost + (left - water) * 2) * 2 + len(fallen) * (6 if city else 1)
             if claims or lower_bound > best_score[2]:
@@ -118,12 +118,12 @@ def best(wind, city, policies, dead, crews, left, site, demand, waves, budget, h
         nxt = ()
         if waves > 1 and fire:
             heat = spread(fire, after, wind)
-            nxt = tuple(threats(heat, after).items())
+            nxt = tuple(threats(heat, after, works).items())
         future, path = (0, 0, 0), ()
         remaining = budget - cost - 2 * (left - water)
         if nxt and (not hard or remaining >= 0):
             future, path = best(wind, city, policies - fallen, after, cards, water, loc,
-                                nxt, waves - 1, max(0, remaining), hard)
+                                nxt, waves - 1, max(0, remaining), hard, works)
         loss = len(claims) + future[0]
         charge = cost + (left - water) * 2 + future[1]
         damage = len(fallen) + future[2]
@@ -140,7 +140,7 @@ def best(wind, city, policies, dead, crews, left, site, demand, waves, budget, h
 
 def dispatch(board, *, firebreak=False, published=False):
     wind, waves, sparks = board.forecast
-    need = threats({p: 2 for p in sparks.split()}, board.dead)
+    need = threats({p: 2 for p in sparks.split()}, board.dead, board.works)
     reserve = 6 - len(board.policies) // 3
     if board.season == "original" and board.city and board.rnd == 5 and "B1" not in board.policies:
         # Reserve cash for the brigade and the two pre-inspection sales.
@@ -155,14 +155,14 @@ def dispatch(board, *, firebreak=False, published=False):
     def search(dead, demand, cap):
         args = (wind, civic, board.policies, dead, board.crews, board.limit, None,
                 tuple(demand.items()), cap)
-        (_, bill, _), plan = best(*args, budget)
+        (_, bill, _), plan = best(*args, budget, works=board.works)
         if bill > board.cash and not published:
             cash = board.cash
             for _, water, claims in plan:
                 if water > cash:
                     # Give up the reserve and search again with the real
                     # purse as a hard limit on each water purchase.
-                    _, plan = best(*args, board.cash, True)
+                    _, plan = best(*args, board.cash, True, board.works)
                     break
                 cash -= water + claims
                 if cash < 0:  # This legal claim ends play before later orders.

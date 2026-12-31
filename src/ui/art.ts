@@ -1,6 +1,15 @@
 import {
   kind,
-  map,
+  kindAt,
+  publicSite,
+  supply,
+  year,
+  numberInYear,
+  lots,
+  projects,
+  winterPreview,
+  lotOutlook,
+  seasonTitle,
   plots,
   forecast,
   outlook,
@@ -10,7 +19,7 @@ import {
   type State,
 } from '../engine/index.ts'
 import { aftermath, changes, lossAt } from '../engine/history.ts'
-import { btn } from './session.ts'
+import { btn } from './controls.ts'
 
 const fire = `<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M7 26Q-2 22 5 9L7 15Q13 9 11 1C23 11 27 23 15 28Q9 29 7 26Z" fill="#dc3b10" stroke="#fff5cd" stroke-width="1.8"/><path fill="#ffdf65" d="M11 26q-6-2 2-13q7 10-2 13Z"/></svg>`
 const shield = `<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M1 3L12 1 23 3V14Q23 22 12 27Q1 22 1 14Z" fill="currentColor" stroke="#fff8d7" stroke-width="1.7"/><path d="M6 13l4 4 8-9" stroke="#ffffe7" stroke-width="2.8" fill="none"/></svg>`
@@ -39,14 +48,19 @@ function arrows(paths: Route[], stops: Route[]) {
   return `<svg class="routes" viewBox="0 0 500 500" aria-hidden="true">${marks.join('')}</svg>`
 }
 
-export function board(s: State) {
+export function board(state: State, illustration = false) {
+  const winter = state.phase === 'winter'
+  const s = winter ? { ...state, ...winterPreview(state) } : state
+  const available = winter ? lots(state) : []
+  const example =
+    winter && available.includes(state.focus) ? lotOutlook(state, state.focus).example : undefined
   const [wind, , sparks] = forecast(s)
   const sales = !s.result && s.phase === 'sales'
   const live = !s.result && s.phase === 'wave'
   const plan = live || sales ? outlook(s) : null
   const entry = s.history.find((r) => r.round === s.round)
-  const past = !plan && entry ? aftermath(s, entry) : null
-  const paths = plan?.paths ?? past?.paths ?? []
+  const past = !winter && !plan && entry ? aftermath(s, entry) : null
+  const paths = example?.paths ?? plan?.paths ?? past?.paths ?? []
   const stops = plan?.stops ?? past?.stops ?? []
   const diff = changes(s)
   const ground = plots
@@ -55,11 +69,27 @@ export function board(s: State) {
         dead = s.dead.includes(p),
         pending = s.sales.includes(p)
       const loss = dead && lossAt(s, p)
+      const publicWork = publicSite(p, s.works)
+      const structure = s.works[p]
+      const vacant = dead && !publicWork && (winter || (loss && year(loss.round) < year(s.round)))
+      const drawing = vacant ? 'vacant' : publicWork || !dead ? structure : ''
+      const name =
+        drawing && drawing !== 'vacant'
+          ? projects[drawing].name
+          : dead
+            ? vacant
+              ? 'Vacant lot'
+              : 'Firebreak'
+            : kind[kindAt(p, s.works)]
+      const buildable = available.includes(p)
+      const support = !dead && supply(p, s.works)
+      const affected = example?.added.includes(p)
+      const sheltered = example?.spared.includes(p)
       const gained = diff?.gained.includes(p),
         lost = diff?.lost.includes(p)
       const address = gained ? '+ ' + p : lost ? '− ' + p : p
       const spark = sparks.split(' ').includes(p)
-      const ignition = sales && !dead && spark
+      const ignition = sales && !dead && spark && !!plan?.need[p]
       const blocked =
         dead && spark && (sales || (live && entry?.dead.includes(p)) || past?.blocked.includes(p))
       const need = live ? plan!.need[p] : 0
@@ -72,7 +102,11 @@ export function board(s: State) {
       const cls = [
         'plot',
         pending ? 'signed' : '',
-        dead ? 'empty' : '',
+        dead && !publicWork ? 'empty' : '',
+        buildable ? 'buildable' : '',
+        drawing ? 'developed ' + drawing : '',
+        affected ? 'impacted' : sheltered ? 'sheltered' : '',
+        winter && s.plans[p] ? 'ordered' : '',
         gained ? 'gained' : lost ? 'lost' : '',
         past?.fallen.includes(p) ? 'fresh-loss' : '',
         s.focus === p && !s.result ? 'marked' : '',
@@ -82,10 +116,16 @@ export function board(s: State) {
       const countText = count.replace('/', ' of ')
       const details = [
         p,
-        dead ? 'firebreak' : kind[map[p]!],
+        name,
+        publicWork && 'permanent firebreak',
+        buildable && 'choose construction',
+        support && support + ' free cistern water per wave',
+        affected && 'exposed by this plan',
+        sheltered && 'protected by this plan',
         gained && 'lost on previous run',
         lost && 'standing on previous run',
-        loss && `${loss.demolished ? 'demolished' : 'burned'} in round ${loss.round}`,
+        loss &&
+          `${loss.demolished ? 'demolished' : 'burned'} in year ${year(loss.round)}, round ${numberInYear(loss.round)}`,
         owned ? 'insured' : !dead && 'uninsured',
         pending ? 'selected' : eligible && 'eligible',
         ignition && 'ignition',
@@ -105,31 +145,62 @@ export function board(s: State) {
             ? '<i class="eligible"></i>'
             : ''
       let status = ''
-      if (dead) {
-        status = `<span class="ruin${blocked ? ' stopped' : ''}">${barrier}${blocked ? 'Out' : loss ? (loss.demolished ? '×' : '') + loss.round : ''}</span>`
+      if (winter && buildable) {
+        status = '<span class="lot-mark">' + (s.plans[p] ? '✓' : '+') + '</span>'
+      } else if (publicWork) {
+        status =
+          '<span class="work-name">' +
+          (blocked ? 'Out' : structure === 'square' ? 'Square' : 'Cistern') +
+          '</span>'
+      } else if (dead) {
+        status = `<span class="ruin${blocked ? ' stopped' : ''}">${barrier}${blocked ? 'Out' : loss ? (loss.demolished ? '×' : '') + (vacant ? 'Y' + year(loss.round) : numberInYear(loss.round)) : ''}</span>`
       } else if (demo) status = `<span class="alarm">${barrier}Raze</span>`
       else if (burning || saved)
         status = `<span class="alarm">${saved ? water : fire}${count}</span>`
       if (next || eased)
         status += `<span class="coming${saved ? ' again' : ''}${eased && !next ? ' averted' : ''}">${next ? 'Next ' + next : 'Safe'}</span>`
+      if (support && !winter && !burning && !saved && !next && !eased)
+        status += '<span class="supply">+' + support + water + '</span>'
+      if (affected || sheltered)
+        status += '<span class="effect-label">' + (affected ? 'At risk' : 'Safe') + '</span>'
       return btn(
-        s.result ? '?plot:' + p : !sales && !s.tool ? '?inspect:' + p : 'plot:' + p,
-        `<span class="addr">${address}</span>${flag}${status}${live && p === (s.placed || s.site) ? '<i class="cistern">I</i>' : ''}`,
+        s.result ? '?plot:' + p : !buildable && !sales && !s.tool ? '?inspect:' + p : 'plot:' + p,
+        `<span class="addr">${address}</span>${flag}${status}${live && p === (s.placed || s.site) ? '<i class="portable">I</i>' : ''}`,
         cls,
         false,
         `aria-label="${details.filter(Boolean).join(', ')}" style="--cx:${(idx % 5) * 25}%;--cy:${Math.floor(idx / 5) * 25}%"`,
       )
     })
     .join('')
-  const key = [
-    shield + 'Insured',
-    sales ? '<i class="eligible"></i> Eligible' : water + (live ? 'Water / need' : 'Saved'),
-    plan ? fire + (sales ? 'Spark' : 'Threat') : '',
-    s.dead.length || !plan ? barrier + 'Firebreak' : '<i class="next-key"></i>Next',
-  ]
+  const town = `<div class="town${winter ? ' winter' : ''}">${ground}<span class="avenue"></span>${arrows(paths, stops)}</div>`
+  if (illustration) return `<div inert aria-hidden="true">${town}</div>`
+  const key = (
+    winter
+      ? [
+          shield + 'Insured',
+          '<b>+</b> Vacant',
+          '<b>✓</b> Planned',
+          example?.spared.length
+            ? '<i class="safe-key"></i>Saved'
+            : '<i class="next-key"></i>Exposed',
+        ]
+      : [
+          shield + 'Insured',
+          sales ? '<i class="eligible"></i> Eligible' : water + (live ? 'Water / need' : 'Saved'),
+          plan ? fire + (sales ? 'Spark' : 'Threat') : '',
+          s.dead.length || !plan ? barrier + 'Firebreak' : '<i class="next-key"></i>Next',
+        ]
+  )
     .filter(Boolean)
     .map((k) => `<span>${k}</span>`)
     .join('')
-  const caption = plan ? `Wind to the ${wind.toLowerCase()}` : `After incident ${s.round} · ${wind}`
-  return `<div class="atlas"><div class="weather"><span><b>${winds[wind]}</b> ${caption}</span>${btn('?forecast', 'Forecast', 'link')}</div><div class="town">${ground}<span class="avenue"></span>${arrows(paths, stops)}</div><div class="key">${key}</div></div>`
+  const caption = plan
+    ? `Wind to the ${wind.toLowerCase()}`
+    : `After incident ${numberInYear(s.round)} · ${wind}`
+  const weather = winter
+    ? example
+      ? `R${numberInYear(example.round)} ${winds[forecast(s, example.round)[0]]} · Without crews`
+      : 'Winter plan · ' + seasonTitle(s, s.round + 1)
+    : `<b>${winds[wind]}</b> ${caption}`
+  return `<div class="atlas"><div class="weather"><span>${weather}</span>${btn('?forecast', 'Forecast', 'link')}</div>${town}<div class="key">${key}</div></div>`
 }

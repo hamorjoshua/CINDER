@@ -4,7 +4,7 @@
 
 Both seasons use the [same city and accounts](DESIGN.md#the-city). The wind, the addresses that catch and the order in which those addresses recur are the only changes to the fire season. Each forecast has 24 scheduled sparks and the same wave limits. A spark on an empty lot dies there.
 
-On a new device the game opens on Crosswinds. Tap the season name to switch to **Original** with the same deal number. **New game** also lets you select a rule set or take over a recorded decision. These are ordinary Standard deals with their earlier orders replayed. The number alone determines the shuffle stream. Getting the same hand also requires the same earlier choices.
+A new device opens on Crosswinds as year one of the [campaign](CAMPAIGN.md). For the walkthroughs below, tap the season name, select **One season** and choose Crosswinds or **Original** with the same deal number. **New game** also lets you select a rule set or take over a recorded decision. These are ordinary Standard deals with their earlier orders replayed. The number alone determines the shuffle stream. Getting the same hand also requires the same earlier choices.
 
 ## Read the board
 

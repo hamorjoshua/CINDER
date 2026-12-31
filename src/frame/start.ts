@@ -40,7 +40,12 @@ async function registerGame() {
 }
 
 export function start() {
-  if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  // Only the installed web build has a manifest and an update worker.
+  if (
+    import.meta.env.PROD &&
+    document.querySelector('link[rel="manifest"]') &&
+    'serviceWorker' in navigator
+  ) {
     registerGame().catch(() => {})
   }
 

@@ -40,6 +40,7 @@ icon('apple-touch-icon.png', 180)
 icon('icon-192.png', 192, 'any')
 icon('icon-512.png', 512, 'any')
 icon('maskable-512.png', 512, 'maskable')
+precached('art/works.webp')
 
 const screens = [
   ...html.matchAll(

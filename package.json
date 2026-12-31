@@ -12,6 +12,7 @@
     "test": "node --test",
     "build": "npm run check && node scripts/assets.mjs && vite build && node scripts/check-icons.mjs",
     "preview": "vite preview",
+    "portable": "npm run build && node scripts/portable.mjs",
     "balance": "python3 trials.py"
   },
   "devDependencies": {
