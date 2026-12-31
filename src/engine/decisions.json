@@ -1,0 +1,45 @@
+{
+  "16": {
+    "season": "crosswinds",
+    "title": "The last two buckets",
+    "brief": "Nineteen buildings stand. You have one policy to spare and no crews. Who gets the last water?",
+    "rounds": [
+      { "sales": "D2", "waves": [["$ C2", "$ C2"], ["B B2"]] },
+      { "sales": "D1 E4", "waves": [["E E2", "$ B4"]] },
+      { "sales": "E5", "waves": [["$ B2", "X A4"], ["W C3 E5"]], "buy": "R" },
+      { "sales": "D4", "waves": [["R C4", "$ A2", "$ E1"]] },
+      { "sales": "", "waves": [["W A5 C1"]] },
+      { "sales": "", "waves": [["B E4", "$ B4"]] },
+      { "sales": "E2 C1", "waves": [["X A3", "E C4"]] },
+      { "sales": "A2" }
+    ]
+  },
+  "58": {
+    "season": "crosswinds",
+    "title": "The yard at C4",
+    "brief": "A full crew can save the yard today. Check tomorrow’s wind before deciding where to make a break.",
+    "rounds": [
+      { "sales": "D2", "waves": [["$ C2", "$ C2"], ["B B2"]] },
+      { "sales": "D1 E4", "waves": [["E E2", "$ B4"]] },
+      { "sales": "E5", "waves": [["$ B2", "X A4"], ["W C3 E5"]], "buy": "R" },
+      { "sales": "D4", "waves": [["R C4", "$ E1"], []] },
+      { "sales": "", "waves": [["$ A5"]] },
+      { "sales": "", "waves": [["E E4", "$ B4"]], "buy": "H" },
+      { "sales": "E2 B3" }
+    ]
+  },
+  "129": {
+    "season": "original",
+    "title": "The western cottages",
+    "brief": "One brigade and two emergency units remain. Keep twelve policies alive through the final north wind.",
+    "rounds": [
+      { "sales": "B1", "waves": [["B E1"], ["S C3"]] },
+      { "sales": "D2 E4", "waves": [["E D5", "$ C1"]] },
+      { "sales": "A2", "waves": [["X C4", "W E2 B2", "$ E2"]], "buy": "R" },
+      { "sales": "D1 A3", "waves": [["R A1", "$ C1", "$ E1"]], "buy": "H" },
+      { "sales": "", "waves": [["E B1", "B D3"]] },
+      { "sales": "", "waves": [["R D2", "W A2 E1"]] },
+      { "sales": "E5 D4" }
+    ]
+  }
+}

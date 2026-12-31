@@ -1,7 +1,9 @@
-"""CINDER revision 0.2. Card zones, simultaneous fire waves and accounts."""
+"""CINDER. Card zones, simultaneous fire waves and accounts."""
 from collections import Counter
 from dataclasses import dataclass
 from functools import lru_cache
+import json
+from pathlib import Path
 from random import Random
 
 # Cottage, yard, brick, terrace
@@ -13,11 +15,15 @@ VALUE = dict(C=1, B=2, Y=3, T=3)
 CLAIM = dict(C=3, B=5, Y=8, T=9)
 PRICE = dict(I=5, R=4, H=3, K=3)
 START = "S D3 B E1 E B2 W C3 X E3".split()
-FORECAST = [
-    ("E", 2, "B3 E1"), ("N", 3, "D5 C1"), ("E", 3, "C3 E2 C4 B2"),
-    ("S", 3, "A1 C1 E1"), ("W", 3, "D3 B1"), ("S", 3, "A2 D2 E1"),
-    ("E", 4, "B3 C3 A4 D5"), ("N", 4, "A5 C5 E5 A1"),
-]
+# One public forecast per season, shared with the browser. Keep FORECAST as
+# the original schedule for published replays.
+SEASONS = {
+    season: [(wind[0], waves, sparks) for wind, waves, sparks in incidents]
+    for season, incidents in json.loads(
+        (Path(__file__).parent / "src/engine/seasons.json").read_text(encoding="utf-8")
+    ).items()
+}
+FORECAST = SEASONS["original"]
 WINDS = dict(E=(1, 0), N=(0, -1), W=(-1, 0), S=(0, 1))
 
 
@@ -64,6 +70,11 @@ class Board:
     limit: int
     city: bool
     remaining: frozenset  # deducible unordered cards, no hidden order or RNG
+    season: str = "original"
+
+    @property
+    def forecast(self):
+        return SEASONS[self.season][self.rnd - 1]
 
     def quotes(self):
         return sorted(p for p in SITES - self.dead - self.policies
@@ -115,7 +126,10 @@ def resolve(need, wave, policies, dead, crew, water, cistern):
 
 
 class City:
-    def __init__(self, seed=0, limit=2, city=False, refills=None):
+    def __init__(self, seed=0, limit=2, city=False, refills=None, season="original"):
+        if season not in SEASONS:
+            raise ValueError("Unknown season")
+        self.season = season
         self.rng, self.refills = Random(seed), refills
         self.rnd, self.cash, self.result = 1, 8, ""
         self.limit, self.city = limit, city
@@ -126,7 +140,7 @@ class City:
     def board(self):
         return Board(self.rnd, self.cash, frozenset(self.policies), frozenset(self.dead),
                      frozenset(self.shop), frozenset(self.hand) - SITES, self.limit,
-                     self.city, frozenset(self.pile))
+                     self.city, frozenset(self.pile), self.season)
 
     def reveal(self, sales):
         if (self.phase != "sales" or len(set(sales)) != len(sales) or
@@ -155,10 +169,10 @@ class City:
         self.phase = "fire"
         return self.board()
 
-    def fire(self, plan):
+    def fire(self, plan, *, published=False):
         if self.phase != "fire":
             raise ValueError("Wrong phase")
-        wind, count, sparks = FORECAST[self.rnd - 1]
+        wind, count, sparks = SEASONS[self.season][self.rnd - 1]
         heat = {s: 2 for s in sparks.split()}
         crew, water, cistern = self.board().crews, self.limit, None
         row = self.log[-1]
@@ -170,6 +184,10 @@ class City:
             lost, burned, claims, crew, left, cistern = resolve(
                 need, wave, self.policies, self.dead, crew, water, cistern)
             cost = 2 * (water - left)
+            # Revision 0.2 recorded a proposed order and immediately lost
+            # on the combined bill. Playable orders must fund water first.
+            if cost > self.cash and not published:
+                raise ValueError("Cannot afford emergency water")
             row["waves"].append(dict(need=need, moves=wave.moves, lost=sorted(lost),
                                      burned=sorted(burned), claims=claims, cost=cost))
             water = left

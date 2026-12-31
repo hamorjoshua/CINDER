@@ -2,7 +2,9 @@
 
 *Insure a city. Decide what burns.*
 
-**Design revision 0.2 · 18 December 2026**
+**Original · Design revision 0.2 · 18 December 2026**
+
+The following forecast, walkthrough and controls are for **Original**. [Crosswinds](CROSSWINDS.md) uses this city and these rules with a second eight-incident forecast. [Matched trials](TRIALS.md#matched-seasons) compare both seasons.
 
 Solo · Portrait iPhone · Eight incidents · Target 15–25 minutes
 

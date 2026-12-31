@@ -2442,5 +2442,2880 @@
         "cash": 13
       }
     ]
+  },
+  {
+    "seed": 0,
+    "mode": "standard",
+    "season": "crosswinds",
+    "win": true,
+    "cash": 11,
+    "dead": [
+      "A1",
+      "A3",
+      "A4",
+      "B1",
+      "B4",
+      "B5",
+      "C2",
+      "C4",
+      "C5",
+      "D5"
+    ],
+    "rounds": [
+      {
+        "sales": [
+          "D2"
+        ],
+        "hand": [
+          "D2",
+          "S",
+          "D3",
+          "B",
+          "E1"
+        ],
+        "premium": 8,
+        "waves": [
+          {
+            "need": {
+              "B1": 2,
+              "C2": 2
+            },
+            "moves": [
+              [
+                "$",
+                "C2"
+              ],
+              [
+                "$",
+                "C2"
+              ]
+            ],
+            "lost": [
+              "B1"
+            ],
+            "burned": [
+              "B1"
+            ],
+            "claims": 0,
+            "cost": 4
+          },
+          {
+            "need": {
+              "A1": 1,
+              "B2": 1
+            },
+            "moves": [
+              [
+                "B",
+                "B2"
+              ]
+            ],
+            "lost": [
+              "A1"
+            ],
+            "burned": [
+              "A1"
+            ],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 6,
+        "standing": 23,
+        "cash": 7,
+        "buy": ""
+      },
+      {
+        "sales": [
+          "D1",
+          "E4"
+        ],
+        "hand": [
+          "D1",
+          "E4",
+          "E",
+          "B2"
+        ],
+        "premium": 7,
+        "waves": [
+          {
+            "need": {
+              "B4": 1,
+              "E2": 2
+            },
+            "moves": [
+              [
+                "E",
+                "E2"
+              ],
+              [
+                "$",
+                "B4"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 2
+          }
+        ],
+        "live": 8,
+        "standing": 23,
+        "cash": 6,
+        "buy": ""
+      },
+      {
+        "sales": [
+          "E5"
+        ],
+        "hand": [
+          "E5",
+          "W",
+          "C3",
+          "X",
+          "E3"
+        ],
+        "premium": 7,
+        "waves": [
+          {
+            "need": {
+              "A4": 2,
+              "B2": 1,
+              "C2": 2,
+              "D5": 2
+            },
+            "moves": [
+              [
+                "$",
+                "B2"
+              ],
+              [
+                "X",
+                "A4"
+              ]
+            ],
+            "lost": [
+              "A4",
+              "C2",
+              "D5"
+            ],
+            "burned": [
+              "C2",
+              "D5"
+            ],
+            "claims": 0,
+            "cost": 2
+          },
+          {
+            "need": {
+              "C3": 1,
+              "E5": 1
+            },
+            "moves": [
+              [
+                "W",
+                "C3",
+                "E5"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 9,
+        "standing": 20,
+        "cash": 3,
+        "buy": "R"
+      },
+      {
+        "sales": [
+          "D4"
+        ],
+        "hand": [
+          "D4",
+          "R",
+          "S",
+          "W",
+          "E5",
+          "D1"
+        ],
+        "premium": 8,
+        "waves": [
+          {
+            "need": {
+              "A2": 1,
+              "C4": 2,
+              "E1": 1
+            },
+            "moves": [
+              [
+                "R",
+                "C4"
+              ],
+              [
+                "W",
+                "A2",
+                "E1"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 10,
+        "standing": 20,
+        "cash": 7,
+        "buy": ""
+      },
+      {
+        "sales": [],
+        "hand": [
+          "C3",
+          "D3",
+          "B",
+          "E",
+          "B2"
+        ],
+        "premium": 6,
+        "waves": [
+          {
+            "need": {
+              "A5": 1,
+              "C1": 1
+            },
+            "moves": [
+              [
+                "E",
+                "C1"
+              ],
+              [
+                "B",
+                "A5"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 10,
+        "standing": 20,
+        "cash": 10,
+        "buy": ""
+      },
+      {
+        "sales": [],
+        "hand": [
+          "E1",
+          "D2",
+          "X",
+          "E4"
+        ],
+        "premium": 7,
+        "waves": [
+          {
+            "need": {
+              "B4": 1,
+              "E4": 1
+            },
+            "moves": [
+              [
+                "$",
+                "E4"
+              ],
+              [
+                "X",
+                "B4"
+              ]
+            ],
+            "lost": [
+              "B4"
+            ],
+            "burned": [],
+            "claims": 0,
+            "cost": 2
+          }
+        ],
+        "live": 10,
+        "standing": 19,
+        "cash": 9,
+        "buy": "H"
+      },
+      {
+        "sales": [
+          "E2",
+          "C1"
+        ],
+        "hand": [
+          "E2",
+          "C1",
+          "H",
+          "E3"
+        ],
+        "premium": 6,
+        "waves": [
+          {
+            "need": {
+              "A3": 2,
+              "C4": 2
+            },
+            "moves": [
+              [
+                "$",
+                "A3"
+              ],
+              [
+                "$",
+                "A3"
+              ]
+            ],
+            "lost": [
+              "C4"
+            ],
+            "burned": [
+              "C4"
+            ],
+            "claims": 0,
+            "cost": 4
+          },
+          {
+            "need": {
+              "C3": 1,
+              "C5": 1
+            },
+            "moves": [
+              [
+                "H",
+                "C3"
+              ]
+            ],
+            "lost": [
+              "C5"
+            ],
+            "burned": [
+              "C5"
+            ],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 12,
+        "standing": 17,
+        "cash": 7,
+        "buy": ""
+      },
+      {
+        "sales": [],
+        "hand": [
+          "W",
+          "D3",
+          "X",
+          "B2",
+          "C3"
+        ],
+        "premium": 6,
+        "waves": [
+          {
+            "need": {
+              "A3": 2,
+              "B5": 2,
+              "E5": 1
+            },
+            "moves": [
+              [
+                "W",
+                "E5"
+              ],
+              [
+                "X",
+                "B5"
+              ]
+            ],
+            "lost": [
+              "A3",
+              "B5"
+            ],
+            "burned": [
+              "A3"
+            ],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 12,
+        "standing": 15,
+        "cash": 11
+      }
+    ]
+  },
+  {
+    "seed": 0,
+    "mode": "charter",
+    "season": "crosswinds",
+    "win": true,
+    "cash": 7,
+    "dead": [
+      "A1",
+      "A4",
+      "B1",
+      "B5",
+      "C2",
+      "C4",
+      "C5",
+      "D5"
+    ],
+    "rounds": [
+      {
+        "sales": [
+          "D2"
+        ],
+        "hand": [
+          "D2",
+          "S",
+          "D3",
+          "B",
+          "E1"
+        ],
+        "premium": 8,
+        "waves": [
+          {
+            "need": {
+              "B1": 2,
+              "C2": 2
+            },
+            "moves": [
+              [
+                "$",
+                "C2"
+              ],
+              [
+                "$",
+                "C2"
+              ]
+            ],
+            "lost": [
+              "B1"
+            ],
+            "burned": [
+              "B1"
+            ],
+            "claims": 0,
+            "cost": 4
+          },
+          {
+            "need": {
+              "A1": 1,
+              "B2": 1
+            },
+            "moves": [
+              [
+                "B",
+                "B2"
+              ]
+            ],
+            "lost": [
+              "A1"
+            ],
+            "burned": [
+              "A1"
+            ],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 6,
+        "standing": 23,
+        "cash": 7,
+        "buy": ""
+      },
+      {
+        "sales": [
+          "D1",
+          "E4"
+        ],
+        "hand": [
+          "D1",
+          "E4",
+          "E",
+          "B2"
+        ],
+        "premium": 7,
+        "waves": [
+          {
+            "need": {
+              "B4": 1,
+              "E2": 2
+            },
+            "moves": [
+              [
+                "E",
+                "E2"
+              ],
+              [
+                "$",
+                "B4"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 2
+          }
+        ],
+        "live": 8,
+        "standing": 23,
+        "cash": 6,
+        "buy": ""
+      },
+      {
+        "sales": [
+          "E5"
+        ],
+        "hand": [
+          "E5",
+          "W",
+          "C3",
+          "X",
+          "E3"
+        ],
+        "premium": 7,
+        "waves": [
+          {
+            "need": {
+              "A4": 2,
+              "B2": 1,
+              "C2": 2,
+              "D5": 2
+            },
+            "moves": [
+              [
+                "$",
+                "B2"
+              ],
+              [
+                "X",
+                "A4"
+              ]
+            ],
+            "lost": [
+              "A4",
+              "C2",
+              "D5"
+            ],
+            "burned": [
+              "C2",
+              "D5"
+            ],
+            "claims": 0,
+            "cost": 2
+          },
+          {
+            "need": {
+              "C3": 1,
+              "E5": 1
+            },
+            "moves": [
+              [
+                "W",
+                "C3",
+                "E5"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 9,
+        "standing": 20,
+        "cash": 3,
+        "buy": "R"
+      },
+      {
+        "sales": [
+          "D4"
+        ],
+        "hand": [
+          "D4",
+          "R",
+          "S",
+          "W",
+          "E5",
+          "D1"
+        ],
+        "premium": 8,
+        "waves": [
+          {
+            "need": {
+              "A2": 1,
+              "C4": 2,
+              "E1": 1
+            },
+            "moves": [
+              [
+                "R",
+                "C4"
+              ],
+              [
+                "W",
+                "A2",
+                "E1"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 10,
+        "standing": 20,
+        "cash": 7,
+        "buy": ""
+      },
+      {
+        "sales": [],
+        "hand": [
+          "C3",
+          "D3",
+          "B",
+          "E",
+          "B2"
+        ],
+        "premium": 6,
+        "waves": [
+          {
+            "need": {
+              "A5": 1,
+              "C1": 1
+            },
+            "moves": [
+              [
+                "E",
+                "C1"
+              ],
+              [
+                "B",
+                "A5"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 10,
+        "standing": 20,
+        "cash": 10,
+        "buy": ""
+      },
+      {
+        "sales": [],
+        "hand": [
+          "E1",
+          "D2",
+          "X",
+          "E4"
+        ],
+        "premium": 7,
+        "waves": [
+          {
+            "need": {
+              "B4": 1,
+              "E4": 1
+            },
+            "moves": [
+              [
+                "$",
+                "B4"
+              ],
+              [
+                "$",
+                "E4"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 4
+          }
+        ],
+        "live": 10,
+        "standing": 20,
+        "cash": 7,
+        "buy": "H"
+      },
+      {
+        "sales": [
+          "E2",
+          "C1"
+        ],
+        "hand": [
+          "E2",
+          "C1",
+          "H",
+          "E3"
+        ],
+        "premium": 6,
+        "waves": [
+          {
+            "need": {
+              "A3": 2,
+              "C4": 2
+            },
+            "moves": [
+              [
+                "$",
+                "A3"
+              ],
+              [
+                "$",
+                "A3"
+              ]
+            ],
+            "lost": [
+              "C4"
+            ],
+            "burned": [
+              "C4"
+            ],
+            "claims": 0,
+            "cost": 4
+          },
+          {
+            "need": {
+              "C3": 1,
+              "C5": 1
+            },
+            "moves": [
+              [
+                "H",
+                "C3"
+              ]
+            ],
+            "lost": [
+              "C5"
+            ],
+            "burned": [
+              "C5"
+            ],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 12,
+        "standing": 18,
+        "cash": 5,
+        "buy": ""
+      },
+      {
+        "sales": [],
+        "hand": [
+          "W",
+          "D3",
+          "X",
+          "B2",
+          "C3"
+        ],
+        "premium": 6,
+        "waves": [
+          {
+            "need": {
+              "A3": 2,
+              "B5": 2,
+              "E5": 1
+            },
+            "moves": [
+              [
+                "W",
+                "A3",
+                "E5"
+              ],
+              [
+                "$",
+                "A3"
+              ],
+              [
+                "X",
+                "B5"
+              ]
+            ],
+            "lost": [
+              "B5"
+            ],
+            "burned": [],
+            "claims": 0,
+            "cost": 2
+          }
+        ],
+        "live": 12,
+        "standing": 17,
+        "cash": 7
+      }
+    ]
+  },
+  {
+    "seed": 0,
+    "mode": "drought",
+    "season": "crosswinds",
+    "win": true,
+    "cash": 12,
+    "dead": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "B1",
+      "B4",
+      "B5",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "D5"
+    ],
+    "rounds": [
+      {
+        "sales": [
+          "D2"
+        ],
+        "hand": [
+          "D2",
+          "S",
+          "D3",
+          "B",
+          "E1"
+        ],
+        "premium": 8,
+        "waves": [
+          {
+            "need": {
+              "B1": 2,
+              "C2": 2
+            },
+            "moves": [
+              [
+                "B",
+                "B1"
+              ],
+              [
+                "$",
+                "B1"
+              ]
+            ],
+            "lost": [
+              "C2"
+            ],
+            "burned": [
+              "C2"
+            ],
+            "claims": 0,
+            "cost": 2
+          },
+          {
+            "need": {
+              "C3": 2
+            },
+            "moves": [
+              [
+                "S",
+                "C3"
+              ]
+            ],
+            "lost": [
+              "C3"
+            ],
+            "burned": [
+              "C3"
+            ],
+            "claims": 1,
+            "cost": 0
+          }
+        ],
+        "live": 5,
+        "standing": 23,
+        "cash": 7,
+        "buy": ""
+      },
+      {
+        "sales": [
+          "D1",
+          "E4"
+        ],
+        "hand": [
+          "D1",
+          "E4",
+          "E",
+          "B2"
+        ],
+        "premium": 7,
+        "waves": [
+          {
+            "need": {
+              "B4": 1,
+              "E2": 2
+            },
+            "moves": [
+              [
+                "E",
+                "E2"
+              ],
+              [
+                "$",
+                "B4"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 2
+          }
+        ],
+        "live": 7,
+        "standing": 23,
+        "cash": 6,
+        "buy": ""
+      },
+      {
+        "sales": [
+          "E5",
+          "D4"
+        ],
+        "hand": [
+          "E5",
+          "D4",
+          "W",
+          "X",
+          "E3"
+        ],
+        "premium": 8,
+        "waves": [
+          {
+            "need": {
+              "A4": 2,
+              "B2": 1,
+              "D5": 2
+            },
+            "moves": [
+              [
+                "W",
+                "A4",
+                "B2"
+              ],
+              [
+                "$",
+                "A4"
+              ],
+              [
+                "X",
+                "D5"
+              ]
+            ],
+            "lost": [
+              "D5"
+            ],
+            "burned": [],
+            "claims": 0,
+            "cost": 2
+          }
+        ],
+        "live": 9,
+        "standing": 22,
+        "cash": 3,
+        "buy": "R"
+      },
+      {
+        "sales": [
+          "E2"
+        ],
+        "hand": [
+          "E2",
+          "R",
+          "S",
+          "D4",
+          "E5"
+        ],
+        "premium": 6,
+        "waves": [
+          {
+            "need": {
+              "A2": 1,
+              "C4": 2,
+              "E1": 1
+            },
+            "moves": [
+              [
+                "R",
+                "C4"
+              ],
+              [
+                "$",
+                "E1"
+              ]
+            ],
+            "lost": [
+              "A2"
+            ],
+            "burned": [
+              "A2"
+            ],
+            "claims": 0,
+            "cost": 2
+          },
+          {
+            "need": {
+              "A1": 1,
+              "A3": 1
+            },
+            "moves": [],
+            "lost": [
+              "A1",
+              "A3"
+            ],
+            "burned": [
+              "A1",
+              "A3"
+            ],
+            "claims": 0,
+            "cost": 0
+          },
+          {
+            "need": {
+              "A4": 1
+            },
+            "moves": [],
+            "lost": [
+              "A4"
+            ],
+            "burned": [
+              "A4"
+            ],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 10,
+        "standing": 18,
+        "cash": 3,
+        "buy": ""
+      },
+      {
+        "sales": [],
+        "hand": [
+          "D1",
+          "W",
+          "D3",
+          "B",
+          "E",
+          "B2"
+        ],
+        "premium": 8,
+        "waves": [
+          {
+            "need": {
+              "A5": 1,
+              "C1": 1
+            },
+            "moves": [
+              [
+                "W",
+                "C1"
+              ],
+              [
+                "B",
+                "A5"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 10,
+        "standing": 18,
+        "cash": 8,
+        "buy": ""
+      },
+      {
+        "sales": [],
+        "hand": [
+          "E1",
+          "D2",
+          "X",
+          "E4"
+        ],
+        "premium": 7,
+        "waves": [
+          {
+            "need": {
+              "B4": 1,
+              "E4": 1
+            },
+            "moves": [
+              [
+                "$",
+                "E4"
+              ],
+              [
+                "X",
+                "B4"
+              ]
+            ],
+            "lost": [
+              "B4"
+            ],
+            "burned": [],
+            "claims": 0,
+            "cost": 2
+          }
+        ],
+        "live": 10,
+        "standing": 17,
+        "cash": 7,
+        "buy": "H"
+      },
+      {
+        "sales": [
+          "C1",
+          "B3"
+        ],
+        "hand": [
+          "C1",
+          "B3",
+          "H",
+          "E3"
+        ],
+        "premium": 6,
+        "waves": [
+          {
+            "need": {
+              "B1": 2,
+              "C4": 2
+            },
+            "moves": [],
+            "lost": [
+              "B1",
+              "C4"
+            ],
+            "burned": [
+              "B1",
+              "C4"
+            ],
+            "claims": 0,
+            "cost": 0
+          },
+          {
+            "need": {
+              "C1": 1,
+              "C5": 1
+            },
+            "moves": [
+              [
+                "H",
+                "C1"
+              ]
+            ],
+            "lost": [
+              "C5"
+            ],
+            "burned": [
+              "C5"
+            ],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 12,
+        "standing": 14,
+        "cash": 9,
+        "buy": ""
+      },
+      {
+        "sales": [],
+        "hand": [
+          "D4",
+          "D3",
+          "X",
+          "B2"
+        ],
+        "premium": 7,
+        "waves": [
+          {
+            "need": {
+              "B5": 2,
+              "E5": 1
+            },
+            "moves": [
+              [
+                "$",
+                "E5"
+              ],
+              [
+                "X",
+                "B5"
+              ]
+            ],
+            "lost": [
+              "B5"
+            ],
+            "burned": [],
+            "claims": 0,
+            "cost": 2
+          }
+        ],
+        "live": 12,
+        "standing": 13,
+        "cash": 12
+      }
+    ]
+  },
+  {
+    "seed": 16,
+    "mode": "charter",
+    "season": "crosswinds",
+    "win": false,
+    "cash": 6,
+    "dead": [
+      "A1",
+      "A3",
+      "A4",
+      "A5",
+      "B1",
+      "B3",
+      "B4",
+      "B5",
+      "C2",
+      "C4",
+      "C5",
+      "D5"
+    ],
+    "rounds": [
+      {
+        "sales": [
+          "D2"
+        ],
+        "hand": [
+          "D2",
+          "S",
+          "D3",
+          "B",
+          "E1"
+        ],
+        "premium": 8,
+        "waves": [
+          {
+            "need": {
+              "B1": 2,
+              "C2": 2
+            },
+            "moves": [
+              [
+                "$",
+                "C2"
+              ],
+              [
+                "$",
+                "C2"
+              ]
+            ],
+            "lost": [
+              "B1"
+            ],
+            "burned": [
+              "B1"
+            ],
+            "claims": 0,
+            "cost": 4
+          },
+          {
+            "need": {
+              "A1": 1,
+              "B2": 1
+            },
+            "moves": [
+              [
+                "B",
+                "B2"
+              ]
+            ],
+            "lost": [
+              "A1"
+            ],
+            "burned": [
+              "A1"
+            ],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 6,
+        "standing": 23,
+        "cash": 7,
+        "buy": ""
+      },
+      {
+        "sales": [
+          "D1",
+          "E4"
+        ],
+        "hand": [
+          "D1",
+          "E4",
+          "E",
+          "B2"
+        ],
+        "premium": 7,
+        "waves": [
+          {
+            "need": {
+              "B4": 1,
+              "E2": 2
+            },
+            "moves": [
+              [
+                "E",
+                "E2"
+              ],
+              [
+                "$",
+                "B4"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 2
+          }
+        ],
+        "live": 8,
+        "standing": 23,
+        "cash": 6,
+        "buy": ""
+      },
+      {
+        "sales": [
+          "E5"
+        ],
+        "hand": [
+          "E5",
+          "W",
+          "C3",
+          "X",
+          "E3"
+        ],
+        "premium": 7,
+        "waves": [
+          {
+            "need": {
+              "A4": 2,
+              "B2": 1,
+              "C2": 2,
+              "D5": 2
+            },
+            "moves": [
+              [
+                "$",
+                "B2"
+              ],
+              [
+                "X",
+                "A4"
+              ]
+            ],
+            "lost": [
+              "A4",
+              "C2",
+              "D5"
+            ],
+            "burned": [
+              "C2",
+              "D5"
+            ],
+            "claims": 0,
+            "cost": 2
+          },
+          {
+            "need": {
+              "C3": 1,
+              "E5": 1
+            },
+            "moves": [
+              [
+                "W",
+                "C3",
+                "E5"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 9,
+        "standing": 20,
+        "cash": 3,
+        "buy": "R"
+      },
+      {
+        "sales": [
+          "D4"
+        ],
+        "hand": [
+          "D4",
+          "R",
+          "E3",
+          "E5"
+        ],
+        "premium": 8,
+        "waves": [
+          {
+            "need": {
+              "A2": 1,
+              "C4": 2,
+              "E1": 1
+            },
+            "moves": [
+              [
+                "R",
+                "C4"
+              ],
+              [
+                "$",
+                "A2"
+              ],
+              [
+                "$",
+                "E1"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 4
+          }
+        ],
+        "live": 10,
+        "standing": 20,
+        "cash": 3,
+        "buy": ""
+      },
+      {
+        "sales": [],
+        "hand": [
+          "W",
+          "S",
+          "D3",
+          "B2",
+          "D2"
+        ],
+        "premium": 8,
+        "waves": [
+          {
+            "need": {
+              "A5": 1,
+              "C1": 1
+            },
+            "moves": [
+              [
+                "W",
+                "A5",
+                "C1"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 10,
+        "standing": 20,
+        "cash": 8,
+        "buy": ""
+      },
+      {
+        "sales": [],
+        "hand": [
+          "C3",
+          "B",
+          "E4",
+          "E1"
+        ],
+        "premium": 5,
+        "waves": [
+          {
+            "need": {
+              "B4": 1,
+              "E4": 1
+            },
+            "moves": [
+              [
+                "B",
+                "E4"
+              ],
+              [
+                "$",
+                "B4"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 2
+          }
+        ],
+        "live": 10,
+        "standing": 20,
+        "cash": 5,
+        "buy": "H"
+      },
+      {
+        "sales": [
+          "E2",
+          "C1"
+        ],
+        "hand": [
+          "E2",
+          "C1",
+          "H",
+          "X",
+          "E",
+          "D1"
+        ],
+        "premium": 6,
+        "waves": [
+          {
+            "need": {
+              "A3": 2,
+              "C4": 2
+            },
+            "moves": [
+              [
+                "E",
+                "C4"
+              ],
+              [
+                "H",
+                "A3"
+              ],
+              [
+                "$",
+                "A3"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 2
+          }
+        ],
+        "live": 12,
+        "standing": 20,
+        "cash": 5,
+        "buy": ""
+      },
+      {
+        "sales": [],
+        "hand": [
+          "D2",
+          "E2",
+          "S",
+          "D3"
+        ],
+        "premium": 7,
+        "waves": [
+          {
+            "need": {
+              "A3": 2,
+              "B5": 2,
+              "C4": 2,
+              "E5": 1
+            },
+            "moves": [
+              [
+                "$",
+                "E5"
+              ]
+            ],
+            "lost": [
+              "A3",
+              "B5",
+              "C4"
+            ],
+            "burned": [
+              "A3",
+              "B5",
+              "C4"
+            ],
+            "claims": 0,
+            "cost": 2
+          },
+          {
+            "need": {
+              "A5": 1,
+              "B4": 2,
+              "C3": 1,
+              "C5": 1
+            },
+            "moves": [
+              [
+                "$",
+                "C3"
+              ]
+            ],
+            "lost": [
+              "A5",
+              "B4",
+              "C5"
+            ],
+            "burned": [
+              "A5",
+              "B4",
+              "C5"
+            ],
+            "claims": 0,
+            "cost": 2
+          },
+          {
+            "need": {
+              "B3": 1
+            },
+            "moves": [],
+            "lost": [
+              "B3"
+            ],
+            "burned": [
+              "B3"
+            ],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 12,
+        "standing": 13,
+        "cash": 6
+      }
+    ]
+  },
+  {
+    "seed": 58,
+    "mode": "standard",
+    "season": "crosswinds",
+    "win": false,
+    "cash": 6,
+    "dead": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "B1",
+      "B3",
+      "B4",
+      "B5",
+      "C1",
+      "C2",
+      "C4",
+      "C5",
+      "D5"
+    ],
+    "rounds": [
+      {
+        "sales": [
+          "D2"
+        ],
+        "hand": [
+          "D2",
+          "S",
+          "D3",
+          "B",
+          "E1"
+        ],
+        "premium": 8,
+        "waves": [
+          {
+            "need": {
+              "B1": 2,
+              "C2": 2
+            },
+            "moves": [
+              [
+                "$",
+                "C2"
+              ],
+              [
+                "$",
+                "C2"
+              ]
+            ],
+            "lost": [
+              "B1"
+            ],
+            "burned": [
+              "B1"
+            ],
+            "claims": 0,
+            "cost": 4
+          },
+          {
+            "need": {
+              "A1": 1,
+              "B2": 1
+            },
+            "moves": [
+              [
+                "B",
+                "B2"
+              ]
+            ],
+            "lost": [
+              "A1"
+            ],
+            "burned": [
+              "A1"
+            ],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 6,
+        "standing": 23,
+        "cash": 7,
+        "buy": ""
+      },
+      {
+        "sales": [
+          "D1",
+          "E4"
+        ],
+        "hand": [
+          "D1",
+          "E4",
+          "E",
+          "B2"
+        ],
+        "premium": 7,
+        "waves": [
+          {
+            "need": {
+              "B4": 1,
+              "E2": 2
+            },
+            "moves": [
+              [
+                "E",
+                "E2"
+              ],
+              [
+                "$",
+                "B4"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 2
+          }
+        ],
+        "live": 8,
+        "standing": 23,
+        "cash": 6,
+        "buy": ""
+      },
+      {
+        "sales": [
+          "E5"
+        ],
+        "hand": [
+          "E5",
+          "W",
+          "C3",
+          "X",
+          "E3"
+        ],
+        "premium": 7,
+        "waves": [
+          {
+            "need": {
+              "A4": 2,
+              "B2": 1,
+              "C2": 2,
+              "D5": 2
+            },
+            "moves": [
+              [
+                "$",
+                "B2"
+              ],
+              [
+                "X",
+                "A4"
+              ]
+            ],
+            "lost": [
+              "A4",
+              "C2",
+              "D5"
+            ],
+            "burned": [
+              "C2",
+              "D5"
+            ],
+            "claims": 0,
+            "cost": 2
+          },
+          {
+            "need": {
+              "C3": 1,
+              "E5": 1
+            },
+            "moves": [
+              [
+                "W",
+                "C3",
+                "E5"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 9,
+        "standing": 20,
+        "cash": 3,
+        "buy": "R"
+      },
+      {
+        "sales": [
+          "D4"
+        ],
+        "hand": [
+          "D4",
+          "R",
+          "B2",
+          "D1"
+        ],
+        "premium": 7,
+        "waves": [
+          {
+            "need": {
+              "A2": 1,
+              "C4": 2,
+              "E1": 1
+            },
+            "moves": [
+              [
+                "R",
+                "C4"
+              ],
+              [
+                "$",
+                "E1"
+              ]
+            ],
+            "lost": [
+              "A2"
+            ],
+            "burned": [
+              "A2"
+            ],
+            "claims": 0,
+            "cost": 2
+          },
+          {
+            "need": {
+              "A3": 1
+            },
+            "moves": [],
+            "lost": [
+              "A3"
+            ],
+            "burned": [
+              "A3"
+            ],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 10,
+        "standing": 18,
+        "cash": 4,
+        "buy": ""
+      },
+      {
+        "sales": [],
+        "hand": [
+          "S",
+          "E1",
+          "D3",
+          "E4"
+        ],
+        "premium": 7,
+        "waves": [
+          {
+            "need": {
+              "A5": 1,
+              "C1": 1
+            },
+            "moves": [
+              [
+                "$",
+                "A5"
+              ]
+            ],
+            "lost": [
+              "C1"
+            ],
+            "burned": [
+              "C1"
+            ],
+            "claims": 0,
+            "cost": 2
+          }
+        ],
+        "live": 10,
+        "standing": 17,
+        "cash": 6,
+        "buy": ""
+      },
+      {
+        "sales": [],
+        "hand": [
+          "E",
+          "E3",
+          "D2",
+          "C3"
+        ],
+        "premium": 7,
+        "waves": [
+          {
+            "need": {
+              "B4": 1,
+              "E4": 1
+            },
+            "moves": [
+              [
+                "E",
+                "E4"
+              ],
+              [
+                "$",
+                "B4"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 2
+          }
+        ],
+        "live": 10,
+        "standing": 17,
+        "cash": 5,
+        "buy": "H"
+      },
+      {
+        "sales": [
+          "E2",
+          "B3"
+        ],
+        "hand": [
+          "E2",
+          "B3",
+          "H",
+          "W",
+          "X",
+          "B",
+          "E5"
+        ],
+        "premium": 5,
+        "waves": [
+          {
+            "need": {
+              "C4": 2
+            },
+            "moves": [
+              [
+                "B",
+                "C4"
+              ],
+              [
+                "H",
+                "C4"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 12,
+        "standing": 17,
+        "cash": 6,
+        "buy": ""
+      },
+      {
+        "sales": [],
+        "hand": [
+          "S",
+          "E5",
+          "D2",
+          "B2"
+        ],
+        "premium": 8,
+        "waves": [
+          {
+            "need": {
+              "B5": 2,
+              "C4": 2,
+              "E5": 1
+            },
+            "moves": [
+              [
+                "$",
+                "E5"
+              ]
+            ],
+            "lost": [
+              "B5",
+              "C4"
+            ],
+            "burned": [
+              "B5",
+              "C4"
+            ],
+            "claims": 0,
+            "cost": 2
+          },
+          {
+            "need": {
+              "A5": 1,
+              "B4": 2,
+              "C3": 1,
+              "C5": 1
+            },
+            "moves": [
+              [
+                "$",
+                "C3"
+              ]
+            ],
+            "lost": [
+              "A5",
+              "B4",
+              "C5"
+            ],
+            "burned": [
+              "A5",
+              "B4",
+              "C5"
+            ],
+            "claims": 0,
+            "cost": 2
+          },
+          {
+            "need": {
+              "B3": 1
+            },
+            "moves": [
+              [
+                "S",
+                "B3"
+              ]
+            ],
+            "lost": [
+              "B3"
+            ],
+            "burned": [
+              "B3"
+            ],
+            "claims": 1,
+            "cost": 0
+          }
+        ],
+        "live": 11,
+        "standing": 11,
+        "cash": 6
+      }
+    ]
+  },
+  {
+    "seed": 3,
+    "mode": "standard",
+    "season": "crosswinds",
+    "win": true,
+    "cash": 19,
+    "dead": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "B1",
+      "B4",
+      "B5",
+      "C2",
+      "C4",
+      "C5",
+      "D5"
+    ],
+    "rounds": [
+      {
+        "sales": [
+          "D2"
+        ],
+        "hand": [
+          "D2",
+          "S",
+          "D3",
+          "B",
+          "E1"
+        ],
+        "premium": 8,
+        "waves": [
+          {
+            "need": {
+              "B1": 2,
+              "C2": 2
+            },
+            "moves": [
+              [
+                "$",
+                "C2"
+              ],
+              [
+                "$",
+                "C2"
+              ]
+            ],
+            "lost": [
+              "B1"
+            ],
+            "burned": [
+              "B1"
+            ],
+            "claims": 0,
+            "cost": 4
+          },
+          {
+            "need": {
+              "A1": 1,
+              "B2": 1
+            },
+            "moves": [
+              [
+                "B",
+                "B2"
+              ]
+            ],
+            "lost": [
+              "A1"
+            ],
+            "burned": [
+              "A1"
+            ],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 6,
+        "standing": 23,
+        "cash": 7,
+        "buy": ""
+      },
+      {
+        "sales": [
+          "D1",
+          "E4"
+        ],
+        "hand": [
+          "D1",
+          "E4",
+          "E",
+          "B2"
+        ],
+        "premium": 7,
+        "waves": [
+          {
+            "need": {
+              "B4": 1,
+              "E2": 2
+            },
+            "moves": [
+              [
+                "E",
+                "E2"
+              ],
+              [
+                "$",
+                "B4"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 2
+          }
+        ],
+        "live": 8,
+        "standing": 23,
+        "cash": 6,
+        "buy": ""
+      },
+      {
+        "sales": [
+          "E5"
+        ],
+        "hand": [
+          "E5",
+          "W",
+          "C3",
+          "X",
+          "E3"
+        ],
+        "premium": 7,
+        "waves": [
+          {
+            "need": {
+              "A4": 2,
+              "B2": 1,
+              "C2": 2,
+              "D5": 2
+            },
+            "moves": [
+              [
+                "$",
+                "B2"
+              ],
+              [
+                "X",
+                "A4"
+              ]
+            ],
+            "lost": [
+              "A4",
+              "C2",
+              "D5"
+            ],
+            "burned": [
+              "C2",
+              "D5"
+            ],
+            "claims": 0,
+            "cost": 2
+          },
+          {
+            "need": {
+              "C3": 1,
+              "E5": 1
+            },
+            "moves": [
+              [
+                "W",
+                "C3",
+                "E5"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 9,
+        "standing": 20,
+        "cash": 3,
+        "buy": "R"
+      },
+      {
+        "sales": [
+          "D4"
+        ],
+        "hand": [
+          "D4",
+          "R",
+          "C3",
+          "X",
+          "E4"
+        ],
+        "premium": 5,
+        "waves": [
+          {
+            "need": {
+              "A2": 1,
+              "C4": 2,
+              "E1": 1
+            },
+            "moves": [
+              [
+                "R",
+                "E1"
+              ],
+              [
+                "X",
+                "C4"
+              ]
+            ],
+            "lost": [
+              "A2",
+              "C4"
+            ],
+            "burned": [
+              "A2"
+            ],
+            "claims": 0,
+            "cost": 0
+          },
+          {
+            "need": {
+              "A3": 1
+            },
+            "moves": [],
+            "lost": [
+              "A3"
+            ],
+            "burned": [
+              "A3"
+            ],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 10,
+        "standing": 17,
+        "cash": 4,
+        "buy": ""
+      },
+      {
+        "sales": [],
+        "hand": [
+          "W",
+          "E3",
+          "D2",
+          "E1"
+        ],
+        "premium": 8,
+        "waves": [
+          {
+            "need": {
+              "A5": 1,
+              "C1": 1
+            },
+            "moves": [
+              [
+                "W",
+                "A5",
+                "C1"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 10,
+        "standing": 17,
+        "cash": 9,
+        "buy": ""
+      },
+      {
+        "sales": [],
+        "hand": [
+          "S",
+          "E",
+          "D1",
+          "D3",
+          "B2"
+        ],
+        "premium": 8,
+        "waves": [
+          {
+            "need": {
+              "B4": 1,
+              "E4": 1
+            },
+            "moves": [
+              [
+                "E",
+                "E4"
+              ]
+            ],
+            "lost": [
+              "B4"
+            ],
+            "burned": [
+              "B4"
+            ],
+            "claims": 0,
+            "cost": 0
+          },
+          {
+            "need": {
+              "B5": 2
+            },
+            "moves": [],
+            "lost": [
+              "B5"
+            ],
+            "burned": [
+              "B5"
+            ],
+            "claims": 0,
+            "cost": 0
+          },
+          {
+            "need": {
+              "C5": 1
+            },
+            "moves": [],
+            "lost": [
+              "C5"
+            ],
+            "burned": [
+              "C5"
+            ],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 10,
+        "standing": 14,
+        "cash": 11,
+        "buy": "H"
+      },
+      {
+        "sales": [
+          "E2",
+          "C1"
+        ],
+        "hand": [
+          "E2",
+          "C1",
+          "H",
+          "E5"
+        ],
+        "premium": 6,
+        "waves": [],
+        "live": 12,
+        "standing": 14,
+        "cash": 13,
+        "buy": ""
+      },
+      {
+        "sales": [],
+        "hand": [
+          "B",
+          "D1",
+          "E4",
+          "S",
+          "R",
+          "D2"
+        ],
+        "premium": 8,
+        "waves": [
+          {
+            "need": {
+              "E5": 1
+            },
+            "moves": [
+              [
+                "B",
+                "E5"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 12,
+        "standing": 14,
+        "cash": 19
+      }
+    ]
+  },
+  {
+    "seed": 59,
+    "mode": "charter",
+    "season": "crosswinds",
+    "win": false,
+    "cash": -2,
+    "dead": [
+      "A1",
+      "A3",
+      "A4",
+      "B1",
+      "B3",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "D5"
+    ],
+    "rounds": [
+      {
+        "sales": [
+          "D2"
+        ],
+        "hand": [
+          "D2",
+          "S",
+          "D3",
+          "B",
+          "E1"
+        ],
+        "premium": 8,
+        "waves": [
+          {
+            "need": {
+              "B1": 2,
+              "C2": 2
+            },
+            "moves": [
+              [
+                "$",
+                "C2"
+              ],
+              [
+                "$",
+                "C2"
+              ]
+            ],
+            "lost": [
+              "B1"
+            ],
+            "burned": [
+              "B1"
+            ],
+            "claims": 0,
+            "cost": 4
+          },
+          {
+            "need": {
+              "A1": 1,
+              "B2": 1
+            },
+            "moves": [
+              [
+                "B",
+                "B2"
+              ]
+            ],
+            "lost": [
+              "A1"
+            ],
+            "burned": [
+              "A1"
+            ],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 6,
+        "standing": 23,
+        "cash": 7,
+        "buy": ""
+      },
+      {
+        "sales": [
+          "D1",
+          "E4"
+        ],
+        "hand": [
+          "D1",
+          "E4",
+          "E",
+          "B2"
+        ],
+        "premium": 7,
+        "waves": [
+          {
+            "need": {
+              "B4": 1,
+              "E2": 2
+            },
+            "moves": [
+              [
+                "E",
+                "E2"
+              ],
+              [
+                "$",
+                "B4"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 2
+          }
+        ],
+        "live": 8,
+        "standing": 23,
+        "cash": 6,
+        "buy": ""
+      },
+      {
+        "sales": [
+          "E5"
+        ],
+        "hand": [
+          "E5",
+          "W",
+          "C3",
+          "X",
+          "E3"
+        ],
+        "premium": 7,
+        "waves": [
+          {
+            "need": {
+              "A4": 2,
+              "B2": 1,
+              "C2": 2,
+              "D5": 2
+            },
+            "moves": [
+              [
+                "$",
+                "B2"
+              ],
+              [
+                "X",
+                "A4"
+              ]
+            ],
+            "lost": [
+              "A4",
+              "C2",
+              "D5"
+            ],
+            "burned": [
+              "C2",
+              "D5"
+            ],
+            "claims": 0,
+            "cost": 2
+          },
+          {
+            "need": {
+              "C3": 1,
+              "E5": 1
+            },
+            "moves": [
+              [
+                "W",
+                "C3",
+                "E5"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 0
+          }
+        ],
+        "live": 9,
+        "standing": 20,
+        "cash": 3,
+        "buy": "R"
+      },
+      {
+        "sales": [
+          "D4"
+        ],
+        "hand": [
+          "D4",
+          "R",
+          "E3",
+          "B2"
+        ],
+        "premium": 7,
+        "waves": [
+          {
+            "need": {
+              "A2": 1,
+              "C4": 2,
+              "E1": 1
+            },
+            "moves": [
+              [
+                "R",
+                "C4"
+              ],
+              [
+                "$",
+                "A2"
+              ],
+              [
+                "$",
+                "E1"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 4
+          }
+        ],
+        "live": 10,
+        "standing": 20,
+        "cash": 2,
+        "buy": ""
+      },
+      {
+        "sales": [],
+        "hand": [
+          "X",
+          "E4",
+          "C3",
+          "E5"
+        ],
+        "premium": 6,
+        "waves": [
+          {
+            "need": {
+              "A5": 1,
+              "C1": 1
+            },
+            "moves": [
+              [
+                "$",
+                "A5"
+              ],
+              [
+                "$",
+                "C1"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 4
+          }
+        ],
+        "live": 10,
+        "standing": 20,
+        "cash": 1,
+        "buy": ""
+      },
+      {
+        "sales": [],
+        "hand": [
+          "D1",
+          "E1",
+          "D3"
+        ],
+        "premium": 8,
+        "waves": [
+          {
+            "need": {
+              "B4": 1,
+              "E4": 1
+            },
+            "moves": [
+              [
+                "$",
+                "B4"
+              ],
+              [
+                "$",
+                "E4"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 4
+          }
+        ],
+        "live": 10,
+        "standing": 20,
+        "cash": 2,
+        "buy": ""
+      },
+      {
+        "sales": [
+          "E2",
+          "C1"
+        ],
+        "hand": [
+          "E2",
+          "C1",
+          "D2"
+        ],
+        "premium": 6,
+        "waves": [
+          {
+            "need": {
+              "A3": 2,
+              "C4": 2
+            },
+            "moves": [],
+            "lost": [
+              "A3",
+              "C4"
+            ],
+            "burned": [
+              "A3",
+              "C4"
+            ],
+            "claims": 0,
+            "cost": 0
+          },
+          {
+            "need": {
+              "B3": 2,
+              "C3": 1,
+              "C5": 1
+            },
+            "moves": [],
+            "lost": [
+              "B3",
+              "C3",
+              "C5"
+            ],
+            "burned": [
+              "B3",
+              "C3",
+              "C5"
+            ],
+            "claims": 3,
+            "cost": 0
+          },
+          {
+            "need": {
+              "D3": 1
+            },
+            "moves": [
+              [
+                "$",
+                "D3"
+              ]
+            ],
+            "lost": [],
+            "burned": [],
+            "claims": 0,
+            "cost": 2
+          }
+        ],
+        "live": 11,
+        "standing": 15,
+        "cash": -2
+      }
+    ]
   }
 ]

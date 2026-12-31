@@ -2,6 +2,8 @@
 import argparse
 import json
 from collections import Counter
+from city import SEASONS
+from comparison import compare
 from player import play, best, allocations
 
 MODES = {
@@ -17,6 +19,7 @@ PAIRED = {"dispatch only": "RH", "charter dispatch only": "charter",
 
 
 def run(n):
+    """Reproduce the paper study, including its pre-payment dispatch counts."""
     statuses = {}
     results = {}
     for key, kwargs in MODES.items():
@@ -26,7 +29,7 @@ def run(n):
         standing, choices, waves, purchases, sales = (Counter() for _ in range(5))
         cash = []
         for seed in range(n):
-            game = play(seed, **kwargs)
+            game = play(seed, published=True, **kwargs)
             status.append(game.result)
             examples.setdefault(game.result, seed)
             if game.result == "win":
@@ -55,12 +58,28 @@ def run(n):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--count", type=int, default=10000)
-    parser.add_argument("--seed", type=int)
+    task = parser.add_mutually_exclusive_group()
+    task.add_argument("--seed", type=int)
+    task.add_argument("--compare", action="store_true",
+                      help="pair the two seasons on each seed in all three rule sets")
+    parser.add_argument("--season", choices=SEASONS, default="original")
+    parser.add_argument("--firebreak", action="store_true",
+                        help="try the round-seven C4 firebreak on a Crosswinds seed")
     parser.add_argument("--mode", choices=MODES, default="planner")
     args = parser.parse_args()
-    if args.seed is None:
+    if args.count <= 0:
+        parser.error("--count must be positive")
+    if args.season != "original" and args.seed is None:
+        parser.error("use --season with --seed, or --compare to run both forecasts")
+    if args.firebreak and args.season != "crosswinds":
+        parser.error("use --firebreak with --season crosswinds and --seed")
+    if args.compare:
+        report = compare(args.count)
+    elif args.seed is None:
         report = run(args.count)
     else:
-        g = play(args.seed, **MODES[args.mode])
+        if args.season != "original" and not MODES[args.mode].get("adaptive"):
+            parser.error("scripted controls are for the original season only")
+        g = play(args.seed, season=args.season, firebreak=args.firebreak, **MODES[args.mode])
         report = dict(log=g.log, outcome=g.result)
     print(json.dumps(report, indent=2, sort_keys=True))
