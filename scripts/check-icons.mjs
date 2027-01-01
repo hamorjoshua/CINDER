@@ -75,7 +75,8 @@ for (const [, path, w, h, scale] of screens) {
   const png = read(path)
   assert.equal(png.readUInt32BE(16), Number(w) * Number(scale), path)
   assert.equal(png.readUInt32BE(20), Number(h) * Number(scale), path)
-  precached(path)
+  // iOS fetches these itself. Caching them would download them again with every update.
+  assert(!worker.includes(path), `Launch screen in the offline cache: ${path}`)
 }
 const artCount = sheets.reduce((sum, [names]) => sum + names.split(' ').length, 0)
 console.log(

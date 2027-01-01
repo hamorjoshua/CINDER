@@ -3,7 +3,7 @@
 dialog:has(.folio),
 dialog:has(.district) {
   width: min(94vw, 930px);
-  max-height: 94dvh;
+  max-height: min(94dvh, 100% - var(--top) - var(--b) - 16px);
 }
 dialog:has(.district) {
   width: min(96vw, 1320px);
