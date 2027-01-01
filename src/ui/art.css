@@ -7,11 +7,8 @@
   --gilt: #efbe73;
   --white: #fff9e9;
 }
-body {
-  background: var(--paper);
-}
-main {
-  background-color: var(--paper);
+/* Never give html or body the paper. iOS tints the strip behind the clock with their colour. */
+#app > main {
   background-image:
     repeating-linear-gradient(114deg, transparent 0 2px, #63361104 2px 3px),
     repeating-linear-gradient(15deg, transparent 0 2px, #5d331203 2px 3px);
