@@ -1,12 +1,12 @@
 {
-  "version": 1,
+  "version": 2,
   "files": {
-    "FIXES.md": "bac225e5c9138702",
-    "README.md": "12289a86cfdf5cd5",
+    "FIXES.md": "4b1be8baf4d18288",
+    "README.md": "cd042b5d4ef198d3",
     "check.css": "fb547d3e5470d16e",
     "check.ts": "7888feb4dda77c74",
     "frame.css": "93f57bb813e00c1d",
-    "frame.test.ts": "6df0edee05928893",
+    "frame.test.ts": "c4ca57744665500c",
     "plugin.ts": "8ccda0376bcea320",
     "start.ts": "e465a4a942051b55",
     "tools.ts": "0ec4ff9372f9244c",
