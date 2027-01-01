@@ -42,7 +42,7 @@ Use `npm run portable` to produce `dist/Cinder.html`. Open the file directly in 
 
 Run `npm run build` and `npm run preview` to test the production build. Serve `dist/` over HTTPS or localhost for offline play. After the first online load completes, reopen offline to check the cache. In Safari on iPhone, use Share → Add to Home Screen. Each installation keeps its own save. Load an available update from the banner.
 
-The project follows the TypeScript and Vite layout of PLIMSOLL, HARGREAVES and KUKULCAN. The pure rules live in `src/engine/`, the interactive board and save handling in `src/ui/`, and the manifest, scoped service worker and update code in `src/frame/`. The build generates icons and iPhone launch images from `public/icon-512.png`. Both fonts and their licenses ship locally. All asset paths are relative to the app.
+The project follows the TypeScript and Vite layout of PLIMSOLL, HARGREAVES and KUKULCAN. The pure rules live in `src/engine/`, the interactive board and save handling in `src/ui/`, and the manifest, service worker, updates and iPhone screen fit in the shared [`src/frame/`](src/frame/README.md). The build generates icons and iPhone launch images from `public/icon-512.png`. Both fonts and their licenses ship locally. All asset paths are relative to the app.
 
 The Pages workflow builds and tests pushes to `main` and supports a manual run. Select GitHub Actions as the Pages source before publishing.
 
@@ -50,7 +50,7 @@ The Pages workflow builds and tests pushes to `main` and supports a manual run. 
 
 The city and its ruins share the same five-by-five grid. Each plot uses the same coordinates before and after a fire. The crew and equipment buttons use the first two rows of the stock sheet. Winter uses 300-pixel illustrations for six kinds of vacant lot, land returning to grass, five unfinished projects and three editions of each completed property. The address and recorded events determine the art without touching the shuffle. Use **How rebuilding works → Illustrated building guide** to see which design a lot will receive. See the [illustration guide](COMMISSION.md#the-illustrated-record).
 
-The service worker caches the illustrations in `public/art/` for offline play. The production build checks the Apple touch icon, browser icon, manifest icons, launch screens and their cache entries before deployment.
+The service worker caches the illustrations in `public/art/` for offline play. The production build checks the Apple touch icon, browser icon, manifest icons, launch screens and offline cache entries before deployment. Launch screens stay out of the cache because iOS fetches them itself.
 
 ## Verify the rules
 

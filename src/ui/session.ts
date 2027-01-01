@@ -1,6 +1,5 @@
-import '../frame/frame.css'
-import './style.css'
 import { start } from '../frame/start.ts'
+import './style.css'
 import {
   resume,
   seasonTitle,
@@ -82,6 +81,8 @@ type Game = {
 }
 const el = (id: string) => document.querySelector<HTMLElement>(id)!
 export function mount(g: Game) {
+  // The portable copy has no manifest, and nothing to install or update.
+  if (document.querySelector('link[rel="manifest"]')) start()
   const key = g.name.toLowerCase() + ':play:v' + g.version
   const modal = document.querySelector('dialog')!
   const toast = document.createElement('div')
@@ -562,5 +563,4 @@ export function mount(g: Game) {
   }
   restore()
   save()
-  start()
 }
