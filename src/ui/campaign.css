@@ -1,6 +1,11 @@
-/* Six new plots share the same street edges and scale. */
+/* Stock illustrations for the menu, and six views on each street plate. */
 :root {
   --works: url('/art/works.webp');
+  --homes: url('/art/homes.webp');
+  --commerce: url('/art/commerce.webp');
+  --waterworks: url('/art/waterworks.webp');
+  --vacancies: url('/art/vacancies.webp');
+  --proposals: url('/art/proposals.webp');
   --jade: #1c6157;
 }
 .timber {
@@ -27,8 +32,7 @@
   --lx: 100%;
   --ly: 100%;
 }
-.tile,
-.town .plot.developed {
+.tile {
   background: var(--works) var(--lx) var(--ly) / 300% 200%;
 }
 .tile {
@@ -37,9 +41,6 @@
   flex-shrink: 0;
   aspect-ratio: 1;
   border-radius: 5px;
-}
-.town .plot.developed::before {
-  background: none;
 }
 .town .plot.developed:not(.vacant):not(.gained):not(.lost) .addr {
   background: #153f43;
@@ -82,7 +83,7 @@
 .effect-label,
 .plot .lot-mark {
   position: absolute;
-  bottom: 11%;
+  bottom: 17%;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -107,11 +108,68 @@
   background: #193740e8;
   box-shadow: 0 1px 3px #231f1a80;
 }
-.plot.ordered .lot-mark {
-  background: var(--jade);
-  bottom: 11%;
-  width: 28%;
-  font-size: clamp(12px, 3.3cqw, 17px);
+.plan-mark {
+  position: absolute;
+  width: 32%;
+  left: 6%;
+  bottom: 6%;
+  filter: drop-shadow(0 1px 1px #142e34c9);
+}
+.plan-mark svg {
+  display: block;
+}
+.town .plot.ordered .insured {
+  color: var(--jade);
+}
+.plot.ordered .effect-label {
+  left: auto;
+  right: 7%;
+  bottom: 17%;
+  font-size: clamp(8px, 2.2cqw, 12px);
+  padding: 2px;
+  transform: none;
+}
+.town .ordered.impacted:after,
+.town .ordered.sheltered:after {
+  border-width: 1px;
+  border-style: dashed;
+  inset: 7%;
+}
+.town .plot.buildable:after {
+  z-index: -1;
+}
+.town .plot.marked .addr {
+  left: 9%;
+  top: 9%;
+}
+.town .plot.marked .insured {
+  right: 8%;
+  top: 7%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .town .plot.completed::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--proposals) var(--ox) var(--oy) / 300% 200%;
+    animation: completion 520ms ease-out forwards;
+  }
+  @keyframes completion {
+    0%,
+    12% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
 }
 .plot .supply {
   left: 6%;
@@ -259,6 +317,9 @@ article .case-link button {
 }
 .winter-title {
   align-items: center;
+}
+.winter-title h2 {
+  font-size: 1.22rem;
 }
 .winter-title button {
   min-height: 34px;
@@ -484,14 +545,7 @@ article .case-link button {
     gap: 4px;
   }
 }
-@media (max-width: 819px) and (min-height: 680px) and (orientation: portrait) {
-  .winter-total {
-    position: sticky;
-    bottom: 0;
-    background: var(--paper);
-    box-shadow: 0 -6px 10px -7px #5c3f20a8;
-  }
-}
+
 .year-nav {
   margin: 6px 0;
 }

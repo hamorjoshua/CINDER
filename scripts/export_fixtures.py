@@ -7,7 +7,9 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import player
-from long_play import campaign
+from long_play import campaign, orders
+from commission_trials import ONE_LOT, one_lot
+from scripts.long_replays import winter_cases
 
 # Keep the six published controls byte-for-byte, including their implicit
 # season. The new cases cover quiet rounds, inspections, the charter and office losses.
@@ -34,13 +36,6 @@ def fixture(seed, mode, season, firebreak=False):
 
 def two_cities(seed=0):
     """Export orders only. The app calculates every outcome from the seed."""
-    def orders(row):
-        result = dict(sales=" ".join(row["sales"]),
-                      waves=[[" ".join(m) for m in w["moves"]] for w in row["waves"]])
-        if row.get("buy"):
-            result["buy"] = row["buy"]
-        return result
-
     data = dict(seed=seed, plans={})
     for name in ["warehouse", "public"]:
         game = campaign(seed, name)
@@ -50,6 +45,34 @@ def two_cities(seed=0):
         assert data["first"] == rounds[:8]
         data["plans"][name] = dict(projects=[w["projects"] for w in game.winters],
                                     rounds=rounds[8:])
+    return data
+
+
+def commission_orders():
+    # Reuse the published opening orders, including deal 16's final response.
+    cities = two_cities()
+    data = dict(contracts={}, winter={}, lots={})
+    for contract in ("dividend", "commission"):
+        g = campaign(cities["seed"], contract)
+        assert g.result == "win" and [orders(r) for r in g.log[:8]] == cities["first"]
+        data["contracts"][contract] = dict(projects=[w["projects"] for w in g.winters],
+                                            rounds=[orders(r) for r in g.log[8:]])
+    for case in winter_cases():
+        data["winter"][case["strategy"]] = dict(projects=[w["projects"] for w in case["winters"]],
+                                                  rounds=[orders(r) for r in case["rounds"][8:]])
+    for site, (seed, _, project) in ONE_LOT.items():
+        gap, developed = one_lot(site)
+        rounds = [orders(r) for r in gap.log]
+        assert rounds == [orders(r) for r in developed.log]
+        data["lots"][site] = dict(seed=seed, project=project, rounds=rounds,
+                                  projects=[w["projects"] for w in gap.winters])
+    # The next draw is three policies. Let the player decide which two
+    # sparks to put out. Export neither the hand nor any later outcomes.
+    seed = 1078
+    g = campaign(seed, "dividend")
+    assert not g.log[19]["sales"]
+    data["dispatch"] = dict(seed=seed, projects=[w["projects"] for w in g.winters],
+                            rounds=[orders(r) for r in g.log[:19]])
     return data
 
 
@@ -65,6 +88,9 @@ if __name__ == "__main__":
         )
         (ROOT / "src" / "engine" / "cities.json").write_text(
             json.dumps(two_cities(), indent=2) + "\n", encoding="utf-8",
+        )
+        (ROOT / "src" / "engine" / "commission-orders.json").write_text(
+            json.dumps(commission_orders(), indent=2) + "\n", encoding="utf-8",
         )
     elif args.sweep < 1:
         parser.error("--sweep must be positive")

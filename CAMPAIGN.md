@@ -8,7 +8,9 @@
 
 Select **All eight fires** to compare each possible ignition on the proposed map. These examples start each incident independently, without crews. They hold every other project fixed. Earlier losses and your actual response can change the result. An empty lot compares against a timber cottage. A project compares against the empty lot. The winter map highlights the round with the largest change in losses elsewhere.
 
-The forecast is a stress test. Every use of D5 has a winning continuation on this deal. The six replays change only that lot in winter 1, then use the public works planner through year 3. Each closes with 13 policies.
+The **Compare** link follows your last two distinct proposals at this address, even after editing other lots. The rest of the plan is identical on both sides. If other orders have used up the earlier budget, you can still see that comparison and its shortfall. Undo restores the previous pair.
+
+The forecast is a stress test. Every use of D5 has a winning continuation on this deal. The six replays change only that lot in winter 1, then use the public works planner through year 3. Each closes with 13 policies. Select **With crews** at D5 and choose a row to open its record at year 2, round 2. Choose **Take over this dispatch** to decide where the last £2 of emergency water should go in the [warehouse fire](COMMISSION.md#take-over-the-response). **Back to my plan** returns to your saved winter, including its undo history.
 
 | Winter 1 decision | Year 3 balance | Standing | In use |
 | --- | ---: | ---: | ---: |
@@ -31,14 +33,25 @@ The board stays fixed at 25 addresses. The opening company, card order, rates, c
 | 2 | Original | 11 live policies |
 | 3 | High Summer | 12 live policies |
 
-The annual targets replace the single-season inspection schedule for this mode. A failed payment or inspection ends the campaign. A solvent company with 12 live policies at the final inspection wins. A winning city with **16 occupied plots** also earns a civic distinction. The display counts buildings standing and total plots in use separately. Only buildings can be insured. The single-season City charter still counts surviving buildings only.
+The annual targets replace the single-season inspection schedule for this mode. A failed payment or inspection ends the campaign. A solvent company with 12 live policies at the final inspection passes the unrestricted campaign.
+
+### Campaign contracts
+
+Choose in winter 1, including in the signing dialog. **Unrestricted** keeps those original victory conditions. Both [optional contracts](COMMISSION.md) add one condition after the last office settlement.
+
+- **Shareholders’ Dividend** requires at least £50 in cash. The plan shows projected cash after construction, total works expenditure and the amount still needed.
+- **Rebuilding Commission** requires at least 16 buildings still standing. Uninsured buildings count. Public works cannot carry policies and contribute zero buildings.
+
+**Occupied plots** equal buildings plus public squares and cisterns. A city with 16 occupied plots earns a civic distinction if the company passes every inspection and remains solvent. The award is independent of either extra contract target. A company can receive the award and miss its signed contract. The single-season City charter still counts surviving buildings only.
+
+The terms become binding when you start year 2. Replaying a later incident or revising winter 2 keeps them. Revisiting winter 1 restores the unsigned plan and reopens the choice. Existing saves start unrestricted and keep their original deals, draws, projects and undo frames.
 
 ### Winter settlement
 
 1. The office settles incident 8. Cash, survivors, vacancies, purchased equipment, draw pile, discard pile and shuffle position carry over. No cash grant or free reshuffle occurs.
 2. The oldest three surviving contracts expire. The starting order is C3, B2, D3, E3, E1, then the order in which you wrote new policies. Their buildings stay. Their cards leave both piles. You can insure eligible properties again later.
-3. Tap a **+** on the winter map. Select any affordable project or choose **Vacant lot** to remove it from the plan. Edit more than one lot. The balance, map, policy count and forecast update before signing. **Undo** can revise selections. The plan survives a reload.
-4. Sign once. Private projects enter the portfolio immediately, in row order from A1 through E5. Their premium cards enter the discard pile. Premiums arrive when drawn. A future fire can destroy these buildings and leave new vacancies. Public works last through year 3. There is no construction after the final inspection.
+3. Tap a **+** on the winter map. Select any affordable project or choose **Vacant** to remove it from the plan. Edit more than one lot. The balance, map, policy count and forecast update before signing. **Undo** can revise selections. The plan survives a reload.
+4. A folded plan marks unfinished work. A shield marks cover, including a policy that will start on signing. Review the proposed uses, expiring policies, cash and contract. Sign once. Private projects enter the portfolio immediately, in row order from A1 through E5. Their premium cards enter the discard pile. Premiums arrive when drawn. A future fire can destroy these buildings and leave new vacancies. Public works last through year 3. There is no construction after the final inspection.
 
 | Use of a vacant lot | Spend | Premium / claim | Effect |
 | --- | ---: | --- | --- |
@@ -83,6 +96,10 @@ Select **Compare two cities** on the campaign screen. Switch between **Warehouse
 The first company builds at A3 and B5. The second opens a square at A1 and a cistern at C2. Both spend £6 in winter 1. In year 2, round 6, water from C2 helps the building at D2 across the avenue. The two companies earn £36 and £4 respectively from rebuilt properties over the final two years. The warehouse plan wins on cash and private buildings in this deal. The public plan earns the civic distinction.
 
 Tap a plot for premiums, claims, losses, rebuilding and later protection. **Year accounts** reconstructs cash flow from the recorded cards, losses, purchases and office settlements. **Revise winter** restores the original unsigned plan and prior balance. **Replay year** returns to sales before a specified draw. After replay, the new city is compared with the previous run at matching rounds.
+
+**Compare contracts** opens two more companies after the same first year. The Dividend closes with £63, 12 policies, 15 buildings and two public sites. The Commission closes with £25, 13 policies, 20 buildings and two public sites. The [contract study](COMMISSION.md) also gives two matched examples where only one order changes.
+
+**City record** sets your opening city beside its closing map. Choose any property, then **See the neighborhood** to follow the same nine lots through demolition, fire, a decision to wait or a signed project. Select a fire to return to that incident. **Print city and neighborhood** uses the browser’s print dialog. The closing statement and annual accounts separate spending on works, emergency water and claims.
 
 ## Matched campaign results
 
@@ -237,4 +254,4 @@ CAMPAIGN_START=10000 CAMPAIGN_SEEDS=10000 node --test --test-name-pattern='alter
 
 Use smaller counts for a quick check. Each study prints JSON. The six comparisons and the independent first-sale sample are in [studies](studies). Each strategy gives outcome counts, cumulative metrics for all deals and separate totals on wins. Divide by the appropriate denominator for means. The paired counts are relative to vacancy for campaign plans, with a separate public/warehouse comparison. Experiments use the same dispatch in Standard as control, except paced rescue compares against unpaced rescue. Held sales compare against the same opening. Other openings compare against B1. The geography comparison uses saving both as its control and also pairs the two one-loss routes. The first-sales comparison uses D2 as control.
 
-The long replay test streams 30 plays per seed through the TypeScript engine. These include five campaigns, five experimental runs on each single-season forecast, two practice routes, three equal-cost openings and ten choices of first policy. It compares hands, water needs, legal orders, projected losses, claims, annual transitions, policy order, deck, works, closing scores and outcomes. Selected seeds also exercise serialized reloads and reconstruct every round and both winter plans where available. The quick tests replay all six D5 continuations. They also compare 1,320 winter forecasts with independent incidents played without a response, covering five projects and eight fires on all 33 lots across three recorded winter maps. The earlier [Original and Crosswinds tests](TRIALS.md) remain independent.
+The long replay test streams 36 plays per seed through the TypeScript engine. These include five original campaigns, six contracts and controls, five experimental runs on each single-season forecast, two practice routes, three equal-cost openings and ten choices of first policy. It compares hands, water needs, legal orders, projected losses, claims, annual transitions, policy order, deck, works, closing scores and outcomes. Selected seeds also exercise serialized reloads and reconstruct every round and both winter plans where available. The quick tests replay all six D5 continuations. They also compare 1,320 winter forecasts with independent incidents played without a response, covering five projects and eight fires on all 33 lots across three recorded winter maps. The earlier [Original and Crosswinds tests](TRIALS.md) remain independent.

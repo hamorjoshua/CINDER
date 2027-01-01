@@ -1,6 +1,8 @@
 {
   "targets": [10, 11, 12],
   "expiring": 3,
+  "contracts": { "dividend": 50, "commission": 16 },
+  "civic": 16,
   "reserve": 8,
   "confidence": { "initial": 70, "loss": 6, "rescue": 4, "threshold": 50 },
   "projects": {

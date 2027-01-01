@@ -1,3 +1,4 @@
+import type { Example } from './decisions.ts'
 import { base, check, toggle, shuffle } from './random.ts'
 import {
   forecast,
@@ -20,12 +21,14 @@ import {
   saleable,
   type Works,
 } from './city.ts'
-import { beginYear, planProject, type Winter } from './winter.ts'
+import { beginYear, planProject, type Use, type Winter } from './winter.ts'
+import { contractNames, shortfalls, targets, type Contract } from './contracts.ts'
 import { confidenceChange, confidenceRules, saleLimit } from './experiments.ts'
 
 export * from './calendar.ts'
 export * from './city.ts'
 export * from './winter.ts'
+export * from './contracts.ts'
 export * from './experiments.ts'
 
 export const card: Record<string, string> = {
@@ -78,7 +81,7 @@ export type Incident = {
   reserve?: number
 }
 export type PreviousRun = {
-  example?: 'public' | 'warehouse'
+  example?: Example
   from: number
   rounds: { round: number; dead: string[]; cash: number; policies: number; works?: Works }[]
 }
@@ -89,6 +92,8 @@ export function initial(seed: number, mode = 'standard', season: Season = 'origi
     works: {} as Works,
     winters: [] as Winter[],
     plans: {} as Works,
+    alternatives: {} as Record<string, Use>,
+    contract: 'unrestricted' as Contract,
     confidence: mode === 'confidence' ? confidenceRules.initial : null,
     history: [] as Incident[],
     previous: null as PreviousRun | null,
@@ -150,6 +155,8 @@ export function resume(s: State) {
   s.works ??= {}
   s.winters ??= []
   s.plans ??= {}
+  s.alternatives ??= {}
+  s.contract ??= 'unrestricted'
   s.confidence ??= null
   if (!s.result && s.phase === 'wave' && s.history.at(-1)?.round !== s.round)
     incident(s).partial = true
@@ -257,7 +264,14 @@ function office(s: State) {
   if (s.cash < 0) s.result = 'The office could not meet its expenses.'
   else if (inspectionDue(s) && live < inspection(s))
     s.result = `Inspection failed. You needed ${inspection(s)} policies and held ${live}.`
-  else if (s.round === lastRound(s)) {
+  else if (s.round === lastRound(s) && s.mode === 'campaign' && shortfalls(s)[s.contract]) {
+    const gap = shortfalls(s)[s.contract]
+    s.result =
+      'All inspections passed. ' +
+      (s.contract === 'dividend'
+        ? `The company closed £${gap} short of the £${targets.dividend} dividend.`
+        : `The Commission needed ${targets.commission} buildings. ${targets.commission - gap} stood at closing.`)
+  } else if (s.round === lastRound(s)) {
     s.won = s.mode !== 'charter' || s.dead.length <= 9
     s.result = s.won
       ? s.summary
@@ -388,6 +402,15 @@ export function step(s: State, action: string) {
     }
     if (verb === 'commit') return commit(s)
   } else if (s.phase === 'winter') {
+    if (verb === 'contract') {
+      check(
+        s.mode === 'campaign' && s.round === 8 && !s.winters.length,
+        'Choose a contract in the first winter only.',
+      )
+      check(Object.hasOwn(contractNames, id), 'Unknown campaign contract.')
+      s.contract = id as Contract
+      return
+    }
     if (verb === 'build') return planProject(s, id)
     if (verb === 'begin') return beginYear(s)
   } else if (s.phase === 'office') {

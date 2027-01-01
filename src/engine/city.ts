@@ -29,8 +29,12 @@ export function kindAt(p: string, works?: Works) {
 export function publicSite(p: string, works: Works) {
   return works[p] === 'square' || works[p] === 'cistern'
 }
-export const occupied = (s: State) =>
-  plots.filter((p) => !s.dead.includes(p) || publicSite(p, s.works)).length
+// Public works stop heat like empty lots. Only the buildings outside "dead"
+// can carry a policy, while the civic award counts both kinds of development.
+type City = Pick<State, 'dead' | 'works'>
+export const standing = (s: Pick<State, 'dead'>) => plots.length - s.dead.length
+export const publicCount = (s: City) => s.dead.filter((p) => publicSite(p, s.works)).length
+export const occupied = (s: City) => standing(s) + publicCount(s)
 
 const dirs: Record<string, [number, number]> = {
   North: [0, -1],

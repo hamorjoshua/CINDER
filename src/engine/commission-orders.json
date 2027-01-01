@@ -1,0 +1,1860 @@
+{
+  "contracts": {
+    "dividend": {
+      "projects": [
+        {
+          "C2": "cistern",
+          "B5": "warehouse"
+        },
+        {
+          "D5": "cistern",
+          "A1": "warehouse",
+          "C3": "warehouse",
+          "A4": "warehouse"
+        }
+      ],
+      "rounds": [
+        {
+          "sales": "D3 A5",
+          "waves": [
+            [
+              "$ E1"
+            ],
+            []
+          ]
+        },
+        {
+          "sales": "",
+          "waves": []
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "R E2"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "H E1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "W D3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "B E1",
+              "$ D2"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": []
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ A5",
+              "$ E5"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "W D1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "B E4"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "H B5",
+              "$ B5",
+              "S E2"
+            ]
+          ]
+        },
+        {
+          "sales": "D2",
+          "waves": [
+            [
+              "W D3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "B E3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ D1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": []
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "H E4",
+              "$ A5"
+            ]
+          ]
+        }
+      ]
+    },
+    "commission": {
+      "projects": [
+        {
+          "C2": "cistern",
+          "B5": "timber",
+          "A3": "timber"
+        },
+        {
+          "D5": "cistern",
+          "B1": "brick",
+          "B3": "brick",
+          "A4": "brick",
+          "A1": "brick"
+        }
+      ],
+      "rounds": [
+        {
+          "sales": "D3",
+          "waves": [
+            [
+              "$ E1"
+            ],
+            [
+              "$ C3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": []
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "R E2",
+              "H C3"
+            ]
+          ],
+          "buy": "I"
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "I E1 E1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ D3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "E E1",
+              "W A2 D2"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "H C3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ A5",
+              "$ E5"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "W B1 D1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "R E4"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "E B5",
+              "B E2",
+              "H A3",
+              "I E2 E2",
+              "$ A3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ D3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ A2",
+              "$ E3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "W D1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ A3",
+              "$ A3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "E A5",
+              "I E4 E4"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "winter": {
+    "vacant": {
+      "projects": [
+        {},
+        {
+          "D5": "cistern",
+          "C5": "square",
+          "A1": "timber",
+          "C3": "timber"
+        }
+      ],
+      "rounds": [
+        {
+          "sales": "D3 B2",
+          "waves": [
+            [
+              "$ E1"
+            ]
+          ],
+          "buy": "H"
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "H C1"
+            ]
+          ],
+          "buy": "I"
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "W B2 E2",
+              "I E2 E2",
+              "X C3"
+            ]
+          ],
+          "buy": "K"
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "E E1",
+              "B C1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ D3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "R D2",
+              "W A2 E1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": []
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "W E5"
+            ]
+          ]
+        },
+        {
+          "sales": "D2 E3",
+          "waves": [
+            [
+              "$ D1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ E4"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "B E2",
+              "I E2 E2"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "H D3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "I A2 A2",
+              "$ E3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ D1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "B C1",
+              "$ B2"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "W E4"
+            ]
+          ]
+        }
+      ]
+    },
+    "timber": {
+      "projects": [
+        {
+          "D5": "timber"
+        },
+        {
+          "C2": "cistern",
+          "C5": "square",
+          "A1": "timber",
+          "C3": "timber"
+        }
+      ],
+      "rounds": [
+        {
+          "sales": "D3",
+          "waves": [
+            [
+              "R E1"
+            ]
+          ],
+          "buy": "H"
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "H D5",
+              "$ C1",
+              "$ D5"
+            ]
+          ],
+          "buy": "I"
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "W E2",
+              "B B2",
+              "I E2 E2",
+              "X C3"
+            ]
+          ],
+          "buy": "K"
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "E E1",
+              "$ C1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "I D3 D3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "R E1",
+              "W A2 D2",
+              "H D2"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ D5",
+              "$ D5"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "H E5"
+            ]
+          ]
+        },
+        {
+          "sales": "D2 E3",
+          "waves": [
+            [
+              "$ D1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "B E4"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "I D4 D4",
+              "$ E2",
+              "$ E2"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "E D3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "R E3",
+              "B A2"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ D1",
+              "$ E5"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "H D5",
+              "I D5 D5"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "R E4",
+              "$ D4"
+            ]
+          ]
+        }
+      ]
+    },
+    "brick": {
+      "projects": [
+        {
+          "D5": "brick"
+        },
+        {
+          "C2": "cistern",
+          "C5": "square",
+          "A1": "timber",
+          "C3": "timber"
+        }
+      ],
+      "rounds": [
+        {
+          "sales": "D3",
+          "waves": [
+            [
+              "R E1"
+            ]
+          ],
+          "buy": "H"
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "H D5",
+              "$ C1"
+            ]
+          ],
+          "buy": "I"
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "W E2",
+              "B B2",
+              "I E2 E2",
+              "X C3"
+            ]
+          ],
+          "buy": "K"
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "E E1",
+              "$ C1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "I D3 D3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "R E1",
+              "W A2 D2",
+              "H D2"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ D5"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "H E5"
+            ]
+          ]
+        },
+        {
+          "sales": "D2 E3",
+          "waves": [
+            [
+              "$ D1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "B E4"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "I D4 D4",
+              "$ E2",
+              "$ E2"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "E D3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "R E3",
+              "B A2"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ D1",
+              "$ E5"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "I D5 D5"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "R E4",
+              "$ D4"
+            ]
+          ]
+        }
+      ]
+    },
+    "warehouse": {
+      "projects": [
+        {
+          "D5": "warehouse"
+        },
+        {
+          "C2": "cistern",
+          "C5": "square",
+          "A1": "timber",
+          "C3": "timber"
+        }
+      ],
+      "rounds": [
+        {
+          "sales": "D3",
+          "waves": [
+            [
+              "R E1"
+            ]
+          ],
+          "buy": "H"
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "H D5",
+              "$ C1",
+              "$ D5"
+            ]
+          ],
+          "buy": "I"
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "W E2",
+              "B B2",
+              "I E2 E2",
+              "X C3"
+            ]
+          ],
+          "buy": "K"
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "E E1",
+              "$ C1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "I D3 D3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "R E1",
+              "W A2 D2",
+              "H D2"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ D5",
+              "$ D5"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "H E5"
+            ]
+          ]
+        },
+        {
+          "sales": "D2 E3",
+          "waves": [
+            [
+              "$ D1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "B E4"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "I D4 D4",
+              "$ E2",
+              "$ E2"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "E D3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "R E3",
+              "B A2"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ D1",
+              "$ E5"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "H D5",
+              "I D5 D5"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "R E4",
+              "$ D4"
+            ]
+          ]
+        }
+      ]
+    },
+    "square": {
+      "projects": [
+        {
+          "D5": "square"
+        },
+        {
+          "C2": "cistern",
+          "C5": "square",
+          "A1": "timber",
+          "C3": "timber"
+        }
+      ],
+      "rounds": [
+        {
+          "sales": "D3 B2",
+          "waves": [
+            [
+              "$ E1"
+            ]
+          ],
+          "buy": "H"
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "H C1"
+            ]
+          ],
+          "buy": "I"
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "W B2 E2",
+              "I E2 E2",
+              "X C3"
+            ]
+          ],
+          "buy": "K"
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "E E1",
+              "B C1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ D3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "R D2",
+              "W A2 E1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": []
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "W E5"
+            ]
+          ]
+        },
+        {
+          "sales": "D2 E3",
+          "waves": [
+            [
+              "$ D1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ E4"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "R D4",
+              "B E2",
+              "I E2 E2"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "H D3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "I A2 A2",
+              "$ E3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ D1",
+              "$ E5"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": []
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "W D4 E4"
+            ]
+          ]
+        }
+      ]
+    },
+    "cistern": {
+      "projects": [
+        {
+          "D5": "cistern"
+        },
+        {
+          "C2": "cistern",
+          "C5": "square",
+          "A1": "timber",
+          "C3": "timber"
+        }
+      ],
+      "rounds": [
+        {
+          "sales": "D3 B2",
+          "waves": [
+            [
+              "$ E1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "R C1"
+            ]
+          ],
+          "buy": "H"
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "W B2 E2",
+              "H E2",
+              "X C3"
+            ]
+          ],
+          "buy": "I"
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "B C1",
+              "I E1 E1"
+            ]
+          ],
+          "buy": "K"
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "H D3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "R D2",
+              "W A2 E1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": []
+        },
+        {
+          "sales": "",
+          "waves": []
+        },
+        {
+          "sales": "D2 E3",
+          "waves": [
+            [
+              "$ D1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "I E4 E4"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "R E2"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "W D3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "R E3",
+              "$ A2"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ D1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": []
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "I E4 E4"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "lots": {
+    "C5": {
+      "seed": 47,
+      "project": "brick",
+      "rounds": [
+        {
+          "sales": "D2",
+          "waves": [
+            [
+              "$ C2",
+              "$ C2"
+            ],
+            [
+              "B B2"
+            ]
+          ]
+        },
+        {
+          "sales": "D1 E4",
+          "waves": [
+            [
+              "E E2",
+              "$ B4"
+            ]
+          ]
+        },
+        {
+          "sales": "E5",
+          "waves": [
+            [
+              "$ B2",
+              "X A4"
+            ],
+            [
+              "W C3 E5"
+            ]
+          ],
+          "buy": "R"
+        },
+        {
+          "sales": "D4",
+          "waves": [
+            [
+              "R C4",
+              "$ E1"
+            ],
+            []
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "W C1",
+              "B A5"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "E E4",
+              "$ B4"
+            ]
+          ],
+          "buy": "H"
+        },
+        {
+          "sales": "E2 C1",
+          "waves": [
+            [],
+            [
+              "H C3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "R B5",
+              "B E5"
+            ]
+          ]
+        },
+        {
+          "sales": "D3 B3",
+          "waves": [
+            [
+              "$ E1"
+            ],
+            []
+          ]
+        },
+        {
+          "sales": "",
+          "waves": []
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "E E2"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "H E1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "B D3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "E E1",
+              "$ D2"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": []
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "B E5"
+            ],
+            [],
+            []
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "R D1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "H E4"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ A3",
+              "$ A3"
+            ]
+          ]
+        },
+        {
+          "sales": "D2",
+          "waves": [
+            [
+              "$ D3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "W E3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ D1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ A3",
+              "$ A3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "H E4"
+            ]
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "C2": "cistern",
+          "A3": "warehouse"
+        },
+        {
+          "D5": "cistern",
+          "A1": "warehouse",
+          "C3": "warehouse",
+          "A4": "warehouse",
+          "B3": "warehouse"
+        }
+      ]
+    },
+    "B3": {
+      "seed": 86,
+      "project": "cistern",
+      "rounds": [
+        {
+          "sales": "D2",
+          "waves": [
+            [
+              "$ C2",
+              "$ C2"
+            ],
+            [
+              "B B2"
+            ]
+          ]
+        },
+        {
+          "sales": "D1 E4",
+          "waves": [
+            [
+              "E E2",
+              "$ B4"
+            ]
+          ]
+        },
+        {
+          "sales": "E5",
+          "waves": [
+            [
+              "$ B2",
+              "X A4"
+            ],
+            [
+              "W C3 E5"
+            ]
+          ],
+          "buy": "R"
+        },
+        {
+          "sales": "D4",
+          "waves": [
+            [
+              "R E1",
+              "W A2 C4",
+              "B C4"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ A5"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ B4",
+              "$ E4"
+            ]
+          ],
+          "buy": "H"
+        },
+        {
+          "sales": "E2 A2",
+          "waves": [
+            [
+              "$ A3",
+              "$ A3"
+            ],
+            [
+              "H C3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "R B5",
+              "W A3 E5",
+              "H A3"
+            ]
+          ]
+        },
+        {
+          "sales": "A3 D3",
+          "waves": [
+            [
+              "E E1"
+            ],
+            []
+          ],
+          "buy": "K"
+        },
+        {
+          "sales": "",
+          "waves": [],
+          "buy": "I"
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "I E2 E2",
+              "$ E2"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "H E1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "W D3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "R D2",
+              "B A2",
+              "I E1 E1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ A4"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "E E5",
+              "H A5"
+            ]
+          ]
+        },
+        {
+          "sales": "D2 E3",
+          "waves": [
+            [
+              "$ D1"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "W E4"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "R E2",
+              "I D4 D4",
+              "$ A3",
+              "$ A3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "B D3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "$ A2",
+              "$ E3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "W D1 E5"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "H A3",
+              "I A3 A3"
+            ]
+          ]
+        },
+        {
+          "sales": "",
+          "waves": [
+            [
+              "E E4",
+              "$ A5",
+              "$ D4"
+            ]
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "A4": "brick"
+        },
+        {
+          "A1": "brick",
+          "C3": "brick"
+        }
+      ]
+    }
+  },
+  "dispatch": {
+    "seed": 1078,
+    "projects": [
+      {
+        "C2": "cistern",
+        "B5": "warehouse"
+      },
+      {
+        "D5": "cistern",
+        "A1": "warehouse",
+        "C3": "warehouse"
+      }
+    ],
+    "rounds": [
+      {
+        "sales": "D2",
+        "waves": [
+          [
+            "$ C2",
+            "$ C2"
+          ],
+          [
+            "B B2"
+          ]
+        ]
+      },
+      {
+        "sales": "D1 E4",
+        "waves": [
+          [
+            "E E2",
+            "$ B4"
+          ]
+        ]
+      },
+      {
+        "sales": "E5",
+        "waves": [
+          [
+            "$ B2",
+            "X A4"
+          ],
+          [
+            "W C3 E5"
+          ]
+        ],
+        "buy": "R"
+      },
+      {
+        "sales": "D4",
+        "waves": [
+          [
+            "R C4",
+            "$ E1"
+          ],
+          []
+        ]
+      },
+      {
+        "sales": "",
+        "waves": [
+          [
+            "W C1",
+            "B A5"
+          ]
+        ]
+      },
+      {
+        "sales": "",
+        "waves": [
+          [
+            "$ B4",
+            "$ E4"
+          ]
+        ],
+        "buy": "H"
+      },
+      {
+        "sales": "E2 C1",
+        "waves": [
+          [
+            "E C4"
+          ]
+        ]
+      },
+      {
+        "sales": "",
+        "waves": [
+          [
+            "B E5",
+            "$ C4",
+            "$ C4"
+          ],
+          []
+        ]
+      },
+      {
+        "sales": "C4 D3",
+        "waves": [
+          [
+            "$ E1"
+          ],
+          []
+        ]
+      },
+      {
+        "sales": "",
+        "waves": []
+      },
+      {
+        "sales": "",
+        "waves": [
+          [
+            "H C4",
+            "$ C4"
+          ]
+        ]
+      },
+      {
+        "sales": "B4",
+        "waves": [
+          [
+            "$ E1"
+          ]
+        ]
+      },
+      {
+        "sales": "",
+        "waves": [
+          [
+            "E D3"
+          ]
+        ]
+      },
+      {
+        "sales": "",
+        "waves": [
+          [
+            "W E1",
+            "B D2"
+          ]
+        ]
+      },
+      {
+        "sales": "",
+        "waves": []
+      },
+      {
+        "sales": "",
+        "waves": [
+          [
+            "E C5",
+            "$ E5"
+          ]
+        ]
+      },
+      {
+        "sales": "D2",
+        "waves": [
+          [
+            "B D1"
+          ]
+        ]
+      },
+      {
+        "sales": "",
+        "waves": [
+          [
+            "H E4"
+          ]
+        ]
+      },
+      {
+        "sales": "",
+        "waves": [
+          [
+            "$ B5",
+            "$ B5"
+          ]
+        ]
+      }
+    ]
+  }
+}

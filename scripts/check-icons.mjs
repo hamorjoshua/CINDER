@@ -40,7 +40,30 @@ icon('apple-touch-icon.png', 180)
 icon('icon-192.png', 192, 'any')
 icon('icon-512.png', 512, 'any')
 icon('maskable-512.png', 512, 'maskable')
-precached('art/works.webp')
+
+// The street plates are opaque, lossy WebP. A valid image with the wrong
+// aspect ratio can still put the next address in the middle of a tile.
+const cssFile = html.match(/href="\.\/(assets\/[^"]+\.css)"/)?.[1]
+assert(cssFile, 'Missing game stylesheet')
+const css = read(cssFile).toString()
+const sheets = [
+  ['city ash stock', 1254, 1254],
+  ['works homes commerce waterworks vacancies proposals company municipality', 900, 600],
+  ['office', 960, 640],
+]
+for (const [names, width, height] of sheets) {
+  for (const name of names.split(' ')) {
+    const path = 'art/' + name + '.webp'
+    const file = read(path)
+    assert.equal(file.toString('ascii', 0, 4), 'RIFF', path)
+    assert.equal(file.readUInt32LE(4) + 8, file.length, path)
+    assert.equal(file.toString('ascii', 8, 16), 'WEBPVP8 ', path)
+    assert.equal(file.readUInt16LE(26) & 0x3fff, width, path)
+    assert.equal(file.readUInt16LE(28) & 0x3fff, height, path)
+    assert(css.includes('../' + path), 'Missing stylesheet asset ' + path)
+    precached(path)
+  }
+}
 
 const screens = [
   ...html.matchAll(
@@ -54,4 +77,7 @@ for (const [, path, w, h, scale] of screens) {
   assert.equal(png.readUInt32BE(20), Number(h) * Number(scale), path)
   precached(path)
 }
-console.log(`${manifest.name} passed all icon checks with ${screens.length} launch images.`)
+const artCount = sheets.reduce((sum, [names]) => sum + names.split(' ').length, 0)
+console.log(
+  `${manifest.name} verified icons, ${screens.length} launch images and ${artCount} offline art sheets.`,
+)

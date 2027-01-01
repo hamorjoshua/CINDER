@@ -1,0 +1,457 @@
+:root {
+  --bar: #192d39;
+  --paper: #f5ead4;
+}
+body,
+#app {
+  height: auto;
+}
+body {
+  overflow: auto;
+  background: var(--paper);
+}
+#app {
+  display: block;
+  min-height: 100vh;
+  background: var(--paper);
+}
+header > div,
+.study-maps {
+  width: min(100%, 980px);
+  margin-inline: auto;
+  padding-inline: 22px;
+}
+header > div,
+.browse,
+#choose,
+.pair-step,
+.period,
+.scrub,
+#jumps,
+.figures,
+.address-line,
+.company-title,
+.study-maps footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header > div {
+  height: 58px;
+}
+header h1 {
+  margin: 0;
+  font-size: 1.85rem;
+  color: #fff6d9;
+}
+header span {
+  font-size: 1.1rem;
+  color: var(--gilt);
+  border-left: 1px solid #947857;
+  padding-left: 12px;
+}
+header button {
+  background: none;
+  border: none;
+  color: white;
+  margin-left: auto;
+  box-shadow: none;
+  padding: 4px;
+}
+main.study-maps {
+  display: block;
+  max-width: 980px;
+  padding-block: 16px;
+  overflow: visible;
+}
+.study-maps > div {
+  max-width: none;
+}
+#pages button[aria-pressed='true'] small {
+  color: inherit;
+}
+#criterion:not(:empty) {
+  font-size: 0.94rem;
+  padding-top: 9px;
+  color: #204f47;
+}
+.study-maps .browse {
+  border-bottom: 1px solid #aa783e;
+  padding-bottom: 12px;
+  gap: 14px;
+}
+#choose input,
+#filter {
+  border: 1px solid #aa835c;
+  border-radius: 4px;
+  background: #fff9e9;
+  padding-inline: 8px;
+  color: var(--ink);
+}
+#choose input {
+  appearance: textfield;
+}
+#choose input::-webkit-outer-spin-button,
+#choose input::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+#choose label,
+.scrub label {
+  font-weight: 750;
+}
+#choose input {
+  width: 92px;
+  font: inherit;
+  background: #fff9e9;
+  padding-inline: 9px;
+  min-height: 42px;
+}
+#filter {
+  width: 0;
+  min-width: 120px;
+  flex: auto;
+  font-size: 0.93rem;
+}
+.pair-step button {
+  padding: 0;
+  font-size: 1.45rem;
+}
+#count {
+  min-width: 86px;
+  font-size: 0.88rem;
+  text-align: center;
+  font-weight: 700;
+}
+.period {
+  justify-content: space-between;
+  margin: 10px 0 14px;
+  gap: 24px;
+}
+.scrub {
+  flex: auto;
+  justify-content: space-between;
+}
+#period-name {
+  min-width: 72px;
+  text-align: right;
+  color: var(--accent);
+}
+#clock {
+  margin: 0;
+  flex: auto;
+  width: 100%;
+  min-width: 40px;
+  padding: 0;
+  accent-color: var(--accent);
+  box-shadow: none;
+  border: none;
+  cursor: ew-resize;
+}
+#jumps {
+  gap: 4px;
+}
+#jumps button {
+  padding-inline: 12px;
+  font-size: 0.95rem;
+}
+#jumps button[aria-pressed='true'],
+#pages button[aria-pressed='true'] {
+  color: white;
+  background: #23584e;
+  border-color: #12483a;
+}
+#maps,
+#pages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+#pages {
+  display: none;
+}
+.company-title {
+  min-height: 62px;
+  margin-bottom: 10px;
+  border-top: 1px solid #b38a5e;
+  padding-top: 8px;
+}
+.company-title .vignette {
+  flex: none;
+  width: 72px;
+}
+.company-title h2 {
+  font-size: 1.32rem;
+}
+.company-title .balance {
+  margin-left: auto;
+  text-align: right;
+  white-space: nowrap;
+}
+.company-title strong {
+  font:
+    680 1.55rem Display,
+    serif;
+  color: var(--accent);
+}
+.company-title p,
+.address-line p {
+  font-size: 0.89rem;
+  line-height: 1.3;
+  color: var(--dim);
+  margin: 3px 0 0;
+}
+#maps .paper-plan {
+  left: 6%;
+  right: auto;
+  bottom: 5%;
+  width: 30%;
+}
+.recorded-fire .atlas {
+  max-width: 100%;
+  margin-bottom: 10px;
+}
+dialog:has(.recorded-fire) {
+  width: min(96vw, 490px);
+}
+dialog:has(.recorded-fire) article {
+  padding-inline: 12px;
+}
+.figures {
+  margin-block: 12px;
+  justify-content: space-evenly;
+  gap: 0;
+}
+.figures span {
+  text-align: center;
+  flex: 1;
+  font-size: 0.81rem;
+  font-weight: 600;
+}
+.figures b {
+  display: block;
+  font:
+    650 1.25rem Display,
+    serif;
+}
+.figures span + span {
+  border-left: 1px solid #ba9564;
+}
+.address-line {
+  padding-block: 10px;
+  border-block: 1px solid #ae8e69;
+}
+.address-line .tile {
+  width: 52px;
+}
+.address-line h3 {
+  font-size: 1.12rem;
+}
+.address-line button {
+  margin-left: auto;
+}
+#maps .actions {
+  margin-top: 12px;
+}
+#maps .actions button {
+  flex: 1;
+  padding-inline: 4px;
+}
+#key {
+  text-align: center;
+  margin: 15px auto 10px;
+  font-size: 0.9rem;
+}
+#key span {
+  display: inline-block;
+  width: 16px;
+  color: #185875;
+  vertical-align: middle;
+}
+.study-maps footer {
+  font-size: 0.83rem;
+  justify-content: space-between;
+  padding-block: 10px;
+  border-top: 1px solid #aa783e;
+  color: var(--dim);
+}
+#error:not(:empty) {
+  font-weight: 700;
+  color: var(--red);
+  padding-block: 12px;
+}
+@media (max-width: 880px) {
+  #maps {
+    gap: 16px;
+  }
+  .company-title .vignette {
+    width: 56px;
+  }
+  .company-title h2 {
+    font-size: 1.12rem;
+  }
+  #jumps button {
+    padding-inline: 10px;
+  }
+  .period {
+    gap: 12px;
+  }
+}
+@media (max-width: 759px) {
+  header > div,
+  .study-maps {
+    padding-inline: 13px;
+  }
+  header > div {
+    height: 52px;
+    gap: 7px;
+  }
+  header h1 {
+    font-size: 1.5rem;
+  }
+  header span {
+    font-size: 0.94rem;
+    padding-left: 7px;
+  }
+  header button {
+    font-size: 0.88rem;
+  }
+  main.study-maps {
+    max-width: 535px;
+    padding-block: 10px;
+  }
+  .study-maps .browse,
+  .period {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  #filter,
+  .scrub,
+  #jumps {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  #choose,
+  .pair-step {
+    gap: 5px;
+  }
+  #choose input {
+    width: 77px;
+    padding-inline: 5px;
+  }
+  #choose .go {
+    padding-inline: 9px;
+  }
+  .pair-step {
+    grid-area: 1 / 2;
+    justify-content: flex-end;
+  }
+  #count {
+    min-width: 0;
+    font-size: 0.81rem;
+  }
+  .period {
+    margin-block: 10px;
+    gap: 3px;
+  }
+  #jumps button {
+    flex: 1;
+    padding-inline: 3px;
+    font-size: 0.89rem;
+  }
+  .scrub input {
+    min-height: 30px;
+  }
+  #period-name {
+    min-width: 66px;
+    text-align: left;
+  }
+  #maps {
+    display: block;
+  }
+  #maps[data-active='commission'] section[data-company='dividend'],
+  #maps[data-active='dividend'] section[data-company='commission'] {
+    display: none;
+  }
+  #pages {
+    display: grid;
+    gap: 6px;
+  }
+  #pages button {
+    padding: 6px 3px;
+  }
+  #pages small {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 550;
+  }
+  .company-title {
+    min-height: 0;
+    border-top: none;
+  }
+  .study-maps footer {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+@media (max-width: 400px) {
+  header span {
+    font-size: 0.81rem;
+  }
+  header button {
+    font-size: 0.83rem;
+  }
+  #choose label {
+    font-size: 0.85rem;
+  }
+  #choose input {
+    width: 65px;
+  }
+  .pair-step button {
+    min-width: 37px;
+  }
+  .company-title h2 {
+    font-size: 1.04rem;
+  }
+  .company-title p {
+    font-size: 0.82rem;
+  }
+  .company-title .vignette {
+    width: 42px;
+  }
+  .company-title strong {
+    font-size: 1.23rem;
+  }
+  .figures span {
+    font-size: 0.75rem;
+  }
+  #maps .actions button {
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 360px) {
+  header span {
+    display: none;
+  }
+  .pair-step button {
+    min-width: 35px;
+  }
+  #maps .actions {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  #maps .actions .go {
+    flex-basis: 100%;
+  }
+  #choose input {
+    width: 56px;
+    padding-inline: 3px;
+  }
+  #choose .go {
+    padding-inline: 6px;
+  }
+  #count {
+    line-height: 1.15;
+  }
+}

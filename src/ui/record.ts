@@ -1,5 +1,10 @@
 import {
   card,
+  contractNames,
+  campaignPassed,
+  distinction,
+  standing,
+  publicCount,
   kind,
   kindAt,
   numberInYear,
@@ -9,17 +14,20 @@ import {
   roundLabel,
   seasonTitle,
   year,
+  worksAt,
   type Incident,
   type State,
 } from '../engine/index.ts'
 import { reachLink } from './reach.ts'
 import { closingMeasure } from './experiments.ts'
-import { tile, worksList } from './campaign.ts'
-import { canReplay, examples, type Example } from '../engine/decisions.ts'
+import { worksList } from './campaign.ts'
+import { detail, finished } from './illustrations.ts'
+import { propertySummary } from './folio.ts'
+import { canReplay, caseAddress, examples, pairFor } from '../engine/decisions.ts'
 import { aftermath, changes, lossAt, losses, propertyAccount } from '../engine/history.ts'
 import { btn, go, head, money, row } from './controls.ts'
 
-function cause(s: State, entry: Incident) {
+export function incidentNotes(s: State, entry: Incident) {
   const { paths, stops, blocked, shields, supplied } = aftermath(s, entry)
   const notes: string[] = []
   for (const plot of blocked) {
@@ -109,7 +117,7 @@ function comparison(view: State) {
   if (!diff) return ''
   const { prior, gained, lost, replanned, replaced } = diff
   const peer = view.previous?.example
-  const other = peer ? examples[peer === 'public' ? 'warehouse' : 'public'] : 'Previous run'
+  const other = peer ? examples[pairFor(peer).find((id) => id !== peer)!] : 'Previous run'
   return `<div class="comparison">
     <small>${other} · ${roundLabel(view, prior.round)}</small>
     <p>${money(prior.cash)} · ${prior.policies} policies · ${25 - prior.dead.length} standing</p>
@@ -119,6 +127,17 @@ function comparison(view: State) {
     ${replanned.length ? `<p>Different projects · ${replanned.join(' · ')}</p>` : ''}
     ${!lost.length && !gained.length && !replaced.length && !replanned.length ? '<p>The same buildings survived.</p>' : ''}
   </div>`
+}
+
+function orderEffect(s: State, p: 'C5' | 'B3') {
+  const objective = standing(s) >= 16 ? 'Commission' : 'Dividend'
+  const reason =
+    p === 'B3'
+      ? 'The same cards and orders in both cities. In year 3, round 4, water from B3 keeps uninsured B4 standing. B4 counts toward the Commission. The cistern itself earns no credit.'
+      : 'C5 earns £2 but changes the draws. Across the company, premiums fall £1 and renewals rise £1. Brick costs £4 and adds one building.'
+  return `<div class="lot-effect"><b>${objective} target met</b>
+    <p>${reason}</p>
+    <div class="line">${p === 'B3' ? btn('!see:20', 'Revisit the fire', 'link') : btn('?district:C5', 'See C5', 'link')}${btn('!lots', 'Try it yourself', 'link')}</div></div>`
 }
 
 export function ending(final: State, view: State) {
@@ -131,21 +150,24 @@ export function ending(final: State, view: State) {
   const complete = canReplay(final)
   const winter = final.winters.find((w) => year(w.after) === year(view.round))
   const title = campaign
-    ? 'Campaign · Year ' + year(final.round)
+    ? (final.contract === 'unrestricted' ? 'Campaign' : contractNames[final.contract]) +
+      ' · Year ' +
+      year(final.round)
     : seasonTitle(final) + ' · ' + (final.mode === 'charter' ? 'City charter' : final.mode)
   const example = final.previous?.example
+  const oneLot = caseAddress(example)
   const toggle = example
     ? '<div class="plan-switch" role="group" aria-label="Compare recorded cities">' +
-      (Object.keys(examples) as Example[])
+      pairFor(example)
         .map((id) =>
           btn('!example:' + id, examples[id], '', false, `aria-pressed="${id === example}"`),
         )
         .join('') +
       '</div>'
     : ''
-  const award = final.won && campaign && occupied(final) >= 16
+  const award = distinction(final)
   const civic = campaign
-    ? `<p class="city-ribbon${award ? ' distinction' : ''}">${award ? 'Civic distinction · ' : ''}${occupied(final)} occupied plots · ${25 - occupied(final)} vacant</p>`
+    ? `<p class="city-ribbon${award ? ' distinction' : ''}">${award ? 'Civic distinction · ' : ''}${occupied(final)} occupied plots · ${25 - occupied(final)} vacant<br>${standing(final)} buildings + ${publicCount(final)} public sites</p>`
     : ''
   const description = final.won
     ? `Closed with ${money(final.cash)}, ${final.insured.length} policies and ${25 - final.dead.length} standing.`
@@ -153,13 +175,21 @@ export function ending(final: State, view: State) {
   const heading = head(
     `${title} · Deal ${final.rng.seed}`,
     example
-      ? 'Two cities'
+      ? oneLot
+        ? 'One order at ' + oneLot
+        : example === 'dividend' || example === 'commission'
+          ? 'Two contracts'
+          : 'Two cities'
       : final.won
         ? campaign
-          ? 'Campaign complete'
+          ? final.contract === 'unrestricted'
+            ? 'Campaign complete'
+            : 'Contract fulfilled'
           : 'Victory'
         : campaign
-          ? 'Campaign over'
+          ? campaignPassed(final)
+            ? 'Contract missed'
+            : 'Campaign over'
           : 'Season over',
     description,
   )
@@ -176,6 +206,10 @@ export function ending(final: State, view: State) {
     heading +
     civic +
     toggle +
+    (oneLot ? orderEffect(final, oneLot) : '') +
+    (campaign
+      ? `<div class="actions summary-links">${btn('?closing', 'Closing statement')}${btn('?folio', 'City record', 'go')}</div>`
+      : '') +
     closingMeasure(view) +
     `<div class="history">
       <div class="line"><h3>City history</h3><small>Standing by round</small></div>
@@ -184,7 +218,7 @@ export function ending(final: State, view: State) {
       <div class="line"><h3>${campaign ? seasonTitle(view) + ' · ' : 'Incident '}${numberInYear(entry.round)}</h3><b>${25 - view.dead.length} standing</b></div>
       ${comparison(view)}
       ${entry.partial ? '<p>Recording resumed during this fire. Older moves are in the ledger.</p>' : ''}
-      ${cause(view, entry)}
+      ${incidentNotes(view, entry)}
       ${reachLink(view)}
       ${entry.confidence != null ? row('Public confidence', entry.confidence + ' / 100') : ''}
       ${entry.reserve != null ? row('Water left this season', entry.reserve) : ''}
@@ -217,12 +251,14 @@ export function plotHistory(s: State, p: string): [string, string] {
     const label = roundLabel(s, entry.round)
     const winter = s.winters.find((w) => w.after === entry.round - 1)
     if (winter) {
+      if (entry.dead.includes(p) && !publicSite(p, worksAt(s, entry.round)))
+        lines.push(row('Winter ' + year(winter.after), 'Left vacant · Firebreak'))
       if (winter.expired.includes(p))
         lines.push(row('Winter ' + year(winter.after), 'Policy expired'))
       const id = winter.projects[p]
       if (id)
         lines.push(
-          `<div class="construction-entry">${tile(id)}<div><small>Winter ${year(winter.after)}</small><b>${projects[id].name} · ${money(projects[id].cost)}</b><p>${projects[id].kind ? 'Policy issued' : 'Permanent firebreak'}</p></div></div>`,
+          `<div class="construction-entry">${detail(finished(p, id, year(winter.after)))}<div><small>Winter ${year(winter.after)}</small><b>${projects[id].name} · ${money(projects[id].cost)}</b><p>${projects[id].kind ? 'Policy issued' : 'Permanent firebreak'}</p></div></div>`,
         )
     }
     for (const { to, sources, water } of supplied) {
@@ -241,7 +277,7 @@ export function plotHistory(s: State, p: string): [string, string] {
       if (!saved && !losses(wave).includes(p)) continue
       const moves = wave.moves
         .filter((m) => (m[0] === 'I' ? m.at(-1) === p : m.slice(1).includes(p)))
-        .map(([c]) => card[c!])
+        .map(([c]) => (c === '$' ? 'Emergency £2' : card[c!]))
       const event = saved ? 'Saved' : wave.demo === p ? 'Demolished' : 'Burned'
       lines.push(
         row(
@@ -275,7 +311,11 @@ export function plotHistory(s: State, p: string): [string, string] {
       : 'Standing · Uninsured'
   return [
     `${p} · ${s.works[p] ? projects[s.works[p]!].name : kind[kindAt(p)]}`,
-    `<small>Final city · ${status}</small>` +
+    (s.mode === 'campaign'
+      ? propertySummary(s, p) +
+        `<div class="actions folio-actions">${btn('?folio:' + p, 'City record')}${btn('?district:' + p, 'See the neighborhood', 'go')}</div><h3>Property ledger</h3>`
+      : '') +
+      `<small>Final city · ${status}</small>` +
       (lines.join('') || '<p class="note">No changes recorded for this plot.</p>'),
   ]
 }

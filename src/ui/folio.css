@@ -1,0 +1,519 @@
+/* Opening and closing maps share a scale. Small screens flip the same
+   rectangle in place, keeping the chosen plot lined up. */
+dialog:has(.folio),
+dialog:has(.district) {
+  width: min(94vw, 930px);
+  max-height: 94dvh;
+}
+dialog:has(.district) {
+  width: min(96vw, 1320px);
+}
+.folio-maps,
+.folio-tabs,
+.fire-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.folio-tabs {
+  display: none;
+}
+.folio-maps h3 {
+  margin: 0;
+}
+.city-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.city-caption strong {
+  color: var(--accent);
+  font-size: 0.93rem;
+}
+.folio-maps p {
+  text-align: center;
+  margin: 6px auto 0;
+}
+.print-map {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  container-type: inline-size;
+  border: 2px solid #744e24;
+  box-shadow:
+    0 0 0 1px #deb678,
+    0 2px 5px #39211033;
+  background: #d3b994;
+}
+.print-map .print-site {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  position: relative;
+  display: block;
+  box-shadow: none;
+  line-height: 1;
+}
+.print-site b {
+  position: absolute;
+  left: 5%;
+  top: 5%;
+  background: #fff3d3;
+  color: #3a271b;
+  padding: 2px 3px;
+  border-radius: 2px;
+  font-size: clamp(10px, 3cqw, 14px);
+  box-shadow: 0 0 0 1px #3b1b0970;
+}
+.print-site.divide:after {
+  content: '';
+  position: absolute;
+  right: -4%;
+  width: 8%;
+  inset-block: 0;
+  z-index: 1;
+  background: var(--bar);
+  border-right: 1px dashed #fad288;
+}
+.print-map .print-site.chosen {
+  outline: 3px solid #ffe587;
+  outline-offset: -5px;
+  box-shadow: inset 0 0 0 7px #2b230f;
+}
+.print-site.chosen b {
+  background: #12394a;
+  color: #fff1bf;
+  box-shadow: 0 0 0 1px #ffe587;
+  left: 7%;
+  top: 7%;
+}
+.print-site:focus-visible {
+  outline: 3px dashed white;
+  outline-offset: -4px;
+}
+.print-site .insured {
+  width: 28%;
+  top: 6%;
+  right: 7%;
+}
+.print-site .paper-plan {
+  position: absolute;
+  bottom: 8%;
+  right: 8%;
+  width: 33%;
+}
+.folio-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  font-size: 0.88rem;
+  margin: 10px auto;
+}
+.folio-key span {
+  width: 17px;
+  color: #164a68;
+  flex: none;
+}
+.site-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-block: 1px solid var(--line);
+}
+.site-summary h3,
+.site-summary p {
+  margin: 0;
+}
+.site-summary p {
+  margin-top: 4px;
+  font-size: 0.86rem;
+}
+.site-portraits {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.site-portraits .tile {
+  width: clamp(40px, 12vw, 72px);
+  border: 1px solid #ab8247;
+}
+.site-title {
+  flex: 1;
+  min-width: 125px;
+}
+.site-funds {
+  display: flex;
+  align-items: center;
+  flex: 1 0 260px;
+  text-align: center;
+}
+.site-funds div {
+  flex: 1;
+  padding: 0 3px;
+}
+.site-funds div + div {
+  border-left: 1px solid var(--line);
+}
+.site-funds b {
+  font:
+    620 1.3rem Display,
+    serif;
+}
+.site-funds small {
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+}
+.folio-actions {
+  margin-top: 10px;
+}
+.folio-actions button {
+  flex: 1;
+  min-height: 44px;
+  padding: 7px;
+  font-size: 0.96rem;
+}
+.folio-actions .go {
+  flex: 1.6;
+}
+.district {
+  background: var(--paper);
+}
+.plate-heading {
+  text-align: center;
+}
+.plate-heading small {
+  color: var(--accent);
+}
+.plate-heading h3 {
+  font-size: 1.8rem;
+  margin: 4px auto 14px;
+}
+.print-series {
+  display: grid;
+  grid-template-columns: repeat(var(--plates), minmax(0, 1fr));
+  gap: 12px;
+  text-align: center;
+  border-block: 1px solid #bc8d46;
+  padding-block: 14px;
+  background: linear-gradient(100deg, #fffff533, #ffffff05);
+}
+.print-series h3 {
+  margin: 3px auto 9px;
+}
+.print-series p {
+  margin: 9px auto 0;
+  font-size: 0.91rem;
+}
+.print-series .inset-map {
+  grid-template-columns: repeat(3, 1fr);
+  margin: auto;
+  max-width: 300px;
+}
+.inset-map b {
+  font-size: clamp(10px, 5cqw, 16px);
+}
+.neighborhood .site-funds {
+  max-width: 500px;
+  margin: 14px auto;
+}
+.fire-index {
+  gap: 6px;
+}
+.fire-entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  text-align: left;
+  font-size: 0.94rem;
+}
+.fire-entry b {
+  color: var(--accent);
+  flex: none;
+}
+.fire-entry strong {
+  margin-left: auto;
+  font-size: 1.35rem;
+}
+@media (min-width: 1080px) {
+  .neighborhood {
+    padding: 12px 8px;
+  }
+  .print-series {
+    padding-block: 20px;
+  }
+  .plate-heading h3 {
+    font-size: 2.1rem;
+  }
+  .neighborhood .site-funds {
+    margin: 18px auto 5px;
+  }
+}
+@media (max-width: 935px) {
+  .print-series {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+  .print-series h3 {
+    font-size: 1.05rem;
+  }
+}
+@media (max-width: 665px) {
+  .folio-maps,
+  .fire-index {
+    grid-template-columns: 1fr;
+  }
+  .folio-tabs {
+    display: grid;
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+  .folio-tabs button {
+    font-size: 0.91rem;
+    min-height: 40px;
+    padding: 4px;
+  }
+  .folio-tabs [aria-pressed='true'] {
+    background: var(--jade);
+    color: var(--white);
+  }
+  .folio[data-side='start'] .map-end,
+  .folio[data-side='end'] .map-start {
+    display: none;
+  }
+  .city-caption {
+    justify-content: center;
+  }
+  .city-caption h3 {
+    display: none;
+  }
+  .folio-maps section {
+    width: 100%;
+    max-width: 410px;
+    margin: auto;
+  }
+  .print-series {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 8px;
+  }
+  .print-series p {
+    font-size: 0.8rem;
+  }
+  .print-series section:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+    width: 65%;
+    margin: auto;
+  }
+  .inset-map .print-site.chosen {
+    outline: 2px solid #ffe587;
+    outline-offset: -3px;
+    box-shadow: inset 0 0 0 4px #2b230f;
+  }
+  .plate-heading h3 {
+    font-size: 1.45rem;
+  }
+  .site-portraits .tile {
+    width: clamp(36px, 11vw, 56px);
+  }
+  .site-summary h3 {
+    font-size: 1.06rem;
+  }
+}
+@media (max-width: 560px) {
+  .site-funds {
+    flex-basis: 100%;
+  }
+  .site-funds small {
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
+  }
+  .site-funds b {
+    font-size: 1.14rem;
+  }
+  .site-summary {
+    gap: 8px;
+  }
+  .folio-key {
+    font-size: 0.79rem;
+  }
+  .folio-actions button {
+    font-size: 0.84rem;
+  }
+  .print-series h3 {
+    font-size: 0.95rem;
+  }
+  .print-series small {
+    font-size: 0.68rem;
+  }
+  .folio-maps p {
+    font-size: 0.83rem;
+  }
+}
+
+.site-service {
+  text-align: center;
+  color: var(--jade);
+  margin: 6px auto 14px;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+.print-heading {
+  display: none;
+}
+
+/* A local keepsake for the selected address, including an early closing.
+   Put the whole city above the street no matter which device printed it. */
+@media print {
+  @page {
+    margin: 10mm;
+  }
+  html:has(dialog[open] .district),
+  body:has(dialog[open] .district) {
+    height: auto;
+    overflow: visible;
+    background: white;
+  }
+  body:has(dialog[open] .district) #app,
+  body:has(dialog[open] .district) > aside,
+  body:has(dialog[open] .district) #toast,
+  dialog:has(.district)::backdrop,
+  dialog:has(.district) .bar,
+  .district > :not(.print-heading, .neighborhood) {
+    display: none;
+  }
+  dialog[open]:has(.district) {
+    position: static;
+    inset: auto;
+    margin: 0 auto;
+    padding: 0;
+    width: min(100%, 188mm);
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    box-shadow: none;
+    border: 1pt solid #916635;
+    border-radius: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  dialog:has(.district) article {
+    padding: 4mm 6mm;
+  }
+  .print-heading {
+    display: block;
+  }
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #bc8d46;
+    margin-bottom: 4mm;
+    padding-bottom: 2mm;
+  }
+  .masthead h2 {
+    font-size: 29pt;
+  }
+  .masthead div {
+    text-align: right;
+    flex: 1;
+  }
+  .masthead .vignette {
+    width: 22mm;
+    margin-left: 4mm;
+  }
+  .masthead p {
+    margin: 0;
+  }
+  .print-heading .folio-maps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6mm;
+  }
+  .print-heading .city-caption {
+    justify-content: space-between;
+  }
+  .print-heading .city-caption h3 {
+    display: block;
+    font-size: 13pt;
+  }
+  .print-heading p,
+  .print-heading .city-caption strong {
+    font-size: 9pt;
+  }
+  .print-heading .folio-key {
+    margin: 2mm 0;
+  }
+  .print-accounts {
+    text-align: center;
+    padding: 2mm 0;
+    margin: 0 0 4mm;
+    background: #edd9b5;
+  }
+  .district .neighborhood {
+    padding: 0;
+  }
+  .district .plate-heading h3 {
+    font-size: 19pt;
+    margin: 1mm 0 3mm;
+  }
+  .district .print-series {
+    grid-template-columns: repeat(var(--plates), minmax(0, 1fr));
+    gap: 2.5mm;
+    padding: 3mm 0;
+  }
+  .district .print-series .inset-map {
+    max-width: 46mm;
+  }
+  /* A second rebuilding can give one address up to nine stages. */
+  .district .print-series:has(section:nth-child(6):last-child) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .district:has(.print-series section:nth-child(7)) .folio-maps {
+    max-width: 128mm;
+    margin: auto;
+  }
+  .district:has(.print-series section:nth-child(7)) .city-caption h3 {
+    font-size: 11pt;
+  }
+  .district:has(.print-series section:nth-child(7)) .print-series .inset-map {
+    max-width: 27mm;
+  }
+  .district .print-series section {
+    grid-column: auto;
+    width: 100%;
+  }
+  .district .print-series small {
+    font-size: 7pt;
+  }
+  .district .print-series h3 {
+    font-size: 10pt;
+    margin: 1mm 0 2mm;
+  }
+  .district .print-series p {
+    font-size: 8pt;
+    margin: 1.5mm 0 0;
+  }
+  .district .inset-map .print-site.chosen {
+    outline: 1pt solid #ffe587;
+    outline-offset: -1.5pt;
+    box-shadow: inset 0 0 0 2.4pt #2b230f;
+  }
+  .district .inset-map b {
+    font-size: 7pt;
+    padding: 1px;
+  }
+  .district .site-funds {
+    margin: 2mm auto 0;
+  }
+  .district .site-service {
+    margin: 1mm auto 0;
+    font-size: 9pt;
+  }
+}

@@ -177,6 +177,7 @@ class City:
         self.season = season
         self.variant, self.year, self.winters = variant, 1, []
         self.works, self.order = {}, OPENING_POLICIES.copy()
+        self.contract = "unrestricted"
         self.confidence = CHARTER["confidence"]["initial"] if variant == "confidence" else None
         self.water = CHARTER["reserve"] if variant == "reserve" else limit
         self.rng, self.refills = Random(seed), refills
@@ -271,7 +272,10 @@ class City:
                 if live < CHARTER["targets"][self.year - 1]:
                     self.result = f"round {self.rnd} inspection"
                 elif self.year == len(YEARS):
-                    self.result = "win"
+                    scores = dict(dividend=self.cash, commission=len(SITES - self.dead))
+                    target = CHARTER["contracts"].get(self.contract)
+                    self.result = ("win" if target is None or scores[self.contract] >= target
+                                   else self.contract)
         elif not self.rnd % 2 and live < self.rnd + 4:
             self.result = f"round {self.rnd} inspection"
         elif self.rnd == 8:
@@ -281,10 +285,13 @@ class City:
         self.hand.clear()
         self.phase = "done" if self.result else "winter" if self.rnd == 8 else "equipment"
 
-    def winter(self, plans):
+    def winter(self, plans, *, contract=None):
         """Commit a validated plan once. New policies enter discard in map order."""
         if self.phase != "winter":
             raise ValueError("Wrong phase")
+        if contract is not None and (self.year != 1 or
+                contract not in ("unrestricted", *CHARTER["contracts"])):
+            raise ValueError("Select a valid contract in the first winter only")
         lots = self.dead - {p for p, v in self.works.items() if not PROJECTS[v]["kind"]}
         if not plans.keys() <= lots or not set(plans.values()) <= PROJECTS.keys():
             raise ValueError("Invalid winter project")
@@ -293,6 +300,8 @@ class City:
             raise ValueError("Insufficient funds")
         expired = self.order[:CHARTER["expiring"]]
         built = [p for p in MAP if p in plans and PROJECTS[plans[p]]["kind"]]
+        if contract is not None:
+            self.contract = contract
         self.cash -= cost
         self.works.update(plans)
         self.dead.difference_update(built)

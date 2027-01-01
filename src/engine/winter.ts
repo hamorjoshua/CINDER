@@ -3,6 +3,8 @@ import { year, waterAllowance, yearSchedule, lastRound, forecast } from './calen
 import {
   plots,
   projects,
+  claim,
+  kindAt,
   publicSite,
   combined,
   needs,
@@ -12,7 +14,10 @@ import {
   type Works,
 } from './city.ts'
 import { check } from './random.ts'
+import { contractNames } from './contracts.ts'
 import type { State } from './index.ts'
+
+export type Use = Project | 'vacant'
 
 export type Winter = {
   after: number
@@ -55,6 +60,8 @@ export function planProject(s: State, id: string) {
   if (id === 'vacant') delete plans[s.focus]
   else plans[s.focus] = id as Project
   check(planCost(plans) <= s.cash, 'The plan exceeds your cash.')
+  const before = s.plans[s.focus] || 'vacant'
+  if (id !== before) s.alternatives[s.focus] = before
   s.plans = plans
 }
 
@@ -77,6 +84,7 @@ export function winterPreview(s: State) {
 
 export function beginYear(s: State) {
   checkWinter(s)
+  check(Object.hasOwn(contractNames, s.contract), 'Unknown campaign contract.')
   const available = lots(s)
   for (const [p, id] of Object.entries(s.plans))
     check(available.includes(p) && Object.hasOwn(projects, id), 'Invalid winter plan.')
@@ -94,7 +102,10 @@ export function beginYear(s: State) {
   s.log.push(
     `Winter ${year(s.round)} · Expired ${expired.join(', ')}. ${orders.join(', ') || 'No construction'}. Spent £${cost}. Balance £${cash}.`,
   )
+  if (s.round === 8 && s.contract !== 'unrestricted')
+    s.log.push('Signed the ' + contractNames[s.contract] + ' for the year 3 closing.')
   s.plans = {}
+  s.alternatives = {}
   s.focus = ''
   s.site = ''
   s.wave = 0
@@ -105,73 +116,74 @@ export function beginYear(s: State) {
   s.lock++
 }
 
-// A winter comparison starts each scheduled fire on the same planned map.
-// It neither predicts draws nor assumes that earlier fires destroyed anything.
-export function exposure(s: State, p: string) {
-  const view = winterPreview(s)
-  function unattended(round: number, empty: boolean) {
-    const works = { ...view.works }
-    if (empty) delete works[p]
-    const dead = [...view.dead]
-    if (empty && !dead.includes(p)) dead.push(p)
-    const [wind, cap, sparks] = forecast(s, round)
-    let heat: Record<string, number> = Object.fromEntries(
-      sparks
-        .split(' ')
-        .filter((q) => !dead.includes(q))
-        .map((q) => [q, 2]),
-    )
-    const fallen: string[] = []
-    const paths: Route[] = []
-    for (let wave = 1; wave <= cap; wave++) {
-      const burned = Object.keys(needs(heat, works))
-      if (!burned.length) break
-      fallen.push(...burned)
-      dead.push(...burned)
-      if (wave === cap) break
-      const hits = routes(burned, wind)
-      heat = combined(hits, dead)
-      const next = needs(heat, works)
-      paths.push(...hits.filter((r) => next[r.to]))
-    }
-    return { fallen, paths }
+// Each fire starts on the same signed map. These are independent stress
+// tests. No crews, emergency water, surveys, earlier fires or card draws.
+function unattended(s: State, view: ReturnType<typeof winterPreview>, round: number) {
+  const { works, insured } = view
+  const dead = [...view.dead]
+  const [wind, cap, sparks] = forecast(s, round)
+  let heat: Record<string, number> = Object.fromEntries(
+    sparks
+      .split(' ')
+      .filter((q) => !dead.includes(q))
+      .map((q) => [q, 2]),
+  )
+  const fallen: string[] = []
+  const paths: Route[] = []
+  let claims = 0
+  for (let wave = 1; wave <= cap; wave++) {
+    const burned = Object.keys(needs(heat, works))
+    if (!burned.length) break
+    for (const p of burned) if (insured.includes(p)) claims += claim[kindAt(p, works)]!
+    fallen.push(...burned)
+    dead.push(...burned)
+    if (wave === cap) break
+    const hits = routes(burned, wind)
+    heat = combined(hits, dead)
+    const next = needs(heat, works)
+    paths.push(...hits.filter((r) => next[r.to]))
   }
+  return { fallen, paths, claims }
+}
+
+// Remember just one other use of each address. Re-evaluate it at today's
+// prices, on today's streets, even if other orders have since used up the cash.
+export function compareProjects(s: State, p: string, alternative?: Use) {
+  const current: Use = s.plans[p] || 'vacant'
+  const prior: Use =
+    alternative ?? s.alternatives[p] ?? (current === 'vacant' ? 'timber' : 'vacant')
+  const plans = { ...s.plans }
+  if (prior === 'vacant') delete plans[p]
+  else plans[p] = prior
+  const left = winterPreview({ ...s, plans })
+  const right = winterPreview(s)
   const examples = yearSchedule(s, s.round + 1).map(([, , sparks], i) => {
     const round = s.round + 1 + i
-    const plan = unattended(round, false)
-    const gap = unattended(round, true)
-    const added = plan.fallen.filter((q) => q !== p && !gap.fallen.includes(q))
-    const spared = gap.fallen.filter((q) => !plan.fallen.includes(q))
+    const before = unattended(s, left, round)
+    const after = unattended(s, right, round)
+    const added = after.fallen.filter((q) => q !== p && !before.fallen.includes(q))
+    const spared = before.fallen.filter((q) => q !== p && !after.fallen.includes(q))
     const direct = sparks.split(' ').includes(p)
-    const paths = plan.paths.filter((r) => r.from === p || r.to === p || added.includes(r.from))
-    return { round, added, spared, direct, falls: plan.fallen.includes(p), paths }
+    const paths = after.paths.filter((r) => r.from === p || r.to === p || added.includes(r.from))
+    return { round, before, after, added, spared, direct, falls: after.fallen.includes(p), paths }
   })
   const impact = (r: (typeof examples)[number]) => r.added.length + r.spared.length
   const strongest = examples.reduce((best, r) => (impact(r) > impact(best) ? r : best))
-  const sparks = examples.filter((r) => r.direct).map((r) => r.round)
   return {
-    sparks,
+    prior,
+    current,
+    left,
+    right,
+    sparks: examples.filter((r) => r.direct).map((r) => r.round),
     examples,
-    example: impact(strongest) ? strongest : examples.find((r) => r.falls),
+    example: impact(strongest)
+      ? strongest
+      : examples.find((r) => r.falls || r.before.fallen.includes(p)),
   }
 }
 
-// A gap has no effects against itself. While the lot is still empty, show
-// what the cheapest private replacement would expose. Keep the real plan,
-// budget and map untouched, even when the player has no money left.
-export function lotOutlook(s: State, p: string) {
-  if (s.plans[p]) return exposure(s, p)
-  const timber = exposure({ ...s, plans: { ...s.plans, [p]: 'timber' } }, p)
-  const gap = (r: (typeof timber.examples)[number]) => ({
-    ...r,
-    added: r.spared,
-    spared: r.added,
-    paths: [],
-    falls: false,
-  })
-  return {
-    sparks: timber.sparks,
-    examples: timber.examples.map(gap),
-    example: timber.example && gap(timber.example),
-  }
-}
+// Keep the street map on a fixed reference as the player tries alternatives.
+// The side-by-side report compares the two most recent choices instead.
+export const exposure = (s: State, p: string) => compareProjects(s, p, 'vacant')
+export const lotOutlook = (s: State, p: string) =>
+  compareProjects(s, p, s.plans[p] ? 'vacant' : 'timber')
