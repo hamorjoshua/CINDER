@@ -36,9 +36,9 @@ All the games share one address, `hamorjoshua.github.io`, and can see each other
 
 **Why.** Three separate things. An installed game draws behind the status bar. iOS also blurs a strip just below it, which the reported safe area leaves out. And iOS 26 takes the tint for that strip from the background colours of `html` and `body`.
 
-**What the frame does.** `header` starts with padding the height of the status bar plus a 28px buffer. The buffer applies only to an installed game held upright on a phone, and is never larger than the status bar, so it disappears where there is nothing to clear. `html` and `body` are both the header's colour, and the page's own colour is painted on `main`. The update notice and the dimming behind a dialog keep to the same limits.
+**What the frame does.** `header` starts with padding the height of the status bar plus a 28px buffer. The buffer applies only to an installed game held upright on a phone, and is never larger than the status bar, so it disappears where there is nothing to clear. `html` and `body` are both the header's colour, and the page's own colour is painted on `main`. The update notice and the dimming behind a dialog keep to the same limits. A test reads the game's stylesheets and fails if one gives `html` or `body` a background of its own.
 
-*LUPIN `1ff06ce`, `07354a1` and `f01b6c1`. LIMELIGHT `11bdd41`.*
+*LUPIN `1ff06ce`, `07354a1` and `f01b6c1`. LIMELIGHT `11bdd41`. CINDER moved onto this frame with `body { background: var(--paper) }` still in a stylesheet, which turned the strip grey until `1c01b18`. That is why there is a test.*
 
 ### An empty band at the bottom
 

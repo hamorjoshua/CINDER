@@ -21,6 +21,7 @@ The frame writes the rest of the page's head, the manifest and the offline worke
 - **A bar at the bottom belongs in `footer`.** With `position: fixed`, iOS can cut it off.
 - **Popups are `<dialog>` elements.** They already stay clear of the screen's edges.
 - **`overscroll-behavior` is always `none`.** A test fails if a game's stylesheet sets `contain` or `auto`, because either one brings the bounce back in that panel.
+- **`html` and `body` stay the header's colour.** iOS tints the status bar with it. Paint `main` instead. A test fails if a game's stylesheet gives either one a background.
 - **Saved data needs the game's name in its key**, such as `echo:save`. Every game on `hamorjoshua.github.io` shares one `localStorage`.
 - **A game saves as it is played.** Loading an update reloads the page.
 
@@ -40,11 +41,11 @@ The folder is sealed so that copies cannot quietly drift apart. `seal.json` hold
 
 ## Moving an older game onto it
 
-The seven TypeScript games with `src/frame/` already (PLIMSOLL, HARGREAVES, KUKULCAN, QUORUM, LANDFALL, LIMELIGHT and CINDER) are the closest. This version differs from theirs in four ways:
+The seven TypeScript games with `src/frame/` already (PLIMSOLL, HARGREAVES, KUKULCAN, QUORUM, LANDFALL and LIMELIGHT, and CINDER before it moved) are the closest. This version differs from theirs in four ways:
 
 - `theme`, `background` and `cachePrefix` are gone. `bar` and `paper` replace the first two. Caches are now named by address, and the old ones are found and deleted.
 - `index.html` no longer carries the head tags or the `#game-update` element.
 - `header` now owns the status bar's space, so a coloured strip added to cover it can go.
 - `main` scrolls in a browser tab as well as in the installed game.
 
-It has not been tried on any of them yet.
+CINDER, CASTOR and ARCHIMEDES have moved.

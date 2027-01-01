@@ -20,6 +20,75 @@ test('no game stylesheet brings the rubber band back', () => {
   }
 })
 
+type Rule = { selector: string; declarations: string }
+
+/** Every rule that applies on screen, with nested rules flattened. */
+function screenRules(css: string): Rule[] {
+  // Strings, addresses and comments can hold braces and semicolons of their own.
+  let rest = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/"[^"]*"|'[^']*'/g, "''").replace(/url\([^)]*\)/g, 'url()')
+  const rules: Rule[] = []
+  const read = (selector: string, printed: boolean) => {
+    const rule = { selector, declarations: '' }
+    if (selector && !printed) rules.push(rule)
+    for (let end; (end = rest.match(/[;{}]/)); ) {
+      const text = rest.slice(0, end.index).trim()
+      rest = rest.slice(end.index! + 1)
+      if (end[0] !== '{') rule.declarations += text + ';'
+      else if (text.startsWith('@')) read(selector, printed || /^@media\s+print\b/.test(text))
+      else read(text.includes('&') ? text.replaceAll('&', selector) : text, printed)
+      if (end[0] === '}') return
+    }
+  }
+  read('', false)
+  return rules
+}
+
+/** Backgrounds other than the header's colour on html or body. iOS tints the status bar with them. */
+function pageBackgrounds(css: string): string[] {
+  return screenRules(css).flatMap(({ selector, declarations }) => {
+    // Only the last part of a selector is painted, and a comma inside :has() or :is() does not end one.
+    const flat = selector.replace(/\((?:[^()]|\([^()]*\))*\)/g, '')
+    if (!flat.split(',').some((one) => /(^|[\s>+~])(html|body|:root)(?![\w-])[^\s>+~]*$/.test(one.trim()))) return []
+    return [...declarations.matchAll(/(?:^|;)\s*(background(?:-color)?\s*:\s*([^;]*))/g)]
+      .filter(([, , value]) => value!.trim() !== 'var(--bar)')
+      .map(([, declaration]) => `${selector} { ${declaration} }`)
+  })
+}
+
+test('no game stylesheet changes the colour behind the status bar', () => {
+  const styles = readdirSync(join(here, '..'), { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.css'))
+  for (const file of styles) {
+    const found = pageBackgrounds(readFileSync(join(here, '..', file), 'utf8'))
+    assert.deepEqual(found, [], `src/${file} paints html or body. Paint main instead. See src/frame/FIXES.md.`)
+  }
+})
+
+test('the status bar check finds page backgrounds and nothing else', () => {
+  const caught = [
+    'body { background: var(--paper); }',
+    'body{margin:0;background-color:#fff}',
+    'html, body { background: white }',
+    ':root { --ink: #000; background: #162e2e; }',
+    'body.castor { background: #f2e2c3 url("a;b{c}.webp") center; }',
+    'html:has(dialog[open], .x) { background: #fff }',
+    '@media (max-width: 500px) { body { background: #fff } }',
+    'body { @media (max-width: 500px) { background: #fff } }',
+    'body { &.dark { background: #000 } }',
+  ]
+  const allowed = [
+    'html, body { background-color: var(--bar); }',
+    'body { color: red; background-image: none; --background: #fff }',
+    'body main { background: #fff }',
+    'body:has(dialog) > .panel { background: #fff }',
+    'body { main { background: #fff } }',
+    '.body, .html-view, tbody { background: #fff }',
+    '@media print { body { background: white } }',
+    '/* body { background: #fff } */',
+  ]
+  for (const css of caught) assert.equal(pageBackgrounds(css).length, 1, css)
+  for (const css of allowed) assert.deepEqual(pageBackgrounds(css), [], css)
+})
+
 /* The worker runs here against stand-ins for the browser's caches and windows. */
 
 const origin = 'https://hamorjoshua.github.io'
