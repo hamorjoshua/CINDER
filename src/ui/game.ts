@@ -1,10 +1,23 @@
 import { mount } from './session.ts'
 import { head, btn, go, row, money, stat } from './controls.ts'
 import { board, gear } from './art.ts'
+import { folio, district } from './folio.ts'
 import { ending, plotHistory } from './record.ts'
-import { winterPanel, annual, siteDetails, plans, winterRules, impactReport } from './campaign.ts'
+import {
+  winterPanel,
+  annual,
+  siteDetails,
+  plans,
+  winterRules,
+  impactReport,
+  projectComparison,
+  continuations,
+} from './campaign.ts'
 import './art.css'
 import './campaign.css'
+import './commission.css'
+import './folio.css'
+import { cityStats, contractStrip, contractReport, closingReport, position } from './contracts.ts'
 import {
   initial,
   step,
@@ -25,6 +38,9 @@ import {
   confidenceRules,
   confidenceChange,
   winterPreview,
+  civicTarget,
+  targets,
+  lastRound,
   projects,
   inspection,
   map,
@@ -249,6 +265,20 @@ function account(s: State) {
   else if (inspectionDue(s) && policies < inspection(s))
     warning = `Inspection needs ${inspection(s)} policies.`
   else if (s.mode === 'charter' && standing < 16) warning = 'The charter needs 16 buildings.'
+  else if (
+    s.mode === 'campaign' &&
+    year(s.round) === 3 &&
+    s.contract === 'commission' &&
+    standing < targets.commission
+  )
+    warning = `The Commission requires ${targets.commission} buildings. There is no further winter.`
+  else if (
+    s.mode === 'campaign' &&
+    s.round === lastRound(s) &&
+    s.contract === 'dividend' &&
+    office.balance < targets.dividend
+  )
+    warning = `Closing now would leave you ${money(targets.dividend - office.balance)} short of the dividend.`
   else warning = reachWarning(s, plan.lost)
   return { plan, insured, policies, standing, balance, office, warning }
 }
@@ -284,7 +314,7 @@ function costs(s: State) {
     row('Buildings standing', standing) +
     reachLink(s, true) +
     (s.mode === 'campaign'
-      ? row('Occupied · Civic goal', occupied(s) - plan.lost.length + ' / 16')
+      ? row('Occupied · Civic goal', occupied(s) - plan.lost.length + ' / ' + civicTarget)
       : '') +
     row('Uninsured losses', list(plan.lost.filter((p) => !s.insured.includes(p)))) +
     row(
@@ -362,7 +392,7 @@ function panel(s: State) {
   )
   const settled = !Object.keys(proj.nextNeed).length && balance >= 0
   return (
-    `<div class="dispatch-head">
+    `<div class="order-scroll">${contractStrip(s)}<div class="dispatch-head">
       ${head(`Wave ${s.wave} of ${cap}`, 'Dispatch crews')}
       ${response('$')}
     </div>
@@ -392,7 +422,7 @@ function panel(s: State) {
       : '') +
     reachLink(s) +
     (warning ? `<p class="bad projection">${warning}</p>` : '') +
-    `<div class="actions settle">
+    `</div><div class="actions settle">
       ${summary}
       ${go('commit', balance < 0 ? 'Commit unpaid losses' : 'Commit wave')}
     </div>`
@@ -405,7 +435,7 @@ mount({
   initial,
   step,
   board,
-  panel,
+  panel: (s) => (s.phase === 'sales' || s.phase === 'office' ? contractStrip(s) : '') + panel(s),
   ending,
   rules,
   modes,
@@ -416,17 +446,20 @@ mount({
         stat('Winter', year(s.round)) +
         stat('Cash left', money(v.cash)) +
         stat('Policies', v.insured.length) +
-        stat('Standing', 25 - v.dead.length) +
-        stat('In use', occupied({ ...s, ...v }) + ' / 16')
+        cityStats(v, s.contract)
       )
     }
     return (
       stat('Round', numberInYear(s.round) + ' / 8') +
       stat('Cash', money(s.cash)) +
       stat('Policies', s.insured.length + ' / ' + inspection(s)) +
-      stat('Standing', 25 - s.dead.length + (s.mode === 'charter' ? ' / 16' : '')) +
-      (s.mode === 'confidence' ? stat('Confidence', s.confidence!) : '') +
-      (s.mode === 'campaign' && year(s.round) > 1 ? stat('In use', occupied(s) + ' / 16') : '')
+      (s.mode === 'campaign' && year(s.round) > 1
+        ? cityStats(s, s.contract)
+        : stat(
+            s.mode === 'campaign' ? 'Buildings' : 'Standing',
+            25 - s.dead.length + (s.mode === 'charter' ? ' / 16' : ''),
+          )) +
+      (s.mode === 'confidence' ? stat('Confidence', s.confidence!) : '')
     )
   },
   help(s, topic) {
@@ -435,11 +468,28 @@ mount({
         topic === 'sign' ? 'Sign the winter plan?' : 'Winter plan',
         plans(s, topic === 'sign'),
       ]
+    if (topic === 'terms') return ['Campaign contract', contractReport(s)]
+    if (topic === 'closing') return ['Closing statement', closingReport(s)]
+    if (topic === 'folio' || topic.startsWith('folio:')) {
+      const [, address, side] = topic.split(':')
+      return ['City record · Deal ' + s.rng.seed, folio(s, address, side)]
+    }
+    if (topic.startsWith('district:'))
+      return [topic.slice(9) + ' · Neighborhood', district(s, topic.slice(9))]
+    if (topic.startsWith('statement:')) {
+      const n = Number(topic.slice(10))
+      return [
+        'Year ' + n + ' accounts',
+        annual(s, n) + btn('?closing', 'Closing statement', 'link'),
+      ]
+    }
     if (topic === 'reach') return reachPanel(s)
     if (topic === 'measure') return experimentLedger(s)
+    if (topic === 'compare') return [s.focus + ' · Compare plans', projectComparison(s)]
+    if (topic === 'continuations') return ['Deal 16 · D5', continuations(s)]
     if (topic === 'impact') return ['All eight fires', impactReport(s)]
     if (topic === 'annual') return ['Company accounts', annual(s, year(s.round))]
-    if (topic === 'winter') return ['Reconstruction', winterRules()]
+    if (topic === 'winter') return ['Reconstruction', winterRules(s)]
     if (topic.startsWith('plot:')) return plotHistory(s, topic.slice(5))
     if (topic.startsWith('inspect:')) return ['Property record', property(s, topic.slice(8))]
     if (topic === 'costs') return ['Wave account', costs(s)]
@@ -481,6 +531,7 @@ mount({
           )
           .join('') +
           reachLink(s, true) +
+          position(s) +
           '<p class="note">The inspector visits after round 8 of each year. Pay claims and office expenses throughout. The optional civic distinction requires 16 plots in use at the end of year 3. Buildings, squares and cisterns count.</p>',
       ]
     return [

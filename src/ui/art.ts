@@ -20,17 +20,19 @@ import {
 } from '../engine/index.ts'
 import { aftermath, changes, lossAt } from '../engine/history.ts'
 import { btn } from './controls.ts'
+import { building } from './illustrations.ts'
 
 const fire = `<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M7 26Q-2 22 5 9L7 15Q13 9 11 1C23 11 27 23 15 28Q9 29 7 26Z" fill="#dc3b10" stroke="#fff5cd" stroke-width="1.8"/><path fill="#ffdf65" d="M11 26q-6-2 2-13q7 10-2 13Z"/></svg>`
-const shield = `<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M1 3L12 1 23 3V14Q23 22 12 27Q1 22 1 14Z" fill="currentColor" stroke="#fff8d7" stroke-width="1.7"/><path d="M6 13l4 4 8-9" stroke="#ffffe7" stroke-width="2.8" fill="none"/></svg>`
+export const shield = `<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M1 3L12 1 23 3V14Q23 22 12 27Q1 22 1 14Z" fill="currentColor" stroke="#fff8d7" stroke-width="1.7"/><path d="M6 13l4 4 8-9" stroke="#ffffe7" stroke-width="2.8" fill="none"/></svg>`
 const water = `<svg viewBox="0 0 24 29" aria-hidden="true"><path d="M12 2Q1 14 2 19C3 31 21 31 22 19Q23 14 12 2Z" stroke="#fff" stroke-width="1.8" fill="#1173a2"/><path d="M6 17Q5 22 11 24" stroke="#9eeefa" stroke-width="2" fill="none"/></svg>`
+export const folded = `<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M2 2H20L28 10V28H2Z" fill="#fff7d9" stroke="#153942" stroke-width="2.4" stroke-linejoin="round"/><path d="M19 2V11H28M7 21V9H14V15H22V23H13M10 16H13" fill="none" stroke="#126261" stroke-width="2.5"/></svg>`
 const barrier = `<svg class="barrier" viewBox="0 0 24 22" aria-hidden="true"><path d="M5 4v17M19 4v17" stroke="currentColor" stroke-width="3"/><path fill="currentColor" d="M1 5h22v10H1z"/><path d="m2 14 5-8m2 8 5-8m2 8 5-8" stroke="#192d39" stroke-width="3"/></svg>`
 const deck: Record<string, number> = { S: 0, K: 0, B: 1, H: 1, E: 2, R: 2, W: 3, X: 4, I: 5, $: 6 }
 export const gear = (key: string) =>
   `<span class="token" aria-hidden="true" style="--x:${(((deck[key] ?? 0) % 4) * 100) / 3}%;--y:${(Math.floor((deck[key] ?? 0) / 4) * 100) / 3}%"></span>`
 
 // A short arrow straddles the shared edge, leaving the roof and address clear.
-function arrows(paths: Route[], stops: Route[]) {
+export function arrows(paths: Route[], stops: Route[]) {
   if (!paths.length && !stops.length) return ''
   // On a historical map a side fire can send heat back onto its own
   // source in a later wave. Keep the outward arrow visible on that edge.
@@ -64,14 +66,15 @@ export function board(state: State, illustration = false) {
   const stops = plan?.stops ?? past?.stops ?? []
   const diff = changes(s)
   const ground = plots
-    .map((p, idx) => {
+    .map((p) => {
+      const picture = building(state, p)
       const owned = s.insured.includes(p),
         dead = s.dead.includes(p),
         pending = s.sales.includes(p)
       const loss = dead && lossAt(s, p)
       const publicWork = publicSite(p, s.works)
       const structure = s.works[p]
-      const vacant = dead && !publicWork && (winter || (loss && year(loss.round) < year(s.round)))
+      const vacant = dead && !publicWork && picture.plate !== 'ash'
       const drawing = vacant ? 'vacant' : publicWork || !dead ? structure : ''
       const name =
         drawing && drawing !== 'vacant'
@@ -87,7 +90,7 @@ export function board(state: State, illustration = false) {
       const sheltered = example?.spared.includes(p)
       const gained = diff?.gained.includes(p),
         lost = diff?.lost.includes(p)
-      const address = gained ? '+ ' + p : lost ? '− ' + p : p
+      const address = gained ? '+' + p : lost ? '−' + p : p
       const spark = sparks.split(' ').includes(p)
       const ignition = sales && !dead && spark && !!plan?.need[p]
       const blocked =
@@ -101,6 +104,7 @@ export function board(state: State, illustration = false) {
       const eligible = sales && saleable(s, p)
       const cls = [
         'plot',
+        picture.plate !== 'city' ? 'engraving' : '',
         pending ? 'signed' : '',
         dead && !publicWork ? 'empty' : '',
         buildable ? 'buildable' : '',
@@ -136,7 +140,11 @@ export function board(state: State, illustration = false) {
         past && saved && 'rescued',
         next && `next wave needs ${next} water`,
         eased && !next && 'next threat averted',
-        live && p === (s.placed || s.site) && 'cistern',
+        live && p === (s.placed || s.site) && 'portable cistern',
+        winter &&
+          s.plans[p] &&
+          (owned ? 'proposed construction, policy on signing' : 'proposed public work'),
+        picture.plate !== 'city' && picture.title,
       ]
       const flag =
         owned || pending
@@ -146,7 +154,9 @@ export function board(state: State, illustration = false) {
             : ''
       let status = ''
       if (winter && buildable) {
-        status = '<span class="lot-mark">' + (s.plans[p] ? '✓' : '+') + '</span>'
+        status = s.plans[p]
+          ? '<span class="plan-mark">' + folded + '</span>'
+          : '<span class="lot-mark">+</span>'
       } else if (publicWork) {
         status =
           '<span class="work-name">' +
@@ -165,10 +175,10 @@ export function board(state: State, illustration = false) {
         status += '<span class="effect-label">' + (affected ? 'At risk' : 'Safe') + '</span>'
       return btn(
         s.result ? '?plot:' + p : !buildable && !sales && !s.tool ? '?inspect:' + p : 'plot:' + p,
-        `<span class="addr">${address}</span>${flag}${status}${live && p === (s.placed || s.site) ? '<i class="portable">I</i>' : ''}`,
+        `<span class="addr">${address}${live && p === (s.placed || s.site) ? '<i class="portable">I</i>' : ''}</span>${flag}${status}`,
         cls,
         false,
-        `aria-label="${details.filter(Boolean).join(', ')}" style="--cx:${(idx % 5) * 25}%;--cy:${Math.floor(idx / 5) * 25}%"`,
+        `aria-label="${details.filter(Boolean).join(', ')}" data-plot="${p}" style="${picture.style}"`,
       )
     })
     .join('')
@@ -179,10 +189,9 @@ export function board(state: State, illustration = false) {
       ? [
           shield + 'Insured',
           '<b>+</b> Vacant',
-          '<b>✓</b> Planned',
-          example?.spared.length
-            ? '<i class="safe-key"></i>Saved'
-            : '<i class="next-key"></i>Exposed',
+          folded + 'Plan',
+          example?.spared.length ? '<i class="safe-key"></i>Safe' : '',
+          example?.added.length ? '<i class="next-key"></i>At risk' : '',
         ]
       : [
           shield + 'Insured',
@@ -199,7 +208,7 @@ export function board(state: State, illustration = false) {
     : `After incident ${numberInYear(s.round)} · ${wind}`
   const weather = winter
     ? example
-      ? `R${numberInYear(example.round)} ${winds[forecast(s, example.round)[0]]} · Without crews`
+      ? `Y${year(example.round)} · R${numberInYear(example.round)} ${winds[forecast(s, example.round)[0]]} · Without crews`
       : 'Winter plan · ' + seasonTitle(s, s.round + 1)
     : `<b>${winds[wind]}</b> ${caption}`
   return `<div class="atlas"><div class="weather"><span>${weather}</span>${btn('?forecast', 'Forecast', 'link')}</div>${town}<div class="key">${key}</div></div>`

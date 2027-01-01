@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from campaign_trials import PLANS
 from city import PROJECTS, SEASONS, City
+from commission_trials import RUNS, accounts, play, scores
 from long_play import GEOGRAPHY, QUOTES, campaign, play_on, single, wave
 
 
@@ -37,6 +38,14 @@ def fixtures(seeds):
             yield trace(seed, single(seed, opening=source, strategy=strategy), source)
 
 
+def contract_cases(seeds):
+    for seed in seeds:
+        for name in RUNS:
+            game = play(seed, name)
+            yield dict(trace(seed, game, name), contract=game.contract, scores=scores(game),
+                       accounts=accounts(game))
+
+
 def geography_cases(seeds):
     """Play opening alternatives with identical finances and policy cards."""
     for seed in seeds:
@@ -51,8 +60,8 @@ def quote_cases(seeds):
             yield trace(seed, single(seed, quote=policy), "quote_" + policy)
 
 
-def winter_cases():
-    """Try all uses of D5 on the exact playable closing city of deal 16."""
+def recorded_winter():
+    """Reproduce the exact first year in the playable deal 16 exercise."""
     path = Path(__file__).resolve().parents[1] / "src/engine/decisions.json"
     game = City(16, variant="campaign")
     for r in json.loads(path.read_text(encoding="utf-8"))["16"]["rounds"]:
@@ -60,6 +69,12 @@ def winter_cases():
         game.fire([wave(*w) for w in r.get("waves", [["$ E5"], ["$ C3"], []])])
         if game.phase == "equipment":
             game.equip(r.get("buy", ""))
+    return game
+
+
+def winter_cases():
+    """Try all uses of D5 on the exact playable closing city of deal 16."""
+    game = recorded_winter()
     for use in ("vacant", *PROJECTS):
         branch = deepcopy(game)
         branch.winter({} if use == "vacant" else {"D5": use})
@@ -71,6 +86,7 @@ if __name__ == "__main__":
     parser.add_argument("--count", type=int, default=3)
     parser.add_argument("--start", type=int, default=0, help="first deal in this sample")
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--contracts", action="store_true", help="contract plans and controls")
     group.add_argument("--winter", action="store_true", help="six reconstruction paths on deal 16")
     group.add_argument("--geography", action="store_true", help="three equal-cost Drought openings")
     group.add_argument("--quotes", action="store_true", help="all first sales with B1 rescued")
@@ -82,6 +98,8 @@ if __name__ == "__main__":
     seeds = range(args.start, args.start + args.count)
     if args.winter:
         cases = winter_cases()
+    elif args.contracts:
+        cases = contract_cases(seeds)
     elif args.quotes:
         cases = quote_cases(seeds)
     elif args.geography:

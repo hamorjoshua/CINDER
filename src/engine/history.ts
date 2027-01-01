@@ -1,5 +1,8 @@
 import {
   forecast,
+  initial,
+  projects,
+  winterPreview,
   adjacent,
   resistance,
   publicSite,
@@ -161,6 +164,37 @@ export function annualAccounts(s: State, n: number) {
   }
 }
 
+// Separate the breaks chosen at signing from losses during the current
+// season. A scheduled spark is counted once, even on a site hit repeatedly.
+export function campaignAccounts(s: State) {
+  const years = Array.from({ length: year(s.round) }, (_, i) => annualAccounts(s, i + 1))
+  const total = (field: keyof ReturnType<typeof annualAccounts>) =>
+    years.reduce((n, a) => n + a[field], 0)
+  const receipts = {
+    renewals: total('renewals'),
+    fees: total('fees'),
+    purchases: total('purchases'),
+    overhead: total('overhead'),
+    gap_stops: 0,
+    public_stops: 0,
+    fresh_stops: 0,
+    cistern_water: 0,
+  }
+  let opening: string[] = []
+  for (const r of s.history) {
+    if (r.round % 8 === 1) opening = r.dead
+    const { blocked, supplied } = aftermath(s, r)
+    const works = worksAt(s, r.round)
+    for (const p of blocked) {
+      if (publicSite(p, works)) receipts.public_stops++
+      else if (opening.includes(p)) receipts.gap_stops++
+      else receipts.fresh_stops++
+    }
+    for (const use of supplied) receipts.cistern_water += use.water
+  }
+  return { years, total, receipts }
+}
+
 // A read-only view. The session retains the real, completed state and never
 // dispatches actions or autosaves while the player browses this record.
 export function review(s: State, round: number): State {
@@ -196,4 +230,59 @@ export function changes(s: State) {
     gained: prior.dead.filter((p) => !s.dead.includes(p)).sort(),
     lost: missing.filter((p) => !publicSite(p, s.works)),
   }
+}
+
+// These views are for the city record only. In particular, the opening of a
+// new year must not show the first sales or fire of that year. A signed order
+// is the only version of the proposal we can recover from the public record.
+export type PropertyStage = {
+  moment: 'opening' | 'burned' | 'demolished' | 'plan' | 'built' | 'vacant' | 'closing'
+  view: State
+}
+
+export function propertyStages(s: State, p: string) {
+  const opening = initial(s.rng.seed, s.mode, s.season)
+  const stages: PropertyStage[] = [{ moment: 'opening', view: opening }]
+  for (const entry of s.history) {
+    const loss = entry.waves.find((w) => losses(w).includes(p))
+    const winter = s.winters.find((w) => w.after === entry.round)
+    if (!loss && !winter) continue
+    const view = review(s, entry.round)
+    if (loss) stages.push({ moment: loss.demo === p ? 'demolished' : 'burned', view })
+    if (!winter || !view.dead.includes(p) || publicSite(p, view.works)) continue
+    const plan = { ...view, phase: 'winter', plans: winter.projects }
+    const signed = winterPreview(plan)
+    const built = !!winter.projects[p]
+    if (built) stages.push({ moment: 'plan', view: plan })
+    stages.push({
+      moment: built ? 'built' : 'vacant',
+      view: {
+        ...view,
+        ...signed,
+        round: entry.round + 1,
+        history: s.history.filter((r) => r.round <= entry.round),
+      },
+    })
+  }
+  stages.push({ moment: 'closing', view: review(s, s.round) })
+  return stages
+}
+
+export function propertyTotals(s: State, p: string) {
+  let premiums = 0,
+    claims = 0,
+    construction = 0,
+    water = 0
+  for (const r of s.history) {
+    const account = propertyAccount(s, r, p)
+    premiums += account.premium
+    claims += account.claim
+    for (const wave of r.waves)
+      water += 2 * wave.moves.filter(([tool, target]) => tool === '$' && target === p).length
+  }
+  for (const w of s.winters) {
+    const id = w.projects[p]
+    if (id) construction += projects[id].cost
+  }
+  return { premiums, claims, construction, water }
 }

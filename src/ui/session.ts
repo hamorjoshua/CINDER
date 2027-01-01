@@ -7,6 +7,8 @@ import {
   seasons,
   roundLabel,
   year,
+  projects,
+  type Use,
   type Season,
   type State,
 } from '../engine/index.ts'
@@ -20,9 +22,33 @@ import {
   type Trial,
 } from '../engine/opening.ts'
 import { studyPanel, studyIntro, compareMaps } from './study.ts'
-import { games, slots, sample, citiesIntro, slotFor, type Saved, type Slot } from './games.ts'
-import { decision, decisions, replayFrom, firstWinter, exampleCity } from '../engine/decisions.ts'
+import {
+  games,
+  slots,
+  sample,
+  citiesIntro,
+  dispatchIntro,
+  responseReport,
+  oneLotIntro,
+  slotFor,
+  type Saved,
+  type Slot,
+} from './games.ts'
+import {
+  decision,
+  decisions,
+  replayFrom,
+  firstWinter,
+  exampleCity,
+  examples,
+  winterCity,
+  twoWaterOrders,
+  warehouseCall,
+  tryLot,
+  type Example,
+} from '../engine/decisions.ts'
 
+import { proposal } from './illustrations.ts'
 import { btn, go, money } from './controls.ts'
 
 const glyphs: Record<string, string> = {
@@ -70,6 +96,7 @@ export function mount(g: Game) {
   let state = g.initial(fresh(), 'campaign', 'crosswinds'),
     slot: Slot = 'campaign',
     trial: Trial | undefined,
+    returnTo: Slot | undefined,
     pendingStart: State | undefined,
     undo: State[] = [],
     viewedRound = 0
@@ -82,7 +109,10 @@ export function mount(g: Game) {
   }
   const save = () => {
     try {
-      localStorage.setItem(storageKey(slot), JSON.stringify({ state, undo, trial }))
+      localStorage.setItem(
+        storageKey(slot),
+        JSON.stringify({ state, undo, trial, returnTo: slot === 'routes' ? returnTo : undefined }),
+      )
       localStorage.setItem(key + ':active', slot)
       volatile = false
     } catch {
@@ -97,6 +127,8 @@ export function mount(g: Game) {
         state: resume(data.state),
         undo: (data.undo || []).map(resume),
         trial: id === 'study' ? data.trial : undefined,
+        returnTo:
+          id === 'routes' && Object.hasOwn(slots, data.returnTo) ? data.returnTo : undefined,
       }
     } catch {
       return
@@ -105,9 +137,29 @@ export function mount(g: Game) {
   const open = (title: string, body: string) => {
     modal.innerHTML = `<div class="bar"><h2 id="dialog-title">${title}</h2>${tool('close', 'Close')}</div><article>${body}</article>`
     if (!modal.open) modal.showModal()
+    else modal.querySelector<HTMLButtonElement>('.bar .tool')?.focus({ preventScroll: true })
     modal.scrollTop = 0
   }
   const currentView = () => (state.result ? review(state, viewedRound || state.round) : state)
+  function recordedWinter() {
+    if (slot !== 'routes' || !state.winters.length) return ''
+    const work = state.winters[0]?.projects.D5
+    const name = work ? projects[work].name : 'Vacant'
+    const origin = returnTo && load(returnTo)?.state
+    const back =
+      origin?.phase === 'winter' && origin.rng.seed === 16 && origin.round === 8
+        ? btn('!resume:' + returnTo, 'Back to my plan', 'link')
+        : ''
+    return `<div class="line route-nav"><b>D5 · ${name}</b>${btn('?continuations', 'Other runs', 'link')}${back}</div>`
+  }
+  function dispatchFinished() {
+    return (
+      slot === 'dispatch' &&
+      state.round === 20 &&
+      !state.previous &&
+      (state.phase === 'office' || Boolean(state.result))
+    )
+  }
   function render() {
     const view = currentView()
     const season = trial
@@ -126,12 +178,22 @@ export function mount(g: Game) {
       trial && studyResult
         ? studyPanel(state, trial)
         : state.result
-          ? g.ending(state, view)
+          ? recordedWinter() + g.ending(state, view)
           : (trial
               ? '<small class="trial-label">' +
                 (trial.first ? 'Opening 2 of 2 · D2 sold' : 'Opening 1 of 2 · Choose your sales') +
                 '</small>'
               : '') + g.panel(state)
+    if (slot === 'routes' && !state.result) {
+      const panel = el('#bottom > .order-scroll') || el('#bottom')
+      panel.insertAdjacentHTML('beforeend', recordedWinter())
+    }
+    if (dispatchFinished()) {
+      el('#bottom').insertAdjacentHTML(
+        'afterbegin',
+        `<div class="line route-nav">${btn('!responses', 'Compare responses', 'link')}${btn('!dispatch-start', 'Try this hand again', 'link')}</div>`,
+      )
+    }
     if (volatile) say('Device storage is unavailable. This session is temporary.')
   }
   function begin(next: State, id = slotFor(next), record?: Trial, frames: State[] = [], round = 0) {
@@ -165,6 +227,15 @@ export function mount(g: Game) {
     if (action === '!close') {
       pendingStart = undefined
       modal.close()
+    }
+    if (action === '!print' && modal.open && modal.querySelector('.district')) window.print()
+    if (action.startsWith('!see:') && state.result) {
+      modal.close()
+      viewedRound = Number(action.slice(5))
+      render()
+      const round = el(`button[data-a="!round:${viewedRound}"]`)
+      round.scrollIntoView({ block: 'center' })
+      round.focus({ preventScroll: true })
     }
     if ((action.startsWith('!round:') || action.startsWith('!year:')) && state.result) {
       const top = el('#bottom').scrollTop
@@ -236,7 +307,10 @@ export function mount(g: Game) {
     if (action.startsWith('!resume:')) {
       const id = action.slice(8) as Slot
       const data = load(id)
-      if (data) begin(data.state, id, data.trial, data.undo)
+      if (data) {
+        returnTo = data.returnTo
+        begin(data.state, id, data.trial, data.undo)
+      }
     }
     if (action === '!sign' && state.phase === 'winter') open(...g.help(state, 'sign'))
     if (action === '!begin' && state.phase === 'winter') {
@@ -248,7 +322,17 @@ export function mount(g: Game) {
         say((error as Error).message)
         return
       }
+      const work = state.plans
       begin(next, slot)
+      // Fade only the signed sites. A new order or click can interrupt the
+      // transition immediately. Never store or replay the animation.
+      for (const [p, id] of Object.entries(work)) {
+        const site = el(`#board [data-plot="${p}"]`)
+        const { index } = proposal(id)
+        site.style.setProperty('--ox', (index % 3) * 50 + '%')
+        site.style.setProperty('--oy', index < 3 ? '0%' : '100%')
+        site.classList.add('completed')
+      }
     }
     if (action === '!saves') {
       const first = modal.querySelector<HTMLButtonElement>('.save-slot')
@@ -256,8 +340,31 @@ export function mount(g: Game) {
       el('#other-saves').scrollIntoView({ block: 'start' })
     }
     if (action === '!cities') open('Two cities · Deal 0', citiesIntro())
-    if (action === '!example:public' || action === '!example:warehouse') {
-      const city = exampleCity(action === '!example:public' ? 'public' : 'warehouse')
+    if (action === '!lots') open('Change one lot', oneLotIntro())
+    if (action === '!dispatch') open('Two water orders · Deal 1078', dispatchIntro())
+    if (action === '!dispatch-start') begin(twoWaterOrders(), 'dispatch')
+    if (action === '!responses' && dispatchFinished())
+      open('Two water orders', responseReport(state))
+    if (action.startsWith('!take:')) {
+      const [, site, contract] = action.split(':')
+      if (
+        (site === 'C5' || site === 'B3') &&
+        (contract === 'dividend' || contract === 'commission')
+      )
+        begin(tryLot(site, contract), 'cities')
+    }
+    if (action === '!water-call') {
+      if (slot !== 'routes') returnTo = slot
+      begin(warehouseCall(), 'routes')
+    }
+    if (action.startsWith('!played:')) {
+      const use = action.slice(8)
+      if (slot !== 'routes') returnTo = slot
+      if (use === 'vacant' || Object.hasOwn(projects, use))
+        begin(winterCity(use as Use), 'routes', undefined, [], 10)
+    }
+    if (action.startsWith('!example:') && Object.hasOwn(examples, action.slice(9))) {
+      const city = exampleCity(action.slice(9) as Example)
       begin(city, 'cities', undefined, [], state.previous?.example ? viewedRound : 0)
     }
     if (action === '!sample') open('Try reconstruction', sample())
@@ -333,8 +440,21 @@ export function mount(g: Game) {
       save()
       render()
     }
-    if (action.startsWith('?'))
-      open(...g.help(action.startsWith('?plot:') ? state : currentView(), action.slice(1)))
+    if (action.startsWith('?')) {
+      // The ledger, property story and paired maps cover the entire run,
+      // even when the player is viewing a fire in an earlier year.
+      const full = /^\?(plot|folio|district|closing|statement)(:|$)/.test(action)
+      const switching = action.startsWith('?folio:') && !!modal.querySelector('.folio')
+      const top = modal.scrollTop
+      const selected = modal.querySelector('.folio-tabs :focus') ? '.folio-tabs' : '.folio-maps'
+      open(...g.help(full ? state : currentView(), action.slice(1)))
+      if (switching) {
+        modal.scrollTop = top
+        modal
+          .querySelector<HTMLButtonElement>(`${selected} [data-a="${action}"]`)
+          ?.focus({ preventScroll: true })
+      }
+    }
   }
   document.addEventListener('click', (e) => {
     const target = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-a]')
@@ -352,27 +472,58 @@ export function mount(g: Game) {
     const commit = state.lock !== next.lock || !!next.result
     if (commit) undo = []
     else undo = [...undo.slice(-19), state]
+    const ordersTop = el('.order-scroll')?.scrollTop
     state = next
     save()
     render()
-    if (state.phase === 'winter' && a.startsWith('build:')) {
-      // Make the changed forecast and highlights visible on short screens.
-      el('#bottom').scrollTop = 0
-      if (matchMedia('(max-width: 819px) and (orientation: portrait)').matches)
-        el('main').scrollTop = Math.max(
-          0,
-          el('.impact').getBoundingClientRect().top + el('main').scrollTop - innerHeight + 130,
-        )
+    if (
+      !commit &&
+      ordersTop &&
+      !a.startsWith('build:') &&
+      !(state.phase === 'winter' && a.startsWith('plot:'))
+    ) {
+      const panel = el('.order-scroll')
+      if (panel) panel.scrollTop = ordersTop
+    }
+    if (a.startsWith('contract:') && modal.open) {
+      if (modal.querySelector('[data-a="!begin"]')) {
+        const top = modal.scrollTop
+        open(...g.help(state, 'sign'))
+        modal.scrollTop = top
+        modal.querySelector<HTMLButtonElement>(`[data-a="${a}"]`)?.focus({ preventScroll: true })
+      } else {
+        modal.close()
+        el('#bottom [data-a="?terms"]').focus({ preventScroll: true })
+      }
+      return
     }
     if (commit || (['sales', 'winter'].includes(state.phase) && a.startsWith('plot:'))) {
       el('main').scrollTop = 0
       el('#bottom').scrollTop = 0
+    }
+    if (
+      state.phase === 'winter' &&
+      (a.startsWith('build:') || a.startsWith('plot:')) &&
+      document.querySelector('.winter-editor')
+    ) {
+      // On short phones keep the selected roof and at least the first row of
+      // proposals in view together. Taller phones scroll only the ledger.
+      el('#bottom').scrollTop = 0
+      if (matchMedia('(max-height:639px) and (orientation:portrait)').matches) {
+        const main = el('main')
+        const site = el(`#board [data-plot="${state.focus}"]`)
+        const shelf = el('.projects .project')
+        const limit = site.getBoundingClientRect().top - main.getBoundingClientRect().top
+        const need = shelf.getBoundingClientRect().bottom - main.getBoundingClientRect().bottom
+        main.scrollTop = Math.max(0, main.scrollTop + Math.min(limit, need + 6))
+      }
     }
     if (e.detail === 0) {
       const match = Array.from(document.querySelectorAll<HTMLButtonElement>('button[data-a]')).find(
         (b) => b.dataset.a === a,
       )
       ;(match || el('#bottom')).focus({ preventScroll: true })
+      if (match && a.startsWith('build:')) match.scrollIntoView({ block: 'nearest' })
     }
   })
   el('#bottom').setAttribute('aria-live', 'polite')
@@ -395,6 +546,7 @@ export function mount(g: Game) {
         state = saved.state
         undo = saved.undo
         trial = saved.trial
+        returnTo = saved.returnTo
         render()
         if (id !== active) say('Resumed the ' + slots[id] + ' save.')
         return

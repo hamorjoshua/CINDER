@@ -1,5 +1,5 @@
 :root {
-  --illustration: url('/art/city.webp');
+  --city: url('/art/city.webp');
   --ash: url('/art/ash.webp');
   --pieces: url('/art/stock.webp');
   --ink: #192d39;
@@ -205,7 +205,7 @@ button.link {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   grid-template-rows: repeat(5, 1fr);
-  background: var(--illustration) center/cover;
+  background: var(--city) center/cover;
   container-type: inline-size;
 }
 .town button.plot {
@@ -228,11 +228,9 @@ button.link {
   box-shadow: inset 0 0 0 5px #12354b;
   z-index: 4;
 }
-.plot.empty:before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--ash) var(--cx) var(--cy) / 500% 500%;
+.town .plot.engraving,
+.tile.engraving {
+  background: var(--print) var(--px) var(--py) / var(--size);
 }
 .plot .addr {
   position: absolute;
@@ -286,8 +284,7 @@ button.link {
     inset 0 -16px 15px #86431070;
 }
 .alarm,
-.coming,
-.portable {
+.coming {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -322,9 +319,11 @@ button.link {
   background: #00526d;
 }
 .portable {
-  left: 12%;
-  bottom: 38%;
+  color: #fffde1;
   font-style: normal;
+  margin-left: 2px;
+  padding: 0 3px;
+  border-radius: 2px;
 }
 .coming {
   font-size: clamp(9px, 2.7cqw, 14px);
@@ -672,7 +671,7 @@ button.link {
   color: #d9fff9;
   background: #165459;
 }
-.town .plot.fresh-loss::before {
+.town .plot.fresh-loss {
   box-shadow:
     inset 0 0 0 3px #8e341b,
     inset 0 -20px 15px #94381361;
@@ -851,13 +850,22 @@ button.link {
 }
 @media (max-width: 819px) and (orientation: portrait) and (min-height: 730px),
   (min-width: 820px) and (min-height: 485px) {
-  #bottom[data-phase='wave'] {
+  /* A separate scrolling panel leaves every action above the footer both
+     visible and clickable, even when the keyboard moves focus there. */
+  main > #bottom:has(> .order-scroll) {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
     padding-bottom: 0;
-    scroll-padding-bottom: 76px;
+  }
+  .order-scroll {
+    min-height: 0;
+    overflow-y: auto;
+    padding-inline: 2px;
+    margin-inline: -2px;
   }
   .settle {
-    position: sticky;
-    bottom: 0;
+    flex: none;
     background: var(--paper);
     box-shadow: 0 -6px 10px -7px #5c3f20a8;
     padding-block: 9px 12px;
@@ -887,6 +895,8 @@ button.link {
   background: var(--green);
   color: #fff;
   border: 1px solid #fbf0cf;
+  padding-inline: 1px;
+  letter-spacing: 0;
 }
 .plot.lost .addr {
   background: var(--red);

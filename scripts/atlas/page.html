@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CINDER · The two companies</title>
+  <!-- appearance -->
+</head>
+<body>
+  <div id="app">
+    <header><div><h1>CINDER</h1><span>The two companies</span>
+      <button data-a="guide">Reading the maps</button></div></header>
+    <main class="study-maps">
+      <div class="browse">
+        <form id="choose">
+          <label for="seed">Deal</label>
+          <input id="seed" type="number" inputmode="numeric" required aria-describedby="available">
+          <button class="go">Open</button>
+        </form>
+        <select id="filter" aria-describedby="criterion" aria-label="Filter deals by both closing outcomes"></select>
+        <div class="pair-step"><button data-a="prev" aria-label="Previous matching deal">←</button>
+          <span id="count" role="status"></span>
+          <button data-a="next" aria-label="Next matching deal">→</button></div>
+      </div>
+      <p id="criterion"></p>
+      <div class="period">
+        <div id="jumps" role="group" aria-label="Jump to a stage"></div>
+        <div class="scrub">
+          <label for="clock" id="period-name">Closing</label>
+          <input id="clock" type="range" aria-label="Move through all 24 fires and both winters" min="0" max="26" value="26">
+        </div>
+      </div>
+      <div id="pages" role="group" aria-label="Choose a company"></div>
+      <div id="maps"></div>
+      <p id="key"></p>
+      <footer><span id="available"></span><span>Study replays · Read only</span></footer>
+      <p id="error" role="alert"></p>
+    </main>
+  </div>
+  <dialog aria-labelledby="dialog-title"></dialog>
+  <script id="archive" type="application/json"><!-- archive --></script>
+</body>
+</html>

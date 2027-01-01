@@ -16,8 +16,17 @@ import {
   worksAt,
   supply,
   type Winter,
+  type Contract,
+  shortfalls,
+  campaignPassed,
 } from '../src/engine/index.ts'
-import { annualAccounts, lossAt, propertyAccount, review } from '../src/engine/history.ts'
+import {
+  annualAccounts,
+  campaignAccounts,
+  lossAt,
+  propertyAccount,
+  review,
+} from '../src/engine/history.ts'
 import { continuation, noSaleMap, type NoSaleRoute } from '../src/engine/opening.ts'
 import { firstWinter, replayFrom } from '../src/engine/decisions.ts'
 
@@ -25,6 +34,9 @@ type Trace = {
   seed: number
   mode: string
   strategy: string
+  contract?: Contract
+  accounts?: ReturnType<typeof campaignAccounts>['receipts']
+  scores?: { base: boolean; dividend: boolean; commission: boolean }
   season: Season
   rounds: {
     hand: string[]
@@ -125,6 +137,7 @@ function replay(f: Trace, thorough: boolean) {
       assert.equal(annualAccounts(s, Math.ceil(s.round / 8)).closing, s.cash)
     }
     if (s.phase === 'winter') {
+      if (f.contract && i === 7) step(s, 'contract:' + f.contract)
       const winter = f.winters.find((w) => w.after === i + 1)!
       for (const [p, id] of Object.entries(winter.projects)) {
         step(s, 'plot:' + p)
@@ -147,6 +160,19 @@ function replay(f: Trace, thorough: boolean) {
   }
   assert.ok(s.result)
   assert.equal(s.won, f.won)
+  assert.equal(s.contract, f.contract ?? 'unrestricted')
+  if (f.scores) {
+    const base = campaignPassed(s)
+    const gap = shortfalls(s)
+    assert.deepEqual(
+      { base, dividend: base && !gap.dividend, commission: base && !gap.commission },
+      f.scores,
+    )
+    assert.equal(s.won, base && !gap[s.contract])
+    const { years, receipts } = campaignAccounts(s)
+    assert.deepEqual(receipts, f.accounts)
+    assert.equal(years.at(-1)?.closing, f.cash)
+  }
   assert.equal(s.cash, f.cash)
   assert.deepEqual(s.insured, f.order)
   assert.deepEqual([...s.dead].sort(), f.dead)
@@ -221,6 +247,8 @@ async function matchPlays(t: TestContext, perDeal: number, ...flags: string[]) {
 
 test(`Python and TypeScript agree on ${count * 17} campaigns and single-season experiments`, (t) =>
   matchPlays(t, 17))
+test(`Python and TypeScript agree on ${count * 6} contract campaigns and controls`, (t) =>
+  matchPlays(t, 6, '--contracts'))
 test(`Python and TypeScript agree on ${count * 3} equal-cost Drought openings`, (t) =>
   matchPlays(t, 3, '--geography'))
 test(`Python and TypeScript agree on ${count * 10} alternative first sales`, (t) =>

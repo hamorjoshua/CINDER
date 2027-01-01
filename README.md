@@ -8,7 +8,13 @@ Insure buildings in a five-by-five city. The third policy ends your draw, so sel
 
 A fresh installation opens the **[three-year campaign](CAMPAIGN.md)**. Play eight incidents each in Crosswinds, Original and High Summer. Keep your cash, surviving buildings, equipment and deck. After each of the first two inspections, three contracts expire. Rebuild a neighborhood, install a cistern or leave a gap to stop next year’s fire.
 
-**Try reconstruction now.** Open **New game → Three years → Try the first winter**. Select D5 and switch between a warehouse and a cistern. **All eight fires** compares each proposed change with the empty lot. **Compare two cities** shows two complete histories on deal 0. Switch maps while viewing the same incident or revise either winter.
+**Choose your terms in winter 1.** Keep the unrestricted campaign, sign the **Shareholders’ Dividend** for £50 at closing or accept the **Rebuilding Commission** for 16 surviving buildings. Every company must stay solvent and hold 10, 11 and 12 policies at its annual inspections. The separate civic distinction counts 16 occupied plots, including public works.
+
+**Try reconstruction now.** Open **New game → Three years → Try the first winter**. Select D5 and propose a warehouse, then a cistern. Compare your last two plans on the same map. **With crews** opens six deal 16 histories. **Take over this dispatch** lets you decide where to spend the last £2 water order. Choose **City record → See the neighborhood** to follow the site from cottage to firebreak to rebuilt street, or print the city you created.
+
+**Change one decision.** In **Three years**, choose **Compare two cities** for the original pair and the contract pair on deal 0. **Change one lot** lets you take over either company in winter 2 on deals 47 and 86. Inspect both outcomes or play the last eight fires yourself. The [contract study](COMMISSION.md) explains how to reproduce each one.
+
+**Try a dispatch.** Choose **Three years → Two water orders · Deal 1078**. The wind is blowing north. Your two warehouses stand near an uninsured cottage, and you have no crews in hand. Decide where the last two water orders go. Compare the bill after all three waves and try the same fire again.
 
 ## Single-season games
 
@@ -42,7 +48,7 @@ The Pages workflow builds and tests pushes to `main` and supports a manual run. 
 
 ## Artwork
 
-The city and its ruins share the same five-by-five grid. Each plot uses the same coordinates before and after a fire. The crew and equipment buttons use the first two rows of the stock sheet. The six tiles in `public/art/works.webp` show the five projects and a vacant lot.
+The city and its ruins share the same five-by-five grid. Each plot uses the same coordinates before and after a fire. The crew and equipment buttons use the first two rows of the stock sheet. Winter uses 300-pixel illustrations for six kinds of vacant lot, land returning to grass, five unfinished projects and three editions of each completed property. The address and recorded events determine the art without touching the shuffle. Use **How rebuilding works → Illustrated building guide** to see which design a lot will receive. See the [illustration guide](COMMISSION.md#the-illustrated-record).
 
 The service worker caches the illustrations in `public/art/` for offline play. The production build checks the Apple touch icon, browser icon, manifest icons, launch screens and their cache entries before deployment.
 
@@ -50,13 +56,18 @@ The service worker caches the illustrations in `public/art/` for offline play. T
 
 - `npm test` checks the game engine against recorded plays and verifies Python-compatible seeded shuffles across a save and reload.
 - `python3 -m unittest discover` runs the Python replay and trial tests.
-- `python3 scripts/export_fixtures.py` regenerates `test/fixtures.json` and the orders behind `src/engine/cities.json` from the Python player. Review any differences before committing them.
+- `python3 scripts/export_fixtures.py` regenerates `test/fixtures.json`, `src/engine/cities.json` and `src/engine/commission-orders.json` from the Python player. Review any differences before committing them.
 - `npm run balance` reproduces the Original study. `python3 trials.py --compare` compares both forecasts on 10,000 matched deals across all three rule sets.
 - `FULL_TRIALS=1 python3 -m unittest -v` checks both stored studies. `REPLAY_SEEDS=10000 npm test` streams 70,000 Python plays through the TypeScript rules, previews, history and replay controls. Use a smaller count for a quick sample.
-- `CAMPAIGN_SEEDS=10000 npm test` adds 300,000 cross-engine plays covering campaigns, the isolated experiments, both Drought practice routes, three equal-cost openings and ten first-sale alternatives. The quick default runs 90 of these plus continuations from the recorded winter. Set `CAMPAIGN_START` to change the first seed. These tests use Python 3.12. The built game runs entirely on the device.
+- `CAMPAIGN_SEEDS=10000 npm test` adds 360,000 cross-engine plays covering the campaigns, six contract strategies and controls, the isolated experiments, both Drought practice routes, three equal-cost openings and ten first-sale alternatives. The quick default runs 108 of these plus continuations from the recorded winter. Set `CAMPAIGN_START` to change the first seed. These tests use Python 3.12. The built game runs entirely on the device.
 - `FULL_CAMPAIGN=1 python3 -m unittest -v test_campaign` checks all six [new matched studies](studies) and the separate first-sale validation sample. See [how to reproduce the experiments](CAMPAIGN.md#reproduce-the-studies).
+- `FULL_COMMISSION=1 python3 -m unittest -v test_commission` reproduces the two contract samples and both winter experiments. See [study commands](COMMISSION.md#reproduce-the-evidence) for smaller runs and individual CSV records.
+- [Build a study viewer](COMMISSION.md#browse-the-two-companies) to inspect the two specialist companies on any sampled deal, using the original engine and artwork. It is a separate read-only file.
+- After `npm run build`, the optional `python3 scripts/check_commission.py` runs Chromium through an offline winter, signing, historical maps and a resumed plan on phones and desktop. See [browser setup](COMMISSION.md#browser-checks).
 
 ## Design and evidence
+
+- [The Rebuilding Commission, contract replays and balance](COMMISSION.md)
 
 - [Campaign rules, matched results and limits](CAMPAIGN.md)
 - [Drought opening playtest](PLAYTEST.md)
