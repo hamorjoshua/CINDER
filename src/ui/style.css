@@ -95,8 +95,13 @@ main {
   flex-direction: column;
   align-items: center;
 }
+/* The paper is painted as an image over the header's colour. On iPhone the strip behind the clock came out as
+   navy mixed with this page's cream, and in LUPIN (f01b6c1) iOS took that tint from background-color and ignored images. */
 #app > main {
-  background-image: repeating-linear-gradient(110deg, #51361603 0 1px, transparent 1px 4px);
+  background-color: var(--bar);
+  background-image:
+    repeating-linear-gradient(110deg, #51361603 0 1px, transparent 1px 4px),
+    linear-gradient(var(--paper), var(--paper));
 }
 main > div,
 main > section {
